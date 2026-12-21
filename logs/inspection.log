@@ -85,15 +85,17 @@ CHECK MarginTransfer proof TrainingMargin.Transfer.cancellation | propext Classi
 MODULE MarginEndpoint 2
 CHECK MarginEndpoint proof TrainingMargin.Endpoint.displacement | propext Classical.choice Quot.sound
 CHECK MarginEndpoint proof TrainingMargin.Endpoint.risk | propext Classical.choice Quot.sound
-MODULE MarginCorrection 11
+MODULE MarginCorrection 13
 CHECK MarginCorrection proof TrainingMargin.Correction.backtrack._abel_1_4 | propext Classical.choice Quot.sound
 CHECK MarginCorrection proof TrainingMargin.Correction.backtrack._simp_1_1 | propext Classical.choice Quot.sound
 CHECK MarginCorrection proof TrainingMargin.Correction.Slack._proof_1 | propext
+CHECK MarginCorrection proof TrainingMargin.Correction.norm_implies_direct | propext Classical.choice Quot.sound
 CHECK MarginCorrection proof TrainingMargin.Correction.backtrack._simp_1_3 | propext Quot.sound
 CHECK MarginCorrection proof TrainingMargin.Correction.strict_stop | propext Classical.choice Quot.sound
 CHECK MarginCorrection other TrainingMargin.Correction.residual | propext Classical.choice Quot.sound
 CHECK MarginCorrection proof TrainingMargin.Correction.progress | propext Classical.choice Quot.sound
 CHECK MarginCorrection proof _private.MarginCorrection.0.TrainingMargin.Correction.smooth | propext Classical.choice Quot.sound
+CHECK MarginCorrection proof TrainingMargin.Correction.direct_iff | propext Classical.choice Quot.sound
 CHECK MarginCorrection proof TrainingMargin.Correction.backtrack | propext Classical.choice Quot.sound
 CHECK MarginCorrection proof TrainingMargin.Correction.backtrack._simp_1_2 | propext Quot.sound
 CHECK MarginCorrection other TrainingMargin.Correction.Slack | propext Classical.choice Quot.sound
@@ -139,4 +141,4 @@ CHECK MarginWitness proof TrainingMargin.combination | propext Classical.choice 
 CHECK MarginWitness proof TrainingMargin.margin_cap | propext Classical.choice Quot.sound
 CHECK MarginWitness proof TrainingMargin.change_axis | propext Classical.choice Quot.sound
 CHECK MarginWitness proof TrainingMargin.height_projection | propext Classical.choice Quot.sound
-PASS 16 modules, 125 entries, 125 distinct names, 99 theorem entries
+PASS 16 modules, 127 entries, 127 distinct names, 101 theorem entries

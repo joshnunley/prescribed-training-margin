@@ -34,6 +34,40 @@ theorem strict_stop [Nonempty ι] (hk : 0 ≤ κ) (hd : 0 < δ) (hs : 0 < s)
   rw [unit,real_inner_smul_right,← div_eq_inv_mul,lt_div_iff₀ (norm_pos_iff.mpr hn)]
   exact lt_of_le_of_lt (mul_le_of_le_one_right (by positivity) hw) (good i)
 
+omit [Fintype ι] in
+/-- Direct test in §7.1. Positivity of the threshold is essential to remove max. -/
+theorem direct_iff [Nonempty ι] (hk : 0 ≤ κ) (hd : 0 < δ) (hs : 0 < s)
+    (hw : ‖w‖ ≤ 1) (hy : residual X s κ δ w y) :
+    (∀ i, y i < s * (δ + κ * (1 - ‖w‖))) ↔
+    w ≠ 0 ∧ ∀ i, κ < ⟪X i,unit w⟫ := by
+  have ht : 0 < s * (δ + κ * (1 - ‖w‖)) :=
+    mul_pos hs (add_pos_of_pos_of_nonneg hd (mul_nonneg hk (sub_nonneg.mpr hw)))
+  have step (i : ι) : y i < s * (δ + κ * (1 - ‖w‖)) ↔ κ * ‖w‖ < ⟪X i,w⟫ := by
+    rw [hy i, max_lt_iff, and_iff_right ht, mul_lt_mul_iff_right₀ hs]
+    constructor <;> intro h <;> linarith only [h]
+  constructor
+  · intro h
+    have hn : w ≠ 0 := by
+      obtain ⟨i⟩ := ‹Nonempty ι›
+      intro hzero
+      have a := (step i).mp (h i)
+      simp [hzero] at a
+    refine ⟨hn, fun i => ?_⟩
+    rw [unit, real_inner_smul_right, ← div_eq_inv_mul, lt_div_iff₀ (norm_pos_iff.mpr hn)]
+    exact (step i).mp (h i)
+  · rintro ⟨hn,h⟩ i
+    apply (step i).mpr
+    have a := h i
+    rwa [unit, real_inner_smul_right, ← div_eq_inv_mul, lt_div_iff₀ (norm_pos_iff.mpr hn)] at a
+
+/-- On a common trajectory the direct test succeeds no later than the norm test. -/
+theorem norm_implies_direct [Nonempty ι] (hk : 0 ≤ κ) (hd : 0 < δ) (hs : 0 < s)
+    (hw : ‖w‖ ≤ 1) (hy : residual X s κ δ w y) (stop : ‖y‖ < s*δ/2) :
+    ∀ i, y i < s * (δ + κ * (1 - ‖w‖)) := by
+  obtain ⟨hn, _, h⟩ := strict_stop hk hd hs hw hy stop
+  apply (direct_iff hk hd hs hw hy).mpr
+  exact ⟨hn, fun i => lt_trans (by linarith only [hd] : κ < κ + δ/2) (h i)⟩
+
 variable {A : E →ₗ[ℝ] EuclideanSpace ℝ ι} {b : EuclideanSpace ℝ ι}
 
 /-- Support-function form of the all-row dual slack. -/
@@ -87,5 +121,7 @@ theorem backtrack (v : E) (hy : ∀ i, y i = max 0 ((b-A w) i))
 end TrainingMargin.Correction
 
 #print axioms TrainingMargin.Correction.strict_stop
+#print axioms TrainingMargin.Correction.direct_iff
+#print axioms TrainingMargin.Correction.norm_implies_direct
 #print axioms TrainingMargin.Correction.progress
 #print axioms TrainingMargin.Correction.backtrack

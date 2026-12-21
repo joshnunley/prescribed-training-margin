@@ -77,6 +77,47 @@ def inspect(folder):
         if name=="paired":
             need(caps[::2]==[31,32], "weight diagnostic")
         print(name,"success counts",counts,"bounds below stop requirement",caps)
+    stopping = rows(folder,"stopping")
+    groups = [(f,k) for f,near in zip(fams,(.31,.20)) for k in (0.,.1,near)]
+    expected = [[32,32,32,32],[3,32,32,32],[0,2,5,13],
+                [21,32,32,32],[0,23,28,32],[0,0,7,14]]
+    indexed = {(r["family"],float(r["kappa"]),int(r["rep"]),r["test"]):r for r in stopping}
+    tests = ("norm","direct")
+    need(len(indexed)==len(stopping) and set(indexed)==
+         {(f,k,i,t) for f,k in groups for i in range(32) for t in tests}, "stopping coverage")
+    chosen = {(r["family"],int(r["rep"])):int(r["iteration"]) for r in observed}
+    small = {(r["family"],float(r["kappa"]),int(r["rep"])):r for r in rows(folder,"small")}
+    for (f,k),counts in zip(groups,expected):
+        hits = Counter()
+        for i in range(32):
+            times = []
+            for test in tests:
+                r = indexed[f,k,i,test]
+                trials, ok = int(r["trials"]), int(r["success"])
+                thr, res = float(r["threshold"]), float(r["residual"])
+                need(int(r["chosen"])==chosen[f,i] and float(r["delta"])==1/32, "direction or buffer")
+                need(0<=int(r["accepted"])<=trials<=343 and (ok or trials==343), "stopping trials")
+                need(int(r["products"])==35+2*trials+ok, "matrix product accounting")
+                need(math.isfinite(res) and res>=0 and ok==int(res<thr), "exit condition")
+                if test=="norm":
+                    need(thr==1/2048, "norm threshold")
+                    earlier = small.get((f,k,i))
+                    if earlier:
+                        need(int(earlier["success"])==int(ok and trials<=49) and
+                             int(earlier["trials"])==min(49,trials), "old trajectory")
+                else:
+                    need(1/1024-1.e-14<=thr<=(1/32+k)/32+1.e-14, "direct threshold")
+                if ok:
+                    need(float(r["margin"])>k+(1/64 if test=="norm" else 0), "strict margin")
+                    for cap in (49,343):
+                        hits[cap,test] += trials<=cap
+                else:
+                    need(r["margin"]=="", "unverified margin")
+                times.append(trials if ok else math.inf)
+            need(times[1]<=times[0], "direct test later than norm test")
+        actual = [hits[c,t] for c in (49,343) for t in tests]
+        need(actual==counts, "stopping counts")
+        print(f,k,"norm/direct at 49 and 343 trials",actual)
     diag = rows(folder,"diagnostic")
     families = fams + ("threshold","logistic","probit")
     need(Counter((r["family"],int(r["d"])) for r in diag) ==

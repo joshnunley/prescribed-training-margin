@@ -12,9 +12,9 @@ With Python 3.10 or newer, Git and [elan](https://github.com/leanprover/elan) on
 python3 verify.py
 ```
 
-This checks the [file inventory](SHA256SUMS), reproduces the table and diagnostic counts from saved observations, obtains the pinned dependencies, runs eight negative tests and rebuilds all 16 project modules with fresh outputs. Expect 64 named theorem types and axiom reports and 16 definitions or structures. The [full inspection](logs/inspection.log) includes generated entries and checks 125 declarations. The first run needs network access and space for Lean and Mathlib unless their caches are supplied. See [reproduction details](REPRODUCE.md).
+This checks the [file inventory](SHA256SUMS), reproduces the table and diagnostic counts from saved observations, obtains the pinned dependencies, runs eight negative tests and rebuilds all 16 project modules with fresh outputs. Expect 66 named theorem types and axiom reports and 16 definitions or structures. The [full inspection](logs/inspection.log) includes generated entries and checks 127 declarations. The first run needs network access and space for Lean and Mathlib unless their caches are supplied. See [reproduction details](REPRODUCE.md).
 
-To regenerate the five CSV files and [Figure 1](examples/margin.pdf) in a **new** directory, install [the numerical dependencies](requirements.txt) in a Python 3.12 environment and run the full command below. This includes the Lean verification.
+To regenerate the six CSV files and [Figure 1](examples/margin.pdf) in a **new** directory, install [the numerical dependencies](requirements.txt) in a Python 3.12 environment and run the full command below. This includes the Lean verification.
 
 ```sh
 python3 -m pip install -r requirements.txt
@@ -27,6 +27,7 @@ For a lightweight inspection of the saved evidence, `python3 verify.py --audit` 
 
 * [fast.py](illustrations/fast.py) takes the signed matrix and desired margin. Check `result.success` before using the returned direction. At finite sizes the correction cap can be exhausted even at zero margin.
 * [simulate.py](illustrations/simulate.py) and [adaptive.py](illustrations/adaptive.py) use fixed-height quadratic programs for the paper's figure and table. They record achieved margins after normalization.
+* For the post hoc variant in §7.1 use `train(X, kappa, small_buffer=True, direct=True, cubic=True)` from [fast.py](illustrations/fast.py). It tests the requested strict margin directly, using the residual. [stopping.py](illustrations/stopping.py) compares both tests and trial caps. At the two near-endpoint targets fewer than half the samples passed even with this change.
 * [paired.py](illustrations/paired.py) runs the actual product procedure on the same samples. [diagnose.py](illustrations/diagnose.py) covers all four named families, with separate tests for flipped and noiseless thresholds.
 
 OpenAI Codex (GPT-6) assisted extensively with mathematical development, implementation, Lean proofs, exposition and testing. The [guide](SCOPE.md) identifies which conclusions require the paper's written arguments.

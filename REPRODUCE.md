@@ -12,8 +12,8 @@ Expected terminal summary includes
 
 ```text
 All 8 negative tests passed.
-PASS 16 modules, 125 entries, 125 distinct names, 99 theorem entries
-64 theorem types and axiom reports, 16 definition or structure displays.
+PASS 16 modules, 127 entries, 127 distinct names, 101 theorem entries
+66 theorem types and axiom reports, 16 definition or structure displays.
 ```
 
 For the table alone run `python3 illustrations/report.py examples`. For an integrity check that includes the stored reports and table use `python3 verify.py --audit`. Neither command runs Lean.
@@ -48,3 +48,25 @@ Each of 32 replicates in each model starts NumPy's default generator with [27122
 [fast.py](illustrations/fast.py) learns the axis internally. Call `train(X, kappa)` on signed rows. The input has no model identifier or true direction. With J = ⌈log n⌉, form A = X/√n, b = (κ+δ)1/√n and M = J^(1/8). The simultaneous ascent and descent stage averages pre-update iterates. The correction tests the quadratic model of **twice** the loss, retains the curvature across trials and stops when the residual norm is below δ/(2√n). After success it explicitly checks every signed margin. The product counter includes this check and validation, and excludes separate evaluation by the diagnostic. A failure returns a default vector and a false success flag.
 
 [paired.py](illustrations/paired.py) uses the exact same 64 samples at zero and at 0.31 or 0.20 respectively. For δ = J^(−1/8), all 128 runs hit the cap J² = 49. At zero, the numerical upper bounds from normalized nonnegative solver weights were below δ/2 in 31 and 32 samples. The optional `small_buffer=True` changes just δ to 1/√n. In this follow-up, 32 and 21 runs passed at zero and none at the larger margins. [diagnose.py](illustrations/diagnose.py) separately uses one replicate per family at d = 512 and 4096, n = 1024. It adds a noiseless threshold, unit-slope logistic and unit-slope probit, using indices 2, 3, 4. Its larger-aspect cases test a successful exit. The experiments do not estimate a convergence rate.
+
+### Direct stopping in §7.1
+
+[stopping.py](illustrations/stopping.py) tests an alternative devised after observing the initial failures. It uses the same 64 samples. For each it runs both stopping rules at 0, 0.1 and the model's near-endpoint target with δ = 1/√n and up to J³ = 343 trials. Starting at trial zero with the averaged vector, it checks the current iterate, including the state after the last allowed trial. The first-success index also determines success at J² = 49. Rejected trials count toward the budget. The full command regenerates [stopping.csv](examples/stopping.csv). To run just this diagnostic in a new directory:
+
+```sh
+mkdir ../direct-run
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 illustrations/stopping.py ../direct-run
+```
+
+For the norm test the residual column is ‖y‖₂ and the threshold is δ/(2√n). For direct stopping the column is max yᵢ and the threshold is (δ+κ(1−‖w‖))/√n. Both require strict inequality. Failures have an empty margin. The product count on these runs is 35 plus twice the trial count plus one on success, from 13 axis products, seven validation scores computed as products, 14 saddle updates of either type, one initial forward pass and the checks during correction. The extra evaluation of the final margin and the audit callback are excluded.
+
+On each norm-test trajectory the callback compares the raw minimum of Xw to κ‖w‖, requires w ≠ 0 and checks agreement with the residual test at every visit. It also checks the implication from norm success and records the first direct hit. A separate run actually stops there and must agree. Expect 31,155 state comparisons on the recorded platform. [report.py](illustrations/report.py) checks both caps, strict margins, paired direction indices, the overlap with the earlier 49-trial runs and the counts below. These are diagnostic comparisons on the same samples used to choose the rule.
+
+| Model | κ | Norm 49 | Direct 49 | Norm 343 | Direct 343 |
+|---|---:|---:|---:|---:|---:|
+| Location | 0 | 32 | 32 | 32 | 32 |
+| Location | 0.10 | 3 | 32 | 32 | 32 |
+| Location | 0.31 | 0 | 2 | 5 | 13 |
+| Flips | 0 | 21 | 32 | 32 | 32 |
+| Flips | 0.10 | 0 | 23 | 28 | 32 |
+| Flips | 0.20 | 0 | 0 | 7 | 14 |

@@ -195,6 +195,14 @@ TrainingMargin.Correction.strict_stop.{u_1, u_2} {ι : Type u_1} {E : Type u_2} 
   (hd : 0 < δ) (hs : 0 < s) (hw : ‖w‖ ≤ 1) (hy : TrainingMargin.Correction.residual X s κ δ w y)
   (stop : ‖y‖ < s * δ / 2) :
   w ≠ 0 ∧ ‖TrainingMargin.unit w‖ = 1 ∧ ∀ (i : ι), κ + δ / 2 < inner ℝ (X i) (TrainingMargin.unit w)
+TrainingMargin.Correction.direct_iff.{u_1, u_2} {ι : Type u_1} {E : Type u_2} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] {X : ι → E} {κ δ s : ℝ} {w : E} {y : EuclideanSpace ℝ ι} [Nonempty ι] (hk : 0 ≤ κ)
+  (hd : 0 < δ) (hs : 0 < s) (hw : ‖w‖ ≤ 1) (hy : TrainingMargin.Correction.residual X s κ δ w y) :
+  (∀ (i : ι), y.ofLp i < s * (δ + κ * (1 - ‖w‖))) ↔ w ≠ 0 ∧ ∀ (i : ι), κ < inner ℝ (X i) (TrainingMargin.unit w)
+TrainingMargin.Correction.norm_implies_direct.{u_1, u_2} {ι : Type u_1} {E : Type u_2} [Fintype ι]
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] {X : ι → E} {κ δ s : ℝ} {w : E} {y : EuclideanSpace ℝ ι} [Nonempty ι]
+  (hk : 0 ≤ κ) (hd : 0 < δ) (hs : 0 < s) (hw : ‖w‖ ≤ 1) (hy : TrainingMargin.Correction.residual X s κ δ w y)
+  (stop : ‖y‖ < s * δ / 2) (i : ι) : y.ofLp i < s * (δ + κ * (1 - ‖w‖))
 TrainingMargin.Correction.progress.{u_1, u_2} {ι : Type u_1} {E : Type u_2} [Fintype ι] [NormedAddCommGroup E]
   [InnerProductSpace ℝ E] {c : ℝ} {w : E} {y : EuclideanSpace ℝ ι} {A : E →ₗ[ℝ] EuclideanSpace ℝ ι}
   {b : EuclideanSpace ℝ ι} (sl : TrainingMargin.Correction.Slack A b c)

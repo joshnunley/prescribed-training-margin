@@ -79,8 +79,26 @@ def project(x, radius=1.):
     return x / max(1., np.linalg.norm(x)/radius)
 
 
-def train(X, kappa, *, small_buffer=False):
-    """One implementation in floating point. Inspect success before using w."""
+def stops(y, w, kappa, delta, direct):
+    """The direct test reuses the residual. No extra product is needed."""
+    scale = np.sqrt(len(y))
+    if direct:
+        r = np.linalg.norm(w)
+        threshold = (delta + kappa*(1.-r))/scale
+        residual = np.max(y)
+        return r > 0. and residual < threshold, threshold, residual
+    threshold = delta/(2*scale)
+    residual = np.linalg.norm(y)
+    return residual < threshold, threshold, residual
+
+
+def train(X, kappa, *, small_buffer=False, direct=False, cubic=False, audit=None):
+    """Return a flagged result. direct selects the componentwise test and cubic the J³ cap.
+
+    The optional audit callback observes each visited state. Extra products for
+    this diagnostic are outside the learning rule's count. Inspect success
+    before using w. The fallback on failure is only a placeholder direction.
+    """
     if kappa < 0 or not np.isfinite(kappa) or not np.isfinite(X).all():
         raise ValueError("nonfinite input or negative margin")
     axis, chosen, products = direction(X)
@@ -90,7 +108,7 @@ def train(X, kappa, *, small_buffer=False):
     M = J**(1/8)
     A = X / np.sqrt(n)
     b = (kappa+delta)/np.sqrt(n)
-    threshold = delta/(2*np.sqrt(n))
+    limit = J**3 if cubic else J**2
 
     w, y = np.zeros(d), np.zeros(n)
     total = np.zeros(d)
@@ -106,7 +124,12 @@ def train(X, kappa, *, small_buffer=False):
     products += 1
     K = 1.
     accepted = trials = 0
-    while np.linalg.norm(y) >= threshold and trials < J**2:
+    while True:
+        passed, threshold, residual = stops(y, w, kappa, delta, direct)
+        if audit is not None:
+            audit(w, y, trials, delta)
+        if passed or trials == limit:
+            break
         grad = -(A.T@y)
         w1 = project(w-grad/K)
         s = w1-w
@@ -118,8 +141,7 @@ def train(X, kappa, *, small_buffer=False):
             accepted += 1
         else:
             K *= 2.
-    residual = np.linalg.norm(y)
-    ok = residual < threshold and np.linalg.norm(w) > 0.
+    ok = passed and np.linalg.norm(w) > 0.
     if ok:
         w = w / np.linalg.norm(w)
         # A posterior check for floating point error. Count this extra product.

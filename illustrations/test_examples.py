@@ -1,7 +1,7 @@
 """Illustration self-tests only. No floating point predicate is a theorem assumption."""
 import math
 import numpy as np
-from fast import direction, project, train
+from fast import direction, project, train, stops
 from curves import FlippedThreshold, moments
 from diagnose import signed
 
@@ -12,6 +12,19 @@ def run():
     assert i == 0 and count == 1 and np.linalg.norm(axis) == 1.
     failure = train(zeros, 0.)
     assert not failure.success and failure.trials == 9
+    delta = 1/4
+    assert not stops(np.full(16,delta/4),np.zeros(8),0.,delta,True)[0]
+    # Test strictness exactly on the boundary and on either side.
+    w = np.array([.5])
+    k = .25
+    tied_y = np.full(16,(delta+k*.5)/4)
+    assert not stops(tied_y,w,k,delta,True)[0]
+    assert not stops(np.nextafter(tied_y,1.),w,k,delta,True)[0]
+    assert stops(np.nextafter(tied_y,0.),w,k,delta,True)[0]
+    no = train(zeros,0.,small_buffer=True,cubic=True,direct=True)
+    assert not no.success and no.trials==27
+    yes = train(np.ones((16,1)),k,small_buffer=True,cubic=True,direct=True)
+    assert yes.success and yes.w[0]==1. and yes.trials==0
     for x in (-1., float("nan")):
         try:
             train(zeros,x)

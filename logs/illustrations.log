@@ -50,14 +50,24 @@ location targets [0.0, 0.31] success counts [0, 0] max convex-combination norm 0
 flips targets [0.0, 0.2] success counts [0, 0] max convex-combination norm 0.2840405856874965 caps below half buffer 32
 location targets [0.0, 0.31] success counts [32, 0] max convex-combination norm 0.3974864051640034 caps below half buffer 0
 flips targets [0.0, 0.2] success counts [21, 0] max convex-combination norm 0.2840405856874965 caps below half buffer 0
+Checked location including rejected trials
+Checked flips including rejected trials
+Raw and residual-based direct tests agree at 31155 visited states.
 location 20.68 (0.04) 22.13 (0.09) 22.31 (0.09) 28.32 (0.15) 6.19 (0.10) 6.01 (0.10)
 flips 29.15 (0.13) 30.71 (0.17) 31.17 (0.18) 34.30 (0.20) 3.59 (0.10) 3.13 (0.12)
 paired success counts [0, 0, 0, 0] bounds below stop requirement [31, 32, 32, 32]
 small success counts [32, 0, 21, 0] bounds below stop requirement [0, 12, 0, 11]
+location 0.0 norm/direct at 49 and 343 trials [32, 32, 32, 32]
+location 0.1 norm/direct at 49 and 343 trials [3, 32, 32, 32]
+location 0.31 norm/direct at 49 and 343 trials [0, 2, 5, 13]
+flips 0.0 norm/direct at 49 and 343 trials [21, 32, 32, 32]
+flips 0.1 norm/direct at 49 and 343 trials [0, 23, 28, 32]
+flips 0.2 norm/direct at 49 and 343 trials [0, 0, 7, 14]
 Illustrations only. Table, paired gains and diagnostic counts agree.
-1f0436355898cad60b347c9653f07723b548100909ed9f8f8e5fe3ac1a57b49d diagnostic.csv
-57117fac54025cb59a127fcc85514a7e695689aba379add052a9e78862f0adff margin.pdf
-12751fd42ed232c3978819c7c2f534157f016c4c66b3d18db832812334d2186b observed.csv
-6474159eb689f6bffc1df219f25249778ae09b6f711357f523997337df932d69 paired.csv
-e2bd5e0945d24781b99d7a36b8b0b05a6af4cf18a7006961f43ed7e02c14fab0 samples.csv
-ac3b006cc8523c60450e49f556e8d6504f1be6f9beab792c506064949773bcf4 small.csv
+1f0436355898cad60b347c9653f07723b548100909ed9f8f8e5fe3ac1a57b49d  diagnostic.csv
+57117fac54025cb59a127fcc85514a7e695689aba379add052a9e78862f0adff  margin.pdf
+12751fd42ed232c3978819c7c2f534157f016c4c66b3d18db832812334d2186b  observed.csv
+6474159eb689f6bffc1df219f25249778ae09b6f711357f523997337df932d69  paired.csv
+e2bd5e0945d24781b99d7a36b8b0b05a6af4cf18a7006961f43ed7e02c14fab0  samples.csv
+ac3b006cc8523c60450e49f556e8d6504f1be6f9beab792c506064949773bcf4  small.csv
+3131492b4e935f13443aa87bf40de551078513e92d9ff5c45020889ba0576941  stopping.csv

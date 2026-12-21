@@ -1,6 +1,6 @@
 # From the paper to Lean
 
-Use the sections and equation labels of *Optimal Generalization at a Prescribed Training Margin*. All names below have prefix `TrainingMargin.`. The [Lean requests](checks/Statements.lean) and [exact output](logs/statements.log) cover every public definition, structure and named theorem in this set of files. See [direct axiom reports](logs/lean.log) and [full module inspection](logs/inspection.log). No mathematical implication depends on numerical output.
+Use the sections and equations of *Optimal Generalization at a Prescribed Training Margin* (standalone main.tex SHA-256 `a004b20b5a0e8434be5251f29a67a28038dfd3bdb05c0818609a413515821dee`). All names below have prefix `TrainingMargin.`. The [Lean requests](checks/Statements.lean) and [exact output](logs/statements.log) cover every public definition, structure and named theorem in this set of files. See [direct axiom reports](logs/lean.log) and [full module inspection](logs/inspection.log). No mathematical implication depends on numerical output.
 
 ## Theorem 1 and the input from Proposition 8
 
@@ -36,5 +36,7 @@ Corollary 4 on the oracle gap and Corollary 5 on high signal are written analyti
 The model-specific guarantees require each fixed margin strictly below a positive limiting maximum. There is no assertion about exact feasibility at critical equality. The endpoint also concerns a positive limiting maximum. The result for the general scalar model requires uniqueness. The efficient rule additionally requires (24).
 
 ## Section 7
+
+**Direct stopping in §7.1.** [Correction.direct_iff and Correction.norm_implies_direct](lean/MarginCorrection.lean) use κ ≥ 0, δ > 0, s = 1/√n > 0, ‖w‖ ≤ 1, a nonempty row set and the exact residual yᵢ = max(0,s(κ+δ−⟨Xᵢ,w⟩)). The first theorem identifies the strict bound yᵢ < s(δ+κ(1−‖w‖)) for every i with w ≠ 0 and all normalized scores above κ. The second assumes finitely many rows and shows ‖y‖ < sδ/2 implies all those coordinate bounds. The guarantee about first success follows in writing on a shared trajectory. The geometric movement bound applies to every prefix. In the [implementation](illustrations/fast.py), `stops` takes a maximum for the direct rule, checks nonzero norm explicitly and uses a strict comparison. An extra product checks success after normalization. The [sample audit](illustrations/stopping.py) tests both forms of the rule on floating point data. It cannot supply exact real residuals to Lean.
 
 [combination, margin_cap, height_projection](lean/MarginWitness.lean) are exact inequalities. For nonnegative weights summing to one, the norm of the convex combination of rows bounds the margin. The height result assumes exact primal inequalities, a multiplier representation and complementarity at a nonzero vector. The programs use floating point approximations. The [reproduction guide](REPRODUCE.md) gives the scaling, observed residual checks and empirical limitations. No fitted solution, quadrature or simulated estimate is used as a Lean premise.

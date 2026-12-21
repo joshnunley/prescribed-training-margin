@@ -73,6 +73,8 @@ import MarginWitness
 #check TrainingMargin.Endpoint.displacement
 #check TrainingMargin.Endpoint.risk
 #check TrainingMargin.Correction.strict_stop
+#check TrainingMargin.Correction.direct_iff
+#check TrainingMargin.Correction.norm_implies_direct
 #check TrainingMargin.Correction.progress
 #check TrainingMargin.Correction.backtrack
 #check TrainingMargin.Correction.contract

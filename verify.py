@@ -17,7 +17,7 @@ CHECKS = ROOT / "checks"
 TOOLCHAIN = "leanprover/lean4:v4.33.1"
 MATHLIB = "0df444a360eaa60ab8c11dca51a86af692955474"
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
-SUMMARY = "PASS 16 modules, 125 entries, 125 distinct names, 99 theorem entries"
+SUMMARY = "PASS 16 modules, 127 entries, 127 distinct names, 101 theorem entries"
 
 
 class BadCheck(Exception):
@@ -66,7 +66,7 @@ def inventory(src=SRC):
         targets[name] = re.findall(r"^#print axioms (\S+)$",s,re.M)
     proofs = [p for group in targets.values() for p in group]
     statements = read(CHECKS/"Statements.lean")
-    require(len(set(proofs))==len(proofs)==64 and
+    require(len(set(proofs))==len(proofs)==66 and
             re.findall(r"^#check (\S+)$",statements,re.M)==proofs,"theorem list")
     require(len(re.findall(r"^#print ",statements,re.M))==16,"definition list")
     return targets
@@ -96,7 +96,7 @@ def audit(targets, log, inspected):
             entries[name]=(module,kind)
             modules[module] -= 1
     require(set(modules)==set(targets) and not any(modules.values()),"incomplete inspection")
-    require(len(entries)==125 and sum(k=="proof" for _,k in entries.values())==99
+    require(len(entries)==127 and sum(k=="proof" for _,k in entries.values())==101
             and inspected.splitlines()[-1]==SUMMARY,"declaration counts")
     for module,names in targets.items():
         for name in names:
@@ -232,13 +232,14 @@ def run(args):
         require(log==direct and new==inspection, "fresh proof reports differ")
         require(lean(CHECKS/"Statements.lean",env).split()==types.split(), "statement display differs")
         print(SUMMARY,flush=True)
-        print("64 theorem types and axiom reports, 16 definition or structure displays.",flush=True)
+        print("66 theorem types and axiom reports, 16 definition or structure displays.",flush=True)
     if args.reproduce:
         out = Path(args.reproduce).resolve()
         out.mkdir(parents=True,exist_ok=False)
         for name,argv in [("test_examples",[]),("simulate",["1024","32",out/"samples.csv"]),
                           ("adaptive",["1024","32",out/"observed.csv"]),("figure",[out]),
-                          ("diagnose",[out/"diagnostic.csv"]),("paired",[out]),("report",[out])]:
+                          ("diagnose",[out/"diagnostic.csv"]),("paired",[out]),
+                          ("stopping",[out]),("report",[out])]:
             subprocess.check_call([sys.executable,"-u",name+".py",*map(str,argv)],
                                   cwd=ROOT/"illustrations",env=env)
         for path in sorted(out.iterdir()):
