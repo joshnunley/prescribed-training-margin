@@ -1,6 +1,6 @@
 # From the paper to Lean
 
-Use the sections and equations of *Optimal Generalization at a Prescribed Training Margin* (standalone main.tex SHA-256 `a004b20b5a0e8434be5251f29a67a28038dfd3bdb05c0818609a413515821dee`). All names below have prefix `TrainingMargin.`. The [Lean requests](checks/Statements.lean) and [exact output](logs/statements.log) cover every public definition, structure and named theorem in this set of files. See [direct axiom reports](logs/lean.log) and [full module inspection](logs/inspection.log). No mathematical implication depends on numerical output.
+Use the sections and equations of *Optimal Generalization at a Prescribed Training Margin* (standalone main.tex SHA-256 `37fe235de100fd66e60e2383f9d14ca6c003cc3277345169196ed6b19fd1cd75`). All names below have prefix `TrainingMargin.`. The [Lean requests](checks/Statements.lean) and [exact output](logs/statements.log) cover every public definition, structure and named theorem in this set of files. See [direct axiom reports](logs/lean.log) and [full module inspection](logs/inspection.log). No mathematical implication depends on numerical output.
 
 ## Theorem 1 and the input from Proposition 8
 
