@@ -1,0 +1,276 @@
+def TrainingMargin.cone.{u_1, u_2} : {ι : Type u_1} →
+  {E : Type u_2} → [inst : NormedAddCommGroup E] → [InnerProductSpace ℝ E] → (ι → E) → ℝ → Set E :=
+fun {ι} {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] X κ => {w | ∀ (i : ι), κ * ‖w‖ ≤ inner ℝ (X i) w}
+def TrainingMargin.feasible.{u_1, u_2} : {ι : Type u_1} →
+  {E : Type u_2} → [inst : NormedAddCommGroup E] → [InnerProductSpace ℝ E] → (ι → E) → ℝ → E → Prop :=
+fun {ι} {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] X κ w => ‖w‖ = 1 ∧ ∀ (i : ι), κ ≤ inner ℝ (X i) w
+def TrainingMargin.unit.{u_2} : {E : Type u_2} → [inst : NormedAddCommGroup E] → [InnerProductSpace ℝ E] → E → E :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] x => ‖x‖⁻¹ • x
+structure TrainingMargin.Projection.{u_1, u_2} {ι : Type u_1} {E : Type u_2} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] (X : ι → E) (κ : ℝ) (e v : E) : Prop
+number of parameters: 8
+fields:
+  TrainingMargin.Projection.mem : v ∈ TrainingMargin.cone X κ
+  TrainingMargin.Projection.polar : ∀ w ∈ TrainingMargin.cone X κ, inner ℝ (e - v) w ≤ 0
+  TrainingMargin.Projection.orth : inner ℝ (e - v) v = 0
+constructor:
+  TrainingMargin.Projection.mk.{u_1, u_2} {ι : Type u_1} {E : Type u_2} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    {X : ι → E} {κ : ℝ} {e v : E} (mem : v ∈ TrainingMargin.cone X κ)
+    (polar : ∀ w ∈ TrainingMargin.cone X κ, inner ℝ (e - v) w ≤ 0) (orth : inner ℝ (e - v) v = 0) :
+    TrainingMargin.Projection X κ e v
+structure TrainingMargin.Cost.Allowed.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+  (F H D : Ω → ℝ) : Prop
+number of parameters: 6
+fields:
+  TrainingMargin.Cost.Allowed.square : MeasureTheory.MemLp D 2 μ
+  TrainingMargin.Cost.Allowed.lower : H ≤ᵐ[μ] D
+  TrainingMargin.Cost.Allowed.orth : ∫ (x : Ω), F x * D x ∂μ = 0
+constructor:
+  TrainingMargin.Cost.Allowed.mk.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {F H D : Ω → ℝ}
+    (square : MeasureTheory.MemLp D 2 μ) (lower : H ≤ᵐ[μ] D) (orth : ∫ (x : Ω), F x * D x ∂μ = 0) :
+    TrainingMargin.Cost.Allowed μ F H D
+def TrainingMargin.Cost.clipped.{u_1} : {Ω : Type u_1} → (Ω → ℝ) → (Ω → ℝ) → ℝ → Ω → ℝ :=
+fun {Ω} H F l x => max (H x) (l * F x)
+def TrainingMargin.Cost.dualValue.{u_1} : {Ω : Type u_1} →
+  [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (Ω → ℝ) → (Ω → ℝ) → ℝ → ℝ :=
+fun {Ω} [MeasurableSpace Ω] μ H F l => ∫ (x : Ω), max 0 (H x - l * F x) ^ 2 ∂μ - l ^ 2 * ∫ (x : Ω), F x ^ 2 ∂μ
+def TrainingMargin.Information.slope : ℝ → ℝ :=
+fun q => (q + Real.log (1 - q)) / 2
+def TrainingMargin.Information.optimal : (ℝ → ℝ) → ℝ → ℝ → Prop :=
+fun Ψ r q =>
+  q ∈ Set.Ico 0 1 ∧
+    ∀ x ∈ Set.Ico 0 1, Ψ x + r * TrainingMargin.Information.slope x ≤ Ψ q + r * TrainingMargin.Information.slope q
+def TrainingMargin.Entropy.positive : ℝ → ℝ :=
+fun x => x * max 0 (Real.log x)
+def TrainingMargin.Axis.orient.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [InnerProductSpace ℝ E] → E → E → E :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] e v => if inner ℝ e v < 0 then -v else v
+def TrainingMargin.Axis.off.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [InnerProductSpace ℝ E] → E → E → E :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] e w => w - inner ℝ w e • e
+def TrainingMargin.Correction.residual.{u_1, u_2} : {ι : Type u_1} →
+  {E : Type u_2} →
+    [inst : NormedAddCommGroup E] → [InnerProductSpace ℝ E] → (ι → E) → ℝ → ℝ → ℝ → E → EuclideanSpace ℝ ι → Prop :=
+fun {ι} {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] X s κ δ w y =>
+  ∀ (i : ι), y.ofLp i = max 0 (s * (κ + δ - inner ℝ (X i) w))
+def TrainingMargin.Correction.Slack.{u_1, u_2} : {ι : Type u_1} →
+  {E : Type u_2} →
+    [Fintype ι] →
+      [inst : NormedAddCommGroup E] →
+        [inst_1 : InnerProductSpace ℝ E] → (E →ₗ[ℝ] EuclideanSpace ℝ ι) → EuclideanSpace ℝ ι → ℝ → Prop :=
+fun {ι} {E} [Fintype ι] [NormedAddCommGroup E] [InnerProductSpace ℝ E] A b c =>
+  ∀ (y : EuclideanSpace ℝ ι), (∀ (i : ι), 0 ≤ y.ofLp i) → ∃ v, ‖v‖ ≤ 1 ∧ c * ‖y‖ ≤ inner ℝ y (A v - b)
+def TrainingMargin.Correction.ball.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [InnerProductSpace ℝ E] → E → E :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] x => if ‖x‖ ≤ 1 then x else TrainingMargin.unit x
+def TrainingMargin.Iteration.step : (ℝ → ℝ) → ℝ → ℝ → ℝ :=
+fun I r s => I s / (I s + r)
+TrainingMargin.norm_unit.{u_2} {E : Type u_2} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {w : E} (hx : w ≠ 0) :
+  ‖TrainingMargin.unit w‖ = 1
+TrainingMargin.cone_zero.{u_1, u_2} {ι : Type u_1} {E : Type u_2} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {X : ι → E} {κ : ℝ} : 0 ∈ TrainingMargin.cone X κ
+TrainingMargin.cone_closed.{u_1, u_2} {ι : Type u_1} {E : Type u_2} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  (X : ι → E) (κ : ℝ) : IsClosed (TrainingMargin.cone X κ)
+TrainingMargin.cone_add.{u_1, u_2} {ι : Type u_1} {E : Type u_2} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {X : ι → E} {w v : E} {κ : ℝ} (hk : 0 ≤ κ) (hw : w ∈ TrainingMargin.cone X κ) (hv : v ∈ TrainingMargin.cone X κ) :
+  w + v ∈ TrainingMargin.cone X κ
+TrainingMargin.cone_smul.{u_1, u_2} {ι : Type u_1} {E : Type u_2} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {X : ι → E} {w : E} {κ a : ℝ} (ha : 0 ≤ a) (hw : w ∈ TrainingMargin.cone X κ) : a • w ∈ TrainingMargin.cone X κ
+TrainingMargin.cone_convex.{u_1, u_2} {ι : Type u_1} {E : Type u_2} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {κ : ℝ} (X : ι → E) (hk : 0 ≤ κ) : Convex ℝ (TrainingMargin.cone X κ)
+TrainingMargin.feasible.mem.{u_1, u_2} {ι : Type u_1} {E : Type u_2} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {X : ι → E} {w : E} {κ : ℝ} (h : TrainingMargin.feasible X κ w) : w ∈ TrainingMargin.cone X κ
+TrainingMargin.cone_unit.{u_1, u_2} {ι : Type u_1} {E : Type u_2} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {X : ι → E} {w : E} {κ : ℝ} (h : w ∈ TrainingMargin.cone X κ) (hw : w ≠ 0) :
+  TrainingMargin.feasible X κ (TrainingMargin.unit w)
+TrainingMargin.projection_exists.{u_1, u_2} {ι : Type u_1} {E : Type u_2} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {κ : ℝ} [CompleteSpace E] (X : ι → E) (e : E) (hk : 0 ≤ κ) : ∃ v, TrainingMargin.Projection X κ e v
+TrainingMargin.Projection.positive.{u_1, u_2} {ι : Type u_1} {E : Type u_2} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] {X : ι → E} {e w v : E} {κ : ℝ} (h : TrainingMargin.Projection X κ e v)
+  (hw : TrainingMargin.feasible X κ w) (hpos : 0 < inner ℝ e w) : v ≠ 0
+TrainingMargin.Projection.value.{u_1, u_2} {ι : Type u_1} {E : Type u_2} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {X : ι → E} {e v : E} {κ : ℝ} (h : TrainingMargin.Projection X κ e v) (hv : v ≠ 0) :
+  inner ℝ e (TrainingMargin.unit v) = ‖v‖
+TrainingMargin.Projection.gap.{u_1, u_2} {ι : Type u_1} {E : Type u_2} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {X : ι → E} {e w v : E} {κ : ℝ} (h : TrainingMargin.Projection X κ e v) (hv : v ≠ 0)
+  (hw : TrainingMargin.feasible X κ w) :
+  inner ℝ e w + ‖v‖ * ‖w - TrainingMargin.unit v‖ ^ 2 / 2 ≤ inner ℝ e (TrainingMargin.unit v)
+TrainingMargin.sum_nonzero.{u_1, u_2} {ι : Type u_1} {E : Type u_2} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {X : ι → E} {w v : E} {κ : ℝ} [Nonempty ι] (hk : 0 < κ) (hw : TrainingMargin.feasible X κ w)
+  (hv : TrainingMargin.feasible X κ v) : w + v ≠ 0
+TrainingMargin.maximum_diameter.{u_1, u_2} {ι : Type u_1} {E : Type u_2} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {X : ι → E} {w v : E} {κ : ℝ} [Nonempty ι] {C : ℝ} (hk : 0 < κ)
+  (cap : ∀ {b : ℝ} {z : E}, TrainingMargin.feasible X b z → b ≤ C) (hw : TrainingMargin.feasible X κ w)
+  (hv : TrainingMargin.feasible X κ v) : C ^ 2 * ‖w - v‖ ^ 2 ≤ 4 * (C ^ 2 - κ ^ 2)
+TrainingMargin.Projection.unique.{u_1, u_2} {ι : Type u_1} {E : Type u_2} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {X : ι → E} {e w v : E} {κ : ℝ} (h : TrainingMargin.Projection X κ e v) (hv : v ≠ 0)
+  (hw : TrainingMargin.feasible X κ w) (hg : inner ℝ e (TrainingMargin.unit v) ≤ inner ℝ e w) :
+  w = TrainingMargin.unit v
+TrainingMargin.Projection.approach.{u_1, u_2} {ι : Type u_1} {E : Type u_2} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] {c : ℝ} {P : ℕ → ι → E} {d : ℕ → ℝ} {e w v : ℕ → E} (hc : 0 < c)
+  (hp : ∀ (n : ℕ), TrainingMargin.Projection (P n) (d n) (e n) (v n)) (hl : ∀ (n : ℕ), c ≤ ‖v n‖)
+  (hf : ∀ (n : ℕ), TrainingMargin.feasible (P n) (d n) (w n))
+  (ha :
+    Filter.Tendsto (fun n => inner ℝ (e n) (TrainingMargin.unit (v n)) - inner ℝ (e n) (w n)) Filter.atTop (nhds 0)) :
+  Filter.Tendsto (fun n => ‖w n - TrainingMargin.unit (v n)‖) Filter.atTop (nhds 0)
+TrainingMargin.Cost.necessary.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {F H D : Ω → ℝ}
+  (f : MeasureTheory.MemLp F 2 μ) (h : MeasureTheory.MemLp H 2 μ) (pos : 0 ≤ᵐ[μ] F)
+  (d : TrainingMargin.Cost.Allowed μ F H D) : ∫ (x : Ω), F x * H x ∂μ ≤ 0
+TrainingMargin.Cost.boundary.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {F H D : Ω → ℝ}
+  (f : MeasureTheory.MemLp F 2 μ) (h : MeasureTheory.MemLp H 2 μ) (pos : ∀ᵐ (x : Ω) ∂μ, 0 < F x)
+  (eq : ∫ (x : Ω), F x * H x ∂μ = 0) (d : TrainingMargin.Cost.Allowed μ F H D) : D =ᵐ[μ] H
+TrainingMargin.Cost.root.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {F H : Ω → ℝ} {l : ℝ}
+  (f : MeasureTheory.MemLp F 2 μ) (h : MeasureTheory.MemLp H 2 μ)
+  (eq : ∫ (x : Ω), F x * TrainingMargin.Cost.clipped H F l x ∂μ = 0) :
+  TrainingMargin.Cost.Allowed μ F H (TrainingMargin.Cost.clipped H F l)
+TrainingMargin.Cost.root_gap.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {F H D : Ω → ℝ}
+  {l : ℝ} (f : MeasureTheory.MemLp F 2 μ) (h : MeasureTheory.MemLp H 2 μ)
+  (eq : ∫ (x : Ω), F x * TrainingMargin.Cost.clipped H F l x ∂μ = 0) (d : TrainingMargin.Cost.Allowed μ F H D) :
+  ∫ (x : Ω), TrainingMargin.Cost.clipped H F l x ^ 2 ∂μ +
+      ∫ (x : Ω), (D x - TrainingMargin.Cost.clipped H F l x) ^ 2 ∂μ ≤
+    ∫ (x : Ω), D x ^ 2 ∂μ
+TrainingMargin.Cost.lower.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {F H D : Ω → ℝ}
+  (f : MeasureTheory.MemLp F 2 μ) (h : MeasureTheory.MemLp H 2 μ) (d : TrainingMargin.Cost.Allowed μ F H D) (l : ℝ) :
+  TrainingMargin.Cost.dualValue μ H F l ≤ ∫ (x : Ω), D x ^ 2 ∂μ
+TrainingMargin.Cost.attained.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {F H : Ω → ℝ}
+  {l : ℝ} (f : MeasureTheory.MemLp F 2 μ) (h : MeasureTheory.MemLp H 2 μ)
+  (eq : ∫ (x : Ω), F x * TrainingMargin.Cost.clipped H F l x ∂μ = 0) :
+  TrainingMargin.Cost.dualValue μ H F l = ∫ (x : Ω), TrainingMargin.Cost.clipped H F l x ^ 2 ∂μ ∧
+    ∀ (t : ℝ), TrainingMargin.Cost.dualValue μ H F t ≤ TrainingMargin.Cost.dualValue μ H F l
+TrainingMargin.Information.falling : StrictAntiOn TrainingMargin.Information.slope (Set.Ico 0 1)
+TrainingMargin.Information.ordered {Ψ : ℝ → ℝ} {r s p q : ℝ} (hr : r < s)
+  (hp : TrainingMargin.Information.optimal Ψ r p) (hq : TrainingMargin.Information.optimal Ψ s q) : q ≤ p
+TrainingMargin.Information.exceptional (Ψ : ℝ → ℝ) :
+  {r | ∃ p q, TrainingMargin.Information.optimal Ψ r p ∧ TrainingMargin.Information.optimal Ψ r q ∧ p < q}.Countable
+TrainingMargin.Information.stationary {p a r : ℝ} (hp : 0 < p) (hq : p < 1)
+  (h : a / (2 * p) + r / 2 * (1 - 1 / (1 - p)) = 0) : a = r * p ^ 2 / (1 - p)
+TrainingMargin.Information.lower_flow {S q s : ℝ} (hs : 0 ≤ S) (hq : q < 1) :
+  (q + Real.log (1 - q) + s * q) / 2 ≤ (S - Real.log (1 + S)) / 2 - q * (S - s) / 2
+TrainingMargin.Entropy.support {r x : ℝ} (hr : 1 < r) (hx : 0 ≤ x) :
+  TrainingMargin.Entropy.positive r + (1 + Real.log r) * (x - r) ≤ TrainingMargin.Entropy.positive x
+TrainingMargin.Entropy.negative {x K : ℝ} (hk : 1 ≤ K) (hx : 0 < x) (h : x ≤ Real.exp (-K)) :
+  -x * Real.log x ≤ K * Real.exp (-K)
+TrainingMargin.Entropy.predictive.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {x : Ω → ℝ} (nn : 0 ≤ᵐ[μ] x) (hi : MeasureTheory.Integrable x μ)
+  (h : MeasureTheory.Integrable (fun t => TrainingMargin.Entropy.positive (x t)) μ) :
+  TrainingMargin.Entropy.positive (∫ (t : Ω), x t ∂μ) ≤ ∫ (t : Ω), TrainingMargin.Entropy.positive (x t) ∂μ
+TrainingMargin.Entropy.tail.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {X Y : Ω → ℝ} {K : ℝ}
+  (hx : MeasureTheory.Integrable X μ) (hy : MeasureTheory.Integrable Y μ)
+  (ht : MeasureTheory.Integrable (fun t => max 0 (X t - K)) μ) (high : ∀ᵐ (t : Ω) ∂μ, 2 * K ≤ Y t)
+  (compare : ∫ (t : Ω), Y t ∂μ ≤ ∫ (t : Ω), X t ∂μ) : ∫ (t : Ω), Y t ∂μ ≤ 2 * ∫ (t : Ω), max 0 (X t - K) ∂μ
+TrainingMargin.Axis.axis_abs.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (e v : E) :
+  inner ℝ e (TrainingMargin.Axis.orient e v) = |inner ℝ e v|
+TrainingMargin.Axis.orth.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {e w : E} (he : ‖e‖ = 1) :
+  inner ℝ (TrainingMargin.Axis.off e w) e = 0
+TrainingMargin.Axis.shrink.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {e w : E} (he : ‖e‖ = 1)
+  (hw : ‖w‖ = 1) : ‖TrainingMargin.Axis.off e w‖ ^ 2 ≤ 1
+TrainingMargin.Axis.split_error.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {e w v : E} {a : ℝ}
+  (he : ‖e‖ = 1) (hw : ‖w‖ = 1) (u : E) (hu : u = v ∨ u = -v) :
+  (inner ℝ w u - a * inner ℝ w e) ^ 2 ≤ 2 * (inner ℝ e u - a) ^ 2 + 2 * inner ℝ (TrainingMargin.Axis.off e w) v ^ 2
+TrainingMargin.Axis.prediction.{u_1, u_2} {E : Type u_1} {Ω : Type u_2} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {e w : E} {a : ℝ} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {V U : Ω → E} (he : ‖e‖ = 1) (hw : ‖w‖ = 1)
+  (sgn : ∀ᵐ (x : Ω) ∂μ, U x = V x ∨ U x = -V x) (fi : MeasureTheory.Integrable (fun x => (inner ℝ e (U x) - a) ^ 2) μ)
+  (fo : MeasureTheory.Integrable (fun x => inner ℝ (TrainingMargin.Axis.off e w) (V x) ^ 2) μ)
+  (fw : MeasureTheory.Integrable (fun x => (inner ℝ w (U x) - a * inner ℝ w e) ^ 2) μ) {ε δ : ℝ} (hd : 0 ≤ δ)
+  (along : ∫ (x : Ω), (inner ℝ e (U x) - a) ^ 2 ∂μ ≤ ε)
+  (moment : ∀ (r : E), inner ℝ r e = 0 → ∫ (x : Ω), inner ℝ r (V x) ^ 2 ∂μ ≤ δ * ‖r‖ ^ 2) :
+  ∫ (x : Ω), (inner ℝ w (U x) - a * inner ℝ w e) ^ 2 ∂μ ≤ 2 * ε + 2 * δ
+TrainingMargin.Transfer.curvature {β t : ℝ} (h : 0 < 1 + β * t) :
+  1 - β * (t / (1 + β * t)) = (1 + β * t)⁻¹ ∧ t / (1 + β * t) / (1 - β * (t / (1 + β * t))) = t
+TrainingMargin.Transfer.cancellation {u p β a : ℝ} (Ψ m L : ℝ) (hu : 0 < u) (hp : 0 < p) (hq : p < 1)
+  (hb : β = (1 - p) / p) (ha : a = u ^ 2 * p ^ 2 / (1 - p)) :
+  -(Ψ + β * m + β ^ 2 * a / 2 - L) + u ^ 2 * (1 / 2 - Real.log (u * √a)) +
+      (u ^ 2 * Real.log (u ^ 2 / β) - L + β * (m - a)) =
+    -(Ψ + u ^ 2 * (p + Real.log (1 - p)) / 2)
+TrainingMargin.Endpoint.displacement {ε h : ℕ → ℝ} {A B : ℝ} (he : ∀ (n : ℕ), 0 < ε n) (hh : ∀ (n : ℕ), 0 ≤ h n)
+  (hb : 0 < B)
+  (taylor : Filter.Tendsto (fun n => (B * h n ^ 2 / 2 - A * ε n) / (ε n + h n ^ 2)) Filter.atTop (nhds 0)) :
+  Filter.Tendsto (fun n => h n / √(ε n)) Filter.atTop (nhds √(2 * A / B))
+TrainingMargin.Endpoint.risk {ε h gain : ℕ → ℝ} {A B D : ℝ} (he : ∀ (n : ℕ), 0 < ε n) (hh : ∀ (n : ℕ), 0 < h n)
+  (hb : 0 < B) (taylor : Filter.Tendsto (fun n => (B * h n ^ 2 / 2 - A * ε n) / (ε n + h n ^ 2)) Filter.atTop (nhds 0))
+  (slope : Filter.Tendsto (fun n => gain n / h n) Filter.atTop (nhds D)) :
+  Filter.Tendsto (fun n => gain n / √(ε n)) Filter.atTop (nhds (D * √(2 * A / B)))
+TrainingMargin.Correction.strict_stop.{u_1, u_2} {ι : Type u_1} {E : Type u_2} [Fintype ι] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] {X : ι → E} {κ δ s : ℝ} {w : E} {y : EuclideanSpace ℝ ι} [Nonempty ι] (hk : 0 ≤ κ)
+  (hd : 0 < δ) (hs : 0 < s) (hw : ‖w‖ ≤ 1) (hy : TrainingMargin.Correction.residual X s κ δ w y)
+  (stop : ‖y‖ < s * δ / 2) :
+  w ≠ 0 ∧ ‖TrainingMargin.unit w‖ = 1 ∧ ∀ (i : ι), κ + δ / 2 < inner ℝ (X i) (TrainingMargin.unit w)
+TrainingMargin.Correction.progress.{u_1, u_2} {ι : Type u_1} {E : Type u_2} [Fintype ι] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] {c : ℝ} {w : E} {y : EuclideanSpace ℝ ι} {A : E →ₗ[ℝ] EuclideanSpace ℝ ι}
+  {b : EuclideanSpace ℝ ι} (sl : TrainingMargin.Correction.Slack A b c)
+  (hy : ∀ (i : ι), y.ofLp i = max 0 ((b - A w).ofLp i)) : ∃ v, ‖v‖ ≤ 1 ∧ c * ‖y‖ + ‖y‖ ^ 2 ≤ inner ℝ y (A (v - w))
+TrainingMargin.Correction.backtrack.{u_1, u_2} {ι : Type u_1} {E : Type u_2} [Fintype ι] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] {K : ℝ} {w : E} {y : EuclideanSpace ℝ ι} {A : E →ₗ[ℝ] EuclideanSpace ℝ ι}
+  {b : EuclideanSpace ℝ ι} (v : E) (hy : ∀ (i : ι), y.ofLp i = max 0 ((b - A w).ofLp i)) (z : EuclideanSpace ℝ ι)
+  (hz : ∀ (i : ι), z.ofLp i = max 0 ((b - A v).ofLp i)) (bound : ∀ (x : E), ‖A x‖ ^ 2 ≤ K * ‖x‖ ^ 2) :
+  ‖z‖ ^ 2 ≤ ‖y‖ ^ 2 - 2 * inner ℝ y (A (v - w)) + K * ‖v - w‖ ^ 2
+TrainingMargin.Correction.contract.{u_1, u_2} {ι : Type u_1} {E : Type u_2} [Fintype ι] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] {A : E →ₗ[ℝ] EuclideanSpace ℝ ι} {b y z : EuclideanSpace ℝ ι} {w : E} {K α c : ℝ}
+  (hw : ‖w‖ ≤ 1) (sl : TrainingMargin.Correction.Slack A b c) (hy : ∀ (i : ι), y.ofLp i = max 0 ((b - A w).ofLp i))
+  (test : ∀ (x : E), ‖x‖ ≤ 1 → ‖z‖ ^ 2 ≤ ‖y‖ ^ 2 - 2 * inner ℝ y (A (x - w)) + K * ‖x - w‖ ^ 2) (hk : 0 ≤ K)
+  (ha : 0 ≤ α) (hc : 4 * K * α ≤ c) (hb : α * ‖y‖ ≤ 1) : ‖z‖ ^ 2 ≤ (1 - α * c) * ‖y‖ ^ 2
+TrainingMargin.Correction.motion.{u_1, u_2} {ι : Type u_1} {E : Type u_2} [Fintype ι] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] {A : E →ₗ[ℝ] EuclideanSpace ℝ ι} {y : EuclideanSpace ℝ ι} {w v : E} {K B : ℝ} (hw : ‖w‖ ≤ 1)
+  (hb : 0 ≤ B)
+  (model :
+    ∀ (x : E), ‖x‖ ≤ 1 → K * ‖v - w‖ ^ 2 - 2 * inner ℝ y (A (v - w)) ≤ K * ‖x - w‖ ^ 2 - 2 * inner ℝ y (A (x - w)))
+  (hk : 1 ≤ K) (hA : ∀ (x : E), ‖A x‖ ≤ B * ‖x‖) : ‖v - w‖ ≤ 2 * B * ‖y‖
+TrainingMargin.Correction.inside.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (x : E) :
+  ‖TrainingMargin.Correction.ball x‖ ≤ 1
+TrainingMargin.Correction.closest.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {z : E} (x : E)
+  (hz : ‖z‖ ≤ 1) : ‖TrainingMargin.Correction.ball x - x‖ ≤ ‖z - x‖
+TrainingMargin.Correction.minimizes.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {w z g : E}
+  {K : ℝ} (hk : 0 < K) (hz : ‖z‖ ≤ 1) :
+  have v := TrainingMargin.Correction.ball (w + K⁻¹ • g);
+  K * ‖v - w‖ ^ 2 - 2 * inner ℝ g (v - w) ≤ K * ‖z - w‖ ^ 2 - 2 * inner ℝ g (z - w)
+TrainingMargin.Correction.step_length.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {w g : E}
+  {K : ℝ} (hk : 1 ≤ K) (hw : ‖w‖ ≤ 1) : ‖TrainingMargin.Correction.ball (w + K⁻¹ • g) - w‖ ≤ ‖g‖
+TrainingMargin.Correction.transfer.{u_1, u_2} {ι : Type u_1} {E : Type u_2} [Fintype ι] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] {A B : E →ₗ[ℝ] EuclideanSpace ℝ ι} {b d : EuclideanSpace ℝ ι} {c ε δ : ℝ}
+  (h : TrainingMargin.Correction.Slack A b c) (hb : ‖b - d‖ ≤ δ) (hm : ∀ (x : E), ‖x‖ ≤ 1 → ‖A x - B x‖ ≤ ε) :
+  TrainingMargin.Correction.Slack B d (c - ε - δ)
+TrainingMargin.Correction.near_parallel.{u_2} {E : Type u_2} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {y f : E}
+  (hy : ‖y‖ = 1) (hf : ‖f‖ = 1) (align : 0 ≤ inner ℝ y f) : ‖y - f‖ ^ 2 ≤ 2 * ‖y - inner ℝ y f • f‖ ^ 2
+TrainingMargin.Correction.two_cases.{u_2} {E : Type u_2} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {ε : ℝ}
+  {y f : E} {G : E → ℝ} {a k L r : ℝ} (hy : ‖y‖ = 1) (hf : ‖f‖ = 1) (align : 0 ≤ inner ℝ y f)
+  (lip : G f - G y ≤ L * ‖y - f‖) (far : a * ‖y - inner ℝ y f • f‖ - ε ≤ G y) (near : k ≤ G f) (ha : 0 ≤ a) (hl : 0 ≤ L)
+  (hr : 0 ≤ r) (small : 2 * L * r ≤ k / 2) (err : ε ≤ a * r / 2) : min (a * r / 2) (k / 2) ≤ G y
+TrainingMargin.Iteration.logistic {I : ℝ → ℝ} (reg : ∀ x ∈ Set.Ioo 0 1, ∃ b, HasDerivAt I b x ∧ (1 - x) * b ≤ I x) :
+  AntitoneOn (fun x => (1 - x) * I x) (Set.Ioo 0 1)
+TrainingMargin.Iteration.threshold {I : ℝ → ℝ} {ρ : ℝ} {U : ℝ → ℝ} (hρ' : ρ ≤ 1)
+  (rep : ∀ x ∈ Set.Ioo 0 1, I x = U x / (1 - ρ * x)) (pos : ∀ x ∈ Set.Ioo 0 1, 0 ≤ U x)
+  (mono : AntitoneOn U (Set.Ioo 0 1)) : AntitoneOn (fun x => (1 - x) * I x) (Set.Ioo 0 1)
+TrainingMargin.Iteration.easy {I : ℝ → ℝ} {p r : ℝ} (hr : 0 < r) (hp : p ∈ Set.Ioo 0 1)
+  (positive : ∀ x ∈ Set.Ico 0 1, 0 < I x) (mono : AntitoneOn (fun x => (1 - x) * I x) (Set.Ioo 0 1))
+  (fixed : (1 - p) * I p = r * p) :
+  (∀ x ∈ Set.Ico 0 p, x < TrainingMargin.Iteration.step I r x) ∧
+    ∀ x ∈ Set.Ioo p 1, TrainingMargin.Iteration.step I r x < x
+TrainingMargin.Iteration.converge {p : ℝ} {T : ℝ → ℝ} {x : ℕ → ℝ} (hp : 0 ≤ p) (ct : ContinuousOn T (Set.Icc 0 p))
+  (mo : MonotoneOn T (Set.Icc 0 p)) (fx : T p = p) (lt : ∀ y ∈ Set.Ico 0 p, y < T y) (x0 : x 0 = 0)
+  (rec : ∀ (n : ℕ), x (n + 1) = T (x n)) : Filter.Tendsto x Filter.atTop (nhds p)
+TrainingMargin.Adaptive.linearization.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {w h b p : E}
+  {C t : ℝ} (ht : 0 ≤ t) (hb : ‖b - w‖ ^ 2 ≤ C) (best : inner ℝ (w - h) b ≤ inner ℝ (w - h) p) :
+  ‖w + t • (b - w) - h‖ ^ 2 - ‖p - h‖ ^ 2 ≤ (1 - t) * (‖w - h‖ ^ 2 - ‖p - h‖ ^ 2) + C * t ^ 2
+TrainingMargin.Adaptive.fit_rate (g : ℕ → ℝ) {C : ℝ} (hc : 0 ≤ C)
+  (step : ∀ (j : ℕ), g (j + 1) ≤ (1 - 2 / (↑j + 2)) * g j + C * (2 / (↑j + 2)) ^ 2) (n : ℕ) :
+  g (n + 1) ≤ 4 * C / (↑n + 3)
+TrainingMargin.Adaptive.selection.{u_2} {ι : Type u_2} {trueError observed : ι → ℝ} {i : ι} {ε : ℝ}
+  (uniform : ∀ (j : ι), |observed j - trueError j| ≤ ε) (best : ∀ (j : ι), observed i ≤ observed j) (j : ι) :
+  trueError i ≤ trueError j + 2 * ε
+TrainingMargin.Adaptive.path.{u_1} {E : Type u_1} [NormedAddCommGroup E] {w : ℕ → E} {r : ℕ → ℝ} {C ρ : ℝ} (hc : 0 ≤ C)
+  (hq : ρ < 1) (nn : ∀ (n : ℕ), 0 ≤ r n) (moves : ∀ (n : ℕ), ‖w (n + 1) - w n‖ ≤ C * r n)
+  (contract : ∀ (n : ℕ), r (n + 1) ≤ ρ * r n) (n : ℕ) : ‖w n - w 0‖ ≤ C * r 0 / (1 - ρ)
+TrainingMargin.combination.{u_1, u_2} {ι : Type u_1} {E : Type u_2} [Fintype ι] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] {X : ι → E} {a : ι → ℝ} {h : ℝ} {w : E} (nn : ∀ (i : ι), 0 ≤ a i)
+  (hw : TrainingMargin.feasible X h w) : (∑ i, a i) * h ≤ inner ℝ (∑ i, a i • X i) w
+TrainingMargin.margin_cap.{u_1, u_2} {ι : Type u_1} {E : Type u_2} [Fintype ι] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] {X : ι → E} {a : ι → ℝ} {h : ℝ} {w : E} (nn : ∀ (i : ι), 0 ≤ a i) (one : ∑ i, a i = 1)
+  (hw : TrainingMargin.feasible X h w) : h ≤ ‖∑ i, a i • X i‖
+TrainingMargin.height_projection.{u_1, u_2} {ι : Type u_1} {E : Type u_2} [Fintype ι] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] {X : ι → E} {a : ι → ℝ} {h : ℝ} {e v : E} (nn : ∀ (i : ι), 0 ≤ a i) (hv : v ≠ 0)
+  (kkt : v = e + ∑ i, a i • X i) (pr : ∀ (i : ι), h ≤ inner ℝ (X i) v)
+  (cp : inner ℝ (∑ i, a i • X i) v = (∑ i, a i) * h) :
+  TrainingMargin.feasible X (h / ‖v‖) (TrainingMargin.unit v) ∧
+    ∀ (w : E), TrainingMargin.feasible X (h / ‖v‖) w → inner ℝ e w ≤ inner ℝ e (TrainingMargin.unit v)
+TrainingMargin.change_axis.{u_2} {E : Type u_2} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {e v w e' : E}
+  (hw : ‖w‖ = 1) (hv : ‖v‖ = 1) (best : inner ℝ e' v ≤ inner ℝ e' w) : inner ℝ e v - 2 * ‖e - e'‖ ≤ inner ℝ e w

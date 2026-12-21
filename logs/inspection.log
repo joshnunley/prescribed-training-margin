@@ -1,0 +1,142 @@
+MODULE MarginCone 26
+CHECK MarginCone proof TrainingMargin.Projection.orth | propext Classical.choice Quot.sound
+CHECK MarginCone proof TrainingMargin.cone_closed | propext Classical.choice Quot.sound
+CHECK MarginCone other TrainingMargin.feasible | propext Classical.choice Quot.sound
+CHECK MarginCone other TrainingMargin.Projection.mk | propext Classical.choice Quot.sound
+CHECK MarginCone proof TrainingMargin.cone.eq_1 | propext Classical.choice Quot.sound
+CHECK MarginCone proof TrainingMargin.cone_unit | propext Classical.choice Quot.sound
+CHECK MarginCone proof TrainingMargin.norm_unit | propext Classical.choice Quot.sound
+CHECK MarginCone other TrainingMargin.Projection.casesOn | propext Classical.choice Quot.sound
+CHECK MarginCone proof TrainingMargin.unit.eq_1 | propext Classical.choice Quot.sound
+CHECK MarginCone proof TrainingMargin.Projection.positive | propext Classical.choice Quot.sound
+CHECK MarginCone other TrainingMargin.cone | propext Classical.choice Quot.sound
+CHECK MarginCone other TrainingMargin.Projection.mk._flat_ctor | propext Classical.choice Quot.sound
+CHECK MarginCone proof TrainingMargin.feasible.mem | propext Classical.choice Quot.sound
+CHECK MarginCone other TrainingMargin.unit | propext Classical.choice Quot.sound
+CHECK MarginCone proof TrainingMargin.Projection.gap | propext Classical.choice Quot.sound
+CHECK MarginCone proof TrainingMargin.cone_add | propext Classical.choice Quot.sound
+CHECK MarginCone proof TrainingMargin.cone_smul | propext Classical.choice Quot.sound
+CHECK MarginCone other TrainingMargin.Projection.recOn | propext Classical.choice Quot.sound
+CHECK MarginCone proof TrainingMargin.projection_exists | propext Classical.choice Quot.sound
+CHECK MarginCone proof TrainingMargin.cone_convex | propext Classical.choice Quot.sound
+CHECK MarginCone other TrainingMargin.Projection | propext Classical.choice Quot.sound
+CHECK MarginCone proof TrainingMargin.Projection.mem | propext Classical.choice Quot.sound
+CHECK MarginCone proof TrainingMargin.Projection.value | propext Classical.choice Quot.sound
+CHECK MarginCone other TrainingMargin.Projection.rec | propext Classical.choice Quot.sound
+CHECK MarginCone proof TrainingMargin.Projection.polar | propext Classical.choice Quot.sound
+CHECK MarginCone proof TrainingMargin.cone_zero | propext Classical.choice Quot.sound
+MODULE MarginDiameter 4
+CHECK MarginDiameter proof TrainingMargin.sum_nonzero | propext Classical.choice Quot.sound
+CHECK MarginDiameter proof TrainingMargin.maximum_diameter | propext Classical.choice Quot.sound
+CHECK MarginDiameter proof TrainingMargin.Projection.approach | propext Classical.choice Quot.sound
+CHECK MarginDiameter proof TrainingMargin.Projection.unique | propext Classical.choice Quot.sound
+MODULE MarginCost 17
+CHECK MarginCost proof _private.MarginCost.0.TrainingMargin.Cost.square | propext Classical.choice Quot.sound
+CHECK MarginCost proof TrainingMargin.Cost.boundary | propext Classical.choice Quot.sound
+CHECK MarginCost other TrainingMargin.Cost.Allowed.recOn | propext Classical.choice Quot.sound
+CHECK MarginCost proof TrainingMargin.Cost.necessary | propext Classical.choice Quot.sound
+CHECK MarginCost proof TrainingMargin.Cost.root_gap | propext Classical.choice Quot.sound
+CHECK MarginCost proof _private.MarginCost.0.TrainingMargin.Cost.prod | propext Classical.choice Quot.sound
+CHECK MarginCost proof TrainingMargin.Cost.root | propext Classical.choice Quot.sound
+CHECK MarginCost other TrainingMargin.Cost.Allowed.mk._flat_ctor | propext Classical.choice Quot.sound
+CHECK MarginCost proof TrainingMargin.Cost.Allowed.square | propext Classical.choice Quot.sound
+CHECK MarginCost other TrainingMargin.Cost.Allowed.rec | propext Classical.choice Quot.sound
+CHECK MarginCost proof TrainingMargin.Cost.Allowed.lower | propext Classical.choice Quot.sound
+CHECK MarginCost other TrainingMargin.Cost.clipped | propext Classical.choice Quot.sound
+CHECK MarginCost other TrainingMargin.Cost.Allowed | propext Classical.choice Quot.sound
+CHECK MarginCost other TrainingMargin.Cost.Allowed.mk | propext Classical.choice Quot.sound
+CHECK MarginCost proof TrainingMargin.Cost.Allowed.orth | propext Classical.choice Quot.sound
+CHECK MarginCost other TrainingMargin.Cost.Allowed.casesOn | propext Classical.choice Quot.sound
+CHECK MarginCost proof _private.MarginCost.0.TrainingMargin.Cost.local_gap | propext Classical.choice Quot.sound
+MODULE MarginDual 5
+CHECK MarginDual proof TrainingMargin.Cost.attained | propext Classical.choice Quot.sound
+CHECK MarginDual proof _private.MarginDual.0.TrainingMargin.Cost.identity | propext Classical.choice Quot.sound
+CHECK MarginDual proof TrainingMargin.Cost.lower | propext Classical.choice Quot.sound
+CHECK MarginDual proof TrainingMargin.Cost.dualValue.eq_1 | propext Classical.choice Quot.sound
+CHECK MarginDual other TrainingMargin.Cost.dualValue | propext Classical.choice Quot.sound
+MODULE MarginRatio 8
+CHECK MarginRatio other TrainingMargin.Information.optimal | propext Classical.choice Quot.sound
+CHECK MarginRatio proof TrainingMargin.Information.exceptional | propext Classical.choice Quot.sound
+CHECK MarginRatio proof TrainingMargin.Information.lower_flow | propext Classical.choice Quot.sound
+CHECK MarginRatio proof TrainingMargin.Information.slope._proof_1 | propext
+CHECK MarginRatio other TrainingMargin.Information.slope | propext Classical.choice Quot.sound
+CHECK MarginRatio proof TrainingMargin.Information.falling | propext Classical.choice Quot.sound
+CHECK MarginRatio proof TrainingMargin.Information.ordered | propext Classical.choice Quot.sound
+CHECK MarginRatio proof TrainingMargin.Information.stationary | propext Classical.choice Quot.sound
+MODULE MarginEntropy 6
+CHECK MarginEntropy other TrainingMargin.Entropy.positive | propext Classical.choice Quot.sound
+CHECK MarginEntropy proof TrainingMargin.Entropy.support | propext Classical.choice Quot.sound
+CHECK MarginEntropy proof TrainingMargin.Entropy.negative | propext Classical.choice Quot.sound
+CHECK MarginEntropy proof TrainingMargin.Entropy.positive.eq_1 | propext Classical.choice Quot.sound
+CHECK MarginEntropy proof TrainingMargin.Entropy.predictive | propext Classical.choice Quot.sound
+CHECK MarginEntropy proof TrainingMargin.Entropy.tail | propext Classical.choice Quot.sound
+MODULE MarginAxis 8
+CHECK MarginAxis proof TrainingMargin.Axis.off.eq_1 | propext Classical.choice Quot.sound
+CHECK MarginAxis proof TrainingMargin.Axis.orth | propext Classical.choice Quot.sound
+CHECK MarginAxis proof TrainingMargin.Axis.shrink | propext Classical.choice Quot.sound
+CHECK MarginAxis proof TrainingMargin.Axis.split_error | propext Classical.choice Quot.sound
+CHECK MarginAxis proof TrainingMargin.Axis.prediction | propext Classical.choice Quot.sound
+CHECK MarginAxis proof TrainingMargin.Axis.axis_abs | propext Classical.choice Quot.sound
+CHECK MarginAxis other TrainingMargin.Axis.orient | propext Classical.choice Quot.sound
+CHECK MarginAxis other TrainingMargin.Axis.off | propext Classical.choice Quot.sound
+MODULE MarginTransfer 2
+CHECK MarginTransfer proof TrainingMargin.Transfer.curvature | propext Classical.choice Quot.sound
+CHECK MarginTransfer proof TrainingMargin.Transfer.cancellation | propext Classical.choice Quot.sound
+MODULE MarginEndpoint 2
+CHECK MarginEndpoint proof TrainingMargin.Endpoint.displacement | propext Classical.choice Quot.sound
+CHECK MarginEndpoint proof TrainingMargin.Endpoint.risk | propext Classical.choice Quot.sound
+MODULE MarginCorrection 11
+CHECK MarginCorrection proof TrainingMargin.Correction.backtrack._abel_1_4 | propext Classical.choice Quot.sound
+CHECK MarginCorrection proof TrainingMargin.Correction.backtrack._simp_1_1 | propext Classical.choice Quot.sound
+CHECK MarginCorrection proof TrainingMargin.Correction.Slack._proof_1 | propext
+CHECK MarginCorrection proof TrainingMargin.Correction.backtrack._simp_1_3 | propext Quot.sound
+CHECK MarginCorrection proof TrainingMargin.Correction.strict_stop | propext Classical.choice Quot.sound
+CHECK MarginCorrection other TrainingMargin.Correction.residual | propext Classical.choice Quot.sound
+CHECK MarginCorrection proof TrainingMargin.Correction.progress | propext Classical.choice Quot.sound
+CHECK MarginCorrection proof _private.MarginCorrection.0.TrainingMargin.Correction.smooth | propext Classical.choice Quot.sound
+CHECK MarginCorrection proof TrainingMargin.Correction.backtrack | propext Classical.choice Quot.sound
+CHECK MarginCorrection proof TrainingMargin.Correction.backtrack._simp_1_2 | propext Quot.sound
+CHECK MarginCorrection other TrainingMargin.Correction.Slack | propext Classical.choice Quot.sound
+MODULE MarginContract 4
+CHECK MarginContract proof TrainingMargin.Correction.motion | propext Classical.choice Quot.sound
+CHECK MarginContract proof TrainingMargin.Correction.contract._abel_1_2 | propext Classical.choice Quot.sound
+CHECK MarginContract proof TrainingMargin.Correction.contract._simp_1_1 | propext Classical.choice Quot.sound
+CHECK MarginContract proof TrainingMargin.Correction.contract | propext Classical.choice Quot.sound
+MODULE MarginBall 6
+CHECK MarginBall proof TrainingMargin.Correction.closest | propext Classical.choice Quot.sound
+CHECK MarginBall proof TrainingMargin.Correction.minimizes | propext Classical.choice Quot.sound
+CHECK MarginBall proof TrainingMargin.Correction.step_length | propext Classical.choice Quot.sound
+CHECK MarginBall proof TrainingMargin.Correction.inside | propext Classical.choice Quot.sound
+CHECK MarginBall proof TrainingMargin.Correction.ball.eq_1 | propext Classical.choice Quot.sound
+CHECK MarginBall other TrainingMargin.Correction.ball | propext Classical.choice Quot.sound
+MODULE MarginSlack 3
+CHECK MarginSlack proof TrainingMargin.Correction.transfer | propext Classical.choice Quot.sound
+CHECK MarginSlack proof TrainingMargin.Correction.near_parallel | propext Classical.choice Quot.sound
+CHECK MarginSlack proof TrainingMargin.Correction.two_cases | propext Classical.choice Quot.sound
+MODULE MarginIteration 6
+CHECK MarginIteration proof TrainingMargin.Iteration.step.eq_1 | propext Classical.choice Quot.sound
+CHECK MarginIteration proof TrainingMargin.Iteration.threshold | propext Classical.choice Quot.sound
+CHECK MarginIteration proof TrainingMargin.Iteration.logistic | propext Classical.choice Quot.sound
+CHECK MarginIteration proof TrainingMargin.Iteration.converge | propext Classical.choice Quot.sound
+CHECK MarginIteration proof TrainingMargin.Iteration.easy | propext Classical.choice Quot.sound
+CHECK MarginIteration other TrainingMargin.Iteration.step | propext Classical.choice Quot.sound
+MODULE MarginAdaptive 13
+CHECK MarginAdaptive proof TrainingMargin.Adaptive.selection | propext Classical.choice Quot.sound
+CHECK MarginAdaptive proof TrainingMargin.Adaptive.fit_rate._simp_1_3 | propext
+CHECK MarginAdaptive proof TrainingMargin.Adaptive.fit_rate._simp_1_5 | propext
+CHECK MarginAdaptive proof TrainingMargin.Adaptive.linearization | propext Classical.choice Quot.sound
+CHECK MarginAdaptive proof TrainingMargin.Adaptive.fit_rate._simp_1_1 | propext
+CHECK MarginAdaptive proof TrainingMargin.Adaptive.fit_rate | propext Classical.choice Quot.sound
+CHECK MarginAdaptive proof TrainingMargin.Adaptive.linearization._abel_1_2 | propext Classical.choice Quot.sound
+CHECK MarginAdaptive proof TrainingMargin.Adaptive.path | propext Classical.choice Quot.sound
+CHECK MarginAdaptive proof TrainingMargin.Adaptive.linearization._abel_1_1 | propext Classical.choice Quot.sound
+CHECK MarginAdaptive proof TrainingMargin.Adaptive.fit_rate._simp_1_2 | propext
+CHECK MarginAdaptive proof TrainingMargin.Adaptive.fit_rate._simp_1_6 | propext Classical.choice Quot.sound
+CHECK MarginAdaptive proof TrainingMargin.Adaptive.fit_rate._simp_1_4 | propext
+CHECK MarginAdaptive proof TrainingMargin.Adaptive.fit_rate._simp_1_7 | propext
+MODULE MarginWitness 4
+CHECK MarginWitness proof TrainingMargin.combination | propext Classical.choice Quot.sound
+CHECK MarginWitness proof TrainingMargin.margin_cap | propext Classical.choice Quot.sound
+CHECK MarginWitness proof TrainingMargin.change_axis | propext Classical.choice Quot.sound
+CHECK MarginWitness proof TrainingMargin.height_projection | propext Classical.choice Quot.sound
+PASS 16 modules, 125 entries, 125 distinct names, 99 theorem entries

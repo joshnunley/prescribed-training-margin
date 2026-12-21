@@ -1,0 +1,16 @@
+MarginCone
+MarginDiameter
+MarginCost
+MarginDual
+MarginRatio
+MarginEntropy
+MarginAxis
+MarginTransfer
+MarginEndpoint
+MarginCorrection
+MarginContract
+MarginBall
+MarginSlack
+MarginIteration
+MarginAdaptive
+MarginWitness

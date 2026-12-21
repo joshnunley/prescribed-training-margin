@@ -1,0 +1,80 @@
+Checking MarginCone
+'TrainingMargin.norm_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrainingMargin.cone_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrainingMargin.cone_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrainingMargin.cone_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrainingMargin.cone_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrainingMargin.cone_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrainingMargin.feasible.mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrainingMargin.cone_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrainingMargin.projection_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrainingMargin.Projection.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrainingMargin.Projection.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrainingMargin.Projection.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MarginDiameter
+'TrainingMargin.sum_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrainingMargin.maximum_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrainingMargin.Projection.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrainingMargin.Projection.approach' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MarginCost
+'TrainingMargin.Cost.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrainingMargin.Cost.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrainingMargin.Cost.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrainingMargin.Cost.root_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MarginDual
+'TrainingMargin.Cost.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrainingMargin.Cost.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MarginRatio
+'TrainingMargin.Information.falling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrainingMargin.Information.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrainingMargin.Information.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrainingMargin.Information.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrainingMargin.Information.lower_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MarginEntropy
+'TrainingMargin.Entropy.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrainingMargin.Entropy.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrainingMargin.Entropy.predictive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrainingMargin.Entropy.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MarginAxis
+'TrainingMargin.Axis.axis_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrainingMargin.Axis.orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrainingMargin.Axis.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrainingMargin.Axis.split_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrainingMargin.Axis.prediction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MarginTransfer
+'TrainingMargin.Transfer.curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrainingMargin.Transfer.cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MarginEndpoint
+'TrainingMargin.Endpoint.displacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrainingMargin.Endpoint.risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MarginCorrection
+'TrainingMargin.Correction.strict_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrainingMargin.Correction.progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrainingMargin.Correction.backtrack' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MarginContract
+'TrainingMargin.Correction.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrainingMargin.Correction.motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MarginBall
+'TrainingMargin.Correction.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrainingMargin.Correction.closest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrainingMargin.Correction.minimizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrainingMargin.Correction.step_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MarginSlack
+'TrainingMargin.Correction.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrainingMargin.Correction.near_parallel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrainingMargin.Correction.two_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MarginIteration
+'TrainingMargin.Iteration.logistic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrainingMargin.Iteration.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrainingMargin.Iteration.easy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrainingMargin.Iteration.converge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MarginAdaptive
+'TrainingMargin.Adaptive.linearization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrainingMargin.Adaptive.fit_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrainingMargin.Adaptive.selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrainingMargin.Adaptive.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MarginWitness
+'TrainingMargin.combination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrainingMargin.margin_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrainingMargin.height_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrainingMargin.change_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
