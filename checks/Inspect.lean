@@ -86,6 +86,36 @@ import Full.Val5
 import Full.Gib
 import Full.Ind
 import Full.Aux1
+import Full.Tau
+import Full.Tau2
+import Full.Spl
+import Full.Tau3
+import Full.Dat1
+import Full.Lim1
+import Full.Lim2
+import Full.Cmp1
+import Full.Cmp2
+import Full.Cmp3
+import Full.Cmp4
+import Full.Cmp5
+import Full.Cmp6
+import Full.Cmp7
+import Full.Dis
+import Full.Scl
+import Full.Tg1
+import Full.Tg2
+import Full.Cpg
+import Full.Ref1
+import Full.Ref2
+import Full.Ref3
+import Full.Ref4
+import Full.Fin1
+import Full.Fin2
+import Full.Fin3
+import Full.Fin4
+import Full.Fin5
+import Full.Fin6
+import Full.Fin7
 import Full.Prop8
 import Lean.Util.CollectAxioms
 open Lean
@@ -182,6 +212,36 @@ run_cmd do
     `Full.Gib,
     `Full.Ind,
     `Full.Aux1,
+    `Full.Tau,
+    `Full.Tau2,
+    `Full.Spl,
+    `Full.Tau3,
+    `Full.Dat1,
+    `Full.Lim1,
+    `Full.Lim2,
+    `Full.Cmp1,
+    `Full.Cmp2,
+    `Full.Cmp3,
+    `Full.Cmp4,
+    `Full.Cmp5,
+    `Full.Cmp6,
+    `Full.Cmp7,
+    `Full.Dis,
+    `Full.Scl,
+    `Full.Tg1,
+    `Full.Tg2,
+    `Full.Cpg,
+    `Full.Ref1,
+    `Full.Ref2,
+    `Full.Ref3,
+    `Full.Ref4,
+    `Full.Fin1,
+    `Full.Fin2,
+    `Full.Fin3,
+    `Full.Fin4,
+    `Full.Fin5,
+    `Full.Fin6,
+    `Full.Fin7,
     `Full.Prop8]
   let allowed : Std.HashSet Name := Std.HashSet.ofList [`propext, `Classical.choice, `Quot.sound]
   let mut files := 0
@@ -216,6 +276,6 @@ run_cmd do
         found := found.insert n
         let kind := if ci.isTheorem then "proof" else "other"
         IO.println s!"CHECK {modName} {kind} {n} | {String.intercalate " " (deps.toList.map toString)}"
-  unless files == wanted.size && files == 89 do
-    throwError "Visited {files} project modules, expected 89"
+  unless files == wanted.size && files == 119 do
+    throwError "Visited {files} project modules, expected 119"
   IO.println s!"PASS {files} modules, {count} entries, {found.size} distinct names, {proofs} theorem entries"

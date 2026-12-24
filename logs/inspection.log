@@ -1938,6 +1938,736 @@ CHECK Full.Aux1 proof Full.yl_mom | propext Classical.choice Quot.sound
 CHECK Full.Aux1 proof Full.Mb.sum | propext Classical.choice Quot.sound
 CHECK Full.Aux1 proof Full.Mb.lint | propext Classical.choice Quot.sound
 CHECK Full.Aux1 proof Full.Mb.le | propext Classical.choice Quot.sound
+MODULE Full.Tau 11
+CHECK Full.Tau proof Full.Smo.lm_u._simp_1_3 | propext
+CHECK Full.Tau proof Full.lm_mean | propext Classical.choice Quot.sound
+CHECK Full.Tau proof Full.Smo.lm_u._simp_1_2 | propext
+CHECK Full.Tau proof Full.Smo.lm_u._simp_1_4 | propext
+CHECK Full.Tau proof Full.Smo.lm_u._simp_1_7 | propext
+CHECK Full.Tau proof Full.Smo.lm_u._simp_1_6 | propext Classical.choice Quot.sound
+CHECK Full.Tau proof Full.Smo.lm_u._simp_1_5 | propext
+CHECK Full.Tau proof Full.Smo.nl_int | propext Classical.choice Quot.sound
+CHECK Full.Tau proof Full.Smo.lm_u | propext Classical.choice Quot.sound
+CHECK Full.Tau proof Full.noisy_prob | propext Classical.choice Quot.sound
+CHECK Full.Tau proof Full.Smo.lm_u._simp_1_1 | propext
+MODULE Full.Tau2 20
+CHECK Full.Tau2 proof Full.Smo.tau_prob | propext Classical.choice Quot.sound
+CHECK Full.Tau2 proof Full.Smo.const_zero | propext Classical.choice Quot.sound
+CHECK Full.Tau2 proof Full.log_abs | propext Classical.choice Quot.sound
+CHECK Full.Tau2 proof Full.Vl.eq_1 | propext Classical.choice Quot.sound
+CHECK Full.Tau2 proof Full.tau.eq_1 | propext Classical.choice Quot.sound
+CHECK Full.Tau2 proof Full.Smo.kap | propext Classical.choice Quot.sound
+CHECK Full.Tau2 other Full.tau | propext Classical.choice Quot.sound
+CHECK Full.Tau2 proof Full.Smo.x_rng | propext Classical.choice Quot.sound
+CHECK Full.Tau2 proof Full.lgx.eq_1 | propext Classical.choice Quot.sound
+CHECK Full.Tau2 proof Full.Smo.lr_mean | propext Classical.choice Quot.sound
+CHECK Full.Tau2 proof Full.Smo.tau_rng | propext Classical.choice Quot.sound
+CHECK Full.Tau2 other Full.lgx | propext Classical.choice Quot.sound
+CHECK Full.Tau2 proof Full.Smo.tau_int | propext Classical.choice Quot.sound
+CHECK Full.Tau2 proof Full.Smo.ratio_pos | propext Classical.choice Quot.sound
+CHECK Full.Tau2 proof Full.rg.eq_1 | propext Classical.choice Quot.sound
+CHECK Full.Tau2 proof Full.Smo.tau_sq | propext Classical.choice Quot.sound
+CHECK Full.Tau2 proof Full.lr.eq_1 | propext Classical.choice Quot.sound
+CHECK Full.Tau2 proof Full.lr._proof_1 | propext
+CHECK Full.Tau2 other Full.lr | propext Classical.choice Quot.sound
+CHECK Full.Tau2 proof Full.Smo.xm_meas | propext Classical.choice Quot.sound
+MODULE Full.Spl 24
+CHECK Full.Spl proof Full.al.eq_1 | propext Classical.choice Quot.sound
+CHECK Full.Spl proof Full.rwz.eq_1 | propext Classical.choice Quot.sound
+CHECK Full.Spl proof Full.rows_split | propext Classical.choice Quot.sound
+CHECK Full.Spl proof Full.ne_zero_ae | propext Classical.choice Quot.sound
+CHECK Full.Spl other Full.rwz | propext Classical.choice Quot.sound
+CHECK Full.Spl proof Full.dr_norm | propext Classical.choice Quot.sound
+CHECK Full.Spl proof Full.nullLaw.eq_1 | propext Classical.choice Quot.sound
+CHECK Full.Spl other Full.al | propext Classical.choice Quot.sound
+CHECK Full.Spl proof Full.rwz_inner | propext Classical.choice Quot.sound
+CHECK Full.Spl proof Full.rwz_sub._abel_1_2 | propext Classical.choice Quot.sound
+CHECK Full.Spl proof Full.Sp_meas | propext Classical.choice Quot.sound
+CHECK Full.Spl proof Full.dr_le | propext Classical.choice Quot.sound
+CHECK Full.Spl proof Full.instIsProbabilityMeasureForallFinBe | propext Classical.choice Quot.sound
+CHECK Full.Spl proof Full.Sp_mp | propext Classical.choice Quot.sound
+CHECK Full.Spl other Full.dr | propext Classical.choice Quot.sound
+CHECK Full.Spl proof Full.norm_dr | propext Classical.choice Quot.sound
+CHECK Full.Spl other Full.Sp | propext Classical.choice Quot.sound
+CHECK Full.Spl proof Full.rwz_sub | propext Classical.choice Quot.sound
+CHECK Full.Spl proof Full.dr_meas | propext Classical.choice Quot.sound
+CHECK Full.Spl other Full.Sb | propext Classical.choice Quot.sound
+CHECK Full.Spl other Full.be | propext Classical.choice Quot.sound
+CHECK Full.Spl proof Full.instIsProbabilityMeasureSbAl | propext Classical.choice Quot.sound
+CHECK Full.Spl proof Full.be.eq_1 | propext Classical.choice Quot.sound
+CHECK Full.Spl proof Full.dr.eq_1 | propext Classical.choice Quot.sound
+MODULE Full.Tau3 18
+CHECK Full.Tau3 proof Full.log_lip._simp_1_6 | propext Classical.choice Quot.sound
+CHECK Full.Tau3 proof Full.log_lip._simp_1_7 | propext
+CHECK Full.Tau3 proof Full.log_lip._simp_1_4 | propext
+CHECK Full.Tau3 proof Full.log_lip._simp_1_2 | propext
+CHECK Full.Tau3 proof Full.Smo.lr_qd | propext Classical.choice Quot.sound
+CHECK Full.Tau3 proof Full.Smo.lr_cv._simp_1_5 | propext
+CHECK Full.Tau3 proof Full.Smo.lr_cv._simp_1_2 | propext
+CHECK Full.Tau3 proof Full.Smo.lr_cv._simp_1_4 | propext
+CHECK Full.Tau3 proof Full.Smo.lr_cv._simp_1_7 | propext
+CHECK Full.Tau3 proof Full.Smo.lr_cv._simp_1_6 | propext Classical.choice Quot.sound
+CHECK Full.Tau3 proof Full.log_lip._simp_1_5 | propext
+CHECK Full.Tau3 proof Full.log_lip._simp_1_3 | propext
+CHECK Full.Tau3 proof Full.log_lip._simp_1_1 | propext
+CHECK Full.Tau3 proof Full.Smo.lr_cv | propext Classical.choice Quot.sound
+CHECK Full.Tau3 proof Full.log_lip | propext Classical.choice Quot.sound
+CHECK Full.Tau3 proof Full.Smo.ri_abs | propext Classical.choice Quot.sound
+CHECK Full.Tau3 proof Full.Smo.lr_cv._simp_1_3 | propext
+CHECK Full.Tau3 proof Full.Smo.lr_cv._simp_1_1 | propext
+MODULE Full.Dat1 37
+CHECK Full.Dat1 proof Full.Smo.xw_meas | propext Classical.choice Quot.sound
+CHECK Full.Dat1 proof Full.Axm.four | propext Classical.choice Quot.sound
+CHECK Full.Dat1 proof Full.axk.eq_1 | propext Classical.choice Quot.sound
+CHECK Full.Dat1 proof Full.Axm.ent | propext Classical.choice Quot.sound
+CHECK Full.Dat1 proof Full.Smo.P1_fst | propext Classical.choice Quot.sound
+CHECK Full.Dat1 other Full.xw | propext Classical.choice Quot.sound
+CHECK Full.Dat1 other Full.Axm.rec | propext Classical.choice Quot.sound
+CHECK Full.Dat1 other Full.P1 | propext Classical.choice Quot.sound
+CHECK Full.Dat1 proof Full.Axm.dist | propext Classical.choice Quot.sound
+CHECK Full.Dat1 other Full.Axm.mk | propext Classical.choice Quot.sound
+CHECK Full.Dat1 proof Full.Smo.xw_tv | propext Classical.choice Quot.sound
+CHECK Full.Dat1 proof Full.Smo.axk_prob | propext Classical.choice Quot.sound
+CHECK Full.Dat1 proof Full.Axm.img | propext Classical.choice Quot.sound
+CHECK Full.Dat1 proof Full.Smo.xw_low | propext Classical.choice Quot.sound
+CHECK Full.Dat1 other Full.axk | propext Classical.choice Quot.sound
+CHECK Full.Dat1 proof Full.Smo.P1_prob | propext Classical.choice Quot.sound
+CHECK Full.Dat1 other Full.Axm.mk._flat_ctor | propext Classical.choice Quot.sound
+CHECK Full.Dat1 proof Full.Smo.P1_Adl | propext Classical.choice Quot.sound
+CHECK Full.Dat1 proof Full.xw.eq_1 | propext Classical.choice Quot.sound
+CHECK Full.Dat1 proof Full.axm | propext Classical.choice Quot.sound
+CHECK Full.Dat1 proof Full.Smo.yl_jm | propext Classical.choice Quot.sound
+CHECK Full.Dat1 proof Full.dl'_meas | propext Classical.choice Quot.sound
+CHECK Full.Dat1 proof Full.Axm.prob | propext Classical.choice Quot.sound
+CHECK Full.Dat1 proof Full.Axm.nsq | propext Classical.choice Quot.sound
+CHECK Full.Dat1 proof Full.Smo.P1_dl | propext Classical.choice Quot.sound
+CHECK Full.Dat1 proof Full.Smo.axk_apply | propext Classical.choice Quot.sound
+CHECK Full.Dat1 proof Full.Smo.P1_four | propext Classical.choice Quot.sound
+CHECK Full.Dat1 other Full.dl' | propext Classical.choice Quot.sound
+CHECK Full.Dat1 other Full.Axm.casesOn | propext Classical.choice Quot.sound
+CHECK Full.Dat1 proof Full.Smo.mks_meas | propext Classical.choice Quot.sound
+CHECK Full.Dat1 proof Full.Smo.xw_bl | propext Classical.choice Quot.sound
+CHECK Full.Dat1 proof Full.Smo.axk_mom | propext Classical.choice Quot.sound
+CHECK Full.Dat1 proof Full.axk._proof_1 | propext Classical.choice Quot.sound
+CHECK Full.Dat1 other Full.Axm | propext Classical.choice Quot.sound
+CHECK Full.Dat1 other Full.AA | propext Classical.choice Quot.sound
+CHECK Full.Dat1 proof Full.Smo.P1_comp | propext Classical.choice Quot.sound
+CHECK Full.Dat1 other Full.Axm.recOn | propext Classical.choice Quot.sound
+MODULE Full.Lim1 57
+CHECK Full.Lim1 proof Full.Smo.wz_small | propext Classical.choice Quot.sound
+CHECK Full.Lim1 other Full.rz | propext Classical.choice Quot.sound
+CHECK Full.Lim1 proof Full.mz_meas | propext Classical.choice Quot.sound
+CHECK Full.Lim1 proof Full.Smo.Pz_fst | propext Classical.choice Quot.sound
+CHECK Full.Lim1 proof Full.Mz._proof_2 | propext Classical.choice Quot.sound
+CHECK Full.Lim1 proof Full.Zg.s0 | propext Classical.choice Quot.sound
+CHECK Full.Lim1 proof Full.Ft.eq_1 | propext Classical.choice Quot.sound
+CHECK Full.Lim1 proof Full.Mz_prob | propext Classical.choice Quot.sound
+CHECK Full.Lim1 other Full.Mz | propext Classical.choice Quot.sound
+CHECK Full.Lim1 proof Full.Zg.r0 | propext Classical.choice Quot.sound
+CHECK Full.Lim1 other Full.Zg.recOn | propext Classical.choice Quot.sound
+CHECK Full.Lim1 proof Full.wz_meas | propext Classical.choice Quot.sound
+CHECK Full.Lim1 proof Full.Ft_iff | propext Classical.choice Quot.sound
+CHECK Full.Lim1 proof Full.Ft_rs | propext Classical.choice Quot.sound
+CHECK Full.Lim1 proof Full.Smo.wz_two | propext Classical.choice Quot.sound
+CHECK Full.Lim1 proof Full.Smo.wz_two._simp_1_4 | propext
+CHECK Full.Lim1 proof Full.Ft_iff._simp_1_2 | propext Quot.sound
+CHECK Full.Lim1 proof Full.Zg.d1 | propext Classical.choice Quot.sound
+CHECK Full.Lim1 other Full.wz | propext Classical.choice Quot.sound
+CHECK Full.Lim1 proof Full.Smo.wz_two._simp_1_6 | propext Classical.choice Quot.sound
+CHECK Full.Lim1 proof Full.Smo.wz_two._simp_1_2 | propext
+CHECK Full.Lim1 proof Full.Smo.wz_two._simp_1_7 | propext
+CHECK Full.Lim1 other Full.av | propext Classical.choice Quot.sound
+CHECK Full.Lim1 proof Full.Zg.R0 | propext Classical.choice Quot.sound
+CHECK Full.Lim1 proof Full.rz.eq_1 | propext Classical.choice Quot.sound
+CHECK Full.Lim1 proof Full.Mz._proof_1 | propext Classical.choice Quot.sound
+CHECK Full.Lim1 proof Full.Zg.n0 | propext Classical.choice Quot.sound
+CHECK Full.Lim1 proof Full.Smo.ma_z | propext Classical.choice Quot.sound
+CHECK Full.Lim1 other Full.Pz | propext Classical.choice Quot.sound
+CHECK Full.Lim1 proof Full.Zg.low | propext Classical.choice Quot.sound
+CHECK Full.Lim1 proof Full.Smo.op_z | propext Classical.choice Quot.sound
+CHECK Full.Lim1 other Full.Zg.mk._flat_ctor | propext Classical.choice Quot.sound
+CHECK Full.Lim1 proof Full.r_le_one | propext Classical.choice Quot.sound
+CHECK Full.Lim1 proof Full.Smo.Pz_prob | propext Classical.choice Quot.sound
+CHECK Full.Lim1 proof Full.Ft_s | propext Classical.choice Quot.sound
+CHECK Full.Lim1 proof Full.mz_le | propext Classical.choice Quot.sound
+CHECK Full.Lim1 proof Full.Zg.up | propext Classical.choice Quot.sound
+CHECK Full.Lim1 proof Full.msq_z | propext Classical.choice Quot.sound
+CHECK Full.Lim1 other Full.mz | propext Classical.choice Quot.sound
+CHECK Full.Lim1 proof Full.Zg_ev | propext Classical.choice Quot.sound
+CHECK Full.Lim1 proof Full.small_r | propext Classical.choice Quot.sound
+CHECK Full.Lim1 proof Full.Smo.wz_two._simp_1_1 | propext
+CHECK Full.Lim1 proof Full.Zg.R2 | propext Classical.choice Quot.sound
+CHECK Full.Lim1 proof Full.Zg.nt | propext Classical.choice Quot.sound
+CHECK Full.Lim1 other Full.Zg.rec | propext Classical.choice Quot.sound
+CHECK Full.Lim1 proof Full.Smo.wz_two._simp_1_5 | propext
+CHECK Full.Lim1 proof Full.Ft_k | propext Classical.choice Quot.sound
+CHECK Full.Lim1 proof Full.Zg.sph | propext Classical.choice Quot.sound
+CHECK Full.Lim1 proof Full.Ft_r | propext Classical.choice Quot.sound
+CHECK Full.Lim1 proof Full.Ft_iff._simp_1_3 | propext
+CHECK Full.Lim1 proof Full.Smo.wz_two._simp_1_3 | propext
+CHECK Full.Lim1 proof Full.Zg.n1 | propext Classical.choice Quot.sound
+CHECK Full.Lim1 proof Full.Zg.d0 | propext Classical.choice Quot.sound
+CHECK Full.Lim1 other Full.Zg | propext Classical.choice Quot.sound
+CHECK Full.Lim1 other Full.Zg.mk | propext Classical.choice Quot.sound
+CHECK Full.Lim1 other Full.Ft | propext Classical.choice Quot.sound
+CHECK Full.Lim1 other Full.Zg.casesOn | propext Classical.choice Quot.sound
+MODULE Full.Lim2 40
+CHECK Full.Lim2 proof Full.av_meas | propext Classical.choice Quot.sound
+CHECK Full.Lim2 proof Full.wz.eq_1 | propext Classical.choice Quot.sound
+CHECK Full.Lim2 proof Full.dev_bl._simp_1_8 | propext
+CHECK Full.Lim2 proof Full.Smo.av_qd._simp_1_8 | propext Classical.choice Quot.sound
+CHECK Full.Lim2 proof Full.Smo.av_qd._simp_1_9 | propext
+CHECK Full.Lim2 proof Full.dev_bl._simp_1_5 | propext
+CHECK Full.Lim2 proof Full.Smo.av_qd._simp_1_5 | propext
+CHECK Full.Lim2 proof Full.dev_qd._simp_1_1 | propext
+CHECK Full.Lim2 proof Full.dev_bl._simp_1_6 | propext
+CHECK Full.Lim2 proof Full.dev_bl._simp_1_2 | propext
+CHECK Full.Lim2 proof Full.dev_bl._simp_1_7 | propext Classical.choice Quot.sound
+CHECK Full.Lim2 proof Full.Smo.av_qd._simp_1_4 | propext
+CHECK Full.Lim2 proof Full.dev_bl._simp_1_4 | propext
+CHECK Full.Lim2 proof Full.Smo.av_qd._simp_1_7 | propext
+CHECK Full.Lim2 proof Full.Smo.av_qd._simp_1_6 | propext
+CHECK Full.Lim2 proof Full.mz.congr_simp | propext Classical.choice Quot.sound
+CHECK Full.Lim2 proof Full.Smo.av_bl._simp_1_8 | propext
+CHECK Full.Lim2 proof Full.Smo.av_bl._simp_1_9 | propext Classical.choice Quot.sound
+CHECK Full.Lim2 proof Full.av.eq_1 | propext Classical.choice Quot.sound
+CHECK Full.Lim2 proof Full.Smo.av_bl._simp_1_5 | propext
+CHECK Full.Lim2 proof Full.dev_qd._simp_1_3 | propext
+CHECK Full.Lim2 proof Full.dev_qd | propext Classical.choice Quot.sound
+CHECK Full.Lim2 proof Full.Smo.av_bl._simp_1_7 | propext
+CHECK Full.Lim2 proof Full.Smo.av_bl._simp_1_6 | propext
+CHECK Full.Lim2 proof Full.av_diff | propext Classical.choice Quot.sound
+CHECK Full.Lim2 proof Full.Smo.av_bl._simp_1_4 | propext
+CHECK Full.Lim2 proof Full.dev_bl | propext Classical.choice Quot.sound
+CHECK Full.Lim2 proof Full.Smo.av_qd | propext Classical.choice Quot.sound
+CHECK Full.Lim2 proof Full.Pz.congr_simp | propext Classical.choice Quot.sound
+CHECK Full.Lim2 proof Full.dev_qd._simp_1_5 | propext
+CHECK Full.Lim2 proof Full.dev_bl._simp_1_3 | propext
+CHECK Full.Lim2 proof Full.Smo.av_qd._simp_1_3 | propext
+CHECK Full.Lim2 proof Full.sum_lin | propext Classical.choice Quot.sound
+CHECK Full.Lim2 proof Full.Smo.av_bl._simp_1_10 | propext
+CHECK Full.Lim2 proof Full.Smo.av_bl | propext Classical.choice Quot.sound
+CHECK Full.Lim2 proof Full.dev_qd._simp_1_7 | propext
+CHECK Full.Lim2 proof Full.dev_qd._simp_1_2 | propext
+CHECK Full.Lim2 proof Full.dev_qd._simp_1_6 | propext Classical.choice Quot.sound
+CHECK Full.Lim2 proof Full.dev_bl._simp_1_1 | propext Classical.choice Quot.sound
+CHECK Full.Lim2 proof Full.dev_qd._simp_1_4 | propext
+MODULE Full.Cmp1 21
+CHECK Full.Cmp1 proof Full.sum_dev | propext Classical.choice Quot.sound
+CHECK Full.Cmp1 proof Full.row_dist | propext Classical.choice Quot.sound
+CHECK Full.Cmp1 proof Full.Ex.log_mb | propext Classical.choice Quot.sound
+CHECK Full.Cmp1 proof Full.sum_dev._simp_1_5 | propext
+CHECK Full.Cmp1 proof Full.sum_dev._simp_1_2 | propext
+CHECK Full.Cmp1 proof Full.sum_dev._simp_1_6 | propext Classical.choice Quot.sound
+CHECK Full.Cmp1 proof Full.sum_dev._simp_1_7 | propext
+CHECK Full.Cmp1 proof Full.sum_dev._simp_1_4 | propext
+CHECK Full.Cmp1 proof Full.row_dist._abel_1_1 | propext Classical.choice Quot.sound
+CHECK Full.Cmp1 proof Full.cmp_one._simp_1_3 | propext
+CHECK Full.Cmp1 proof Full.cmp_one._simp_1_5 | propext
+CHECK Full.Cmp1 proof Full.cmp_one._simp_1_1 | propext
+CHECK Full.Cmp1 proof Full.cmp_one | propext Classical.choice Quot.sound
+CHECK Full.Cmp1 proof Full.ent_log | propext Classical.choice Quot.sound
+CHECK Full.Cmp1 proof Full.sum_dev._simp_1_1 | propext
+CHECK Full.Cmp1 proof Full.rows_four | propext Classical.choice Quot.sound
+CHECK Full.Cmp1 proof Full.sum_dev._simp_1_3 | propext
+CHECK Full.Cmp1 proof Full.cmp_one._simp_1_6 | propext Classical.choice Quot.sound
+CHECK Full.Cmp1 proof Full.cmp_one._simp_1_7 | propext
+CHECK Full.Cmp1 proof Full.cmp_one._simp_1_4 | propext
+CHECK Full.Cmp1 proof Full.cmp_one._simp_1_2 | propext
+MODULE Full.Cmp2 25
+CHECK Full.Cmp2 other Full.Cpl.rec | propext Classical.choice Quot.sound
+CHECK Full.Cmp2 proof Full.Cpl.pg | propext Classical.choice Quot.sound
+CHECK Full.Cmp2 proof Full.sqM_real | propext Classical.choice Quot.sound
+CHECK Full.Cmp2 other Full.Cpl.recOn | propext Classical.choice Quot.sound
+CHECK Full.Cmp2 proof Full.Cpl.dist | propext Classical.choice Quot.sound
+CHECK Full.Cmp2 proof Full.Mb.prod | propext Classical.choice Quot.sound
+CHECK Full.Cmp2 proof Full.Cpl.ind | propext Classical.choice Quot.sound
+CHECK Full.Cmp2 proof Full.Cpl.inner_ind | propext Classical.choice Quot.sound
+CHECK Full.Cmp2 proof Full.cpl_ex._simp_1_1 | propext Classical.choice Quot.sound
+CHECK Full.Cmp2 other Full.Cpl | propext Classical.choice Quot.sound
+CHECK Full.Cmp2 proof Full.Cpl.mdata | propext Classical.choice Quot.sound
+CHECK Full.Cmp2 other Full.Cpl.mk._flat_ctor | propext Classical.choice Quot.sound
+CHECK Full.Cmp2 proof Full.Cpl.data | propext Classical.choice Quot.sound
+CHECK Full.Cmp2 other Full.Cpl.casesOn | propext Classical.choice Quot.sound
+CHECK Full.Cmp2 other Full.Cpl.mk | propext Classical.choice Quot.sound
+CHECK Full.Cmp2 proof Full.Cpl.mb_par | propext Classical.choice Quot.sound
+CHECK Full.Cmp2 proof Full.Cpl.sq_ind | propext Classical.choice Quot.sound
+CHECK Full.Cmp2 proof Full.cpl_ex | propext Classical.choice Quot.sound
+CHECK Full.Cmp2 proof Full.Cpl.mb_data | propext Classical.choice Quot.sound
+CHECK Full.Cmp2 proof Full.be_inner | propext Classical.choice Quot.sound
+CHECK Full.Cmp2 proof Full.Cpl.nz | propext Classical.choice Quot.sound
+CHECK Full.Cmp2 proof Full.dr_sum_meas | propext Classical.choice Quot.sound
+CHECK Full.Cmp2 proof Full.Cpl.cost | propext Classical.choice Quot.sound
+CHECK Full.Cmp2 proof Full.Cpl.pa | propext Classical.choice Quot.sound
+CHECK Full.Cmp2 proof Full.Cpl.mb_ind | propext Classical.choice Quot.sound
+MODULE Full.Cmp3 20
+CHECK Full.Cmp3 other Full.g1' | propext Classical.choice Quot.sound
+CHECK Full.Cmp3 proof Full.D1.eq_1 | propext Classical.choice Quot.sound
+CHECK Full.Cmp3 proof Full.g1'._proof_1 | propext
+CHECK Full.Cmp3 proof Full.Smo.axk_lint | propext Classical.choice Quot.sound
+CHECK Full.Cmp3 proof Full.AA.congr_simp | propext Classical.choice Quot.sound
+CHECK Full.Cmp3 proof Full.g1'.eq_1 | propext Classical.choice Quot.sound
+CHECK Full.Cmp3 other Full.D1 | propext Classical.choice Quot.sound
+CHECK Full.Cmp3 proof Full.Smo.P1_lint | propext Classical.choice Quot.sound
+CHECK Full.Cmp3 proof Full.Smo.D1_log | propext Classical.choice Quot.sound
+CHECK Full.Cmp3 proof Full.Smo.cpl_P1 | propext Classical.choice Quot.sound
+CHECK Full.Cmp3 proof Full.mar_inner | propext Classical.choice Quot.sound
+CHECK Full.Cmp3 proof Full.Smo.AA_meas | propext Classical.choice Quot.sound
+CHECK Full.Cmp3 proof Full.Smo.D1_meas | propext Classical.choice Quot.sound
+CHECK Full.Cmp3 proof Full.xs_Sp | propext Classical.choice Quot.sound
+CHECK Full.Cmp3 proof Full.Smo.xs_meas | propext Classical.choice Quot.sound
+CHECK Full.Cmp3 other Full.xs | propext Classical.choice Quot.sound
+CHECK Full.Cmp3 proof Full.Smo.g1_mb | propext Classical.choice Quot.sound
+CHECK Full.Cmp3 proof Full.P1.eq_1 | propext Classical.choice Quot.sound
+CHECK Full.Cmp3 proof Full.Smo.P1_eq | propext Classical.choice Quot.sound
+CHECK Full.Cmp3 proof Full.xs.eq_1 | propext Classical.choice Quot.sound
+MODULE Full.Cmp4 25
+CHECK Full.Cmp4 proof Full.Wk.meas_xs | propext Classical.choice Quot.sound
+CHECK Full.Cmp4 proof Full.tv_mcomp | propext Classical.choice Quot.sound
+CHECK Full.Cmp4 other Full.Wk.mk | propext Classical.choice Quot.sound
+CHECK Full.Cmp4 proof Full.Smo.cmp_int | propext Classical.choice Quot.sound
+CHECK Full.Cmp4 other Full.Wk.casesOn | propext Classical.choice Quot.sound
+CHECK Full.Cmp4 proof Full.Wk.K0 | propext Classical.choice Quot.sound
+CHECK Full.Cmp4 proof Full.erc._proof_3 | propext
+CHECK Full.Cmp4 proof Full.dl'.eq_1 | propext Classical.choice Quot.sound
+CHECK Full.Cmp4 proof Full.erc._proof_2 | propext
+CHECK Full.Cmp4 proof Full.erc._proof_1 | propext
+CHECK Full.Cmp4 proof Full.erc._proof_4 | propext
+CHECK Full.Cmp4 other Full.erc | propext Classical.choice Quot.sound
+CHECK Full.Cmp4 proof Full.Smo.Ph_crude | propext Classical.choice Quot.sound
+CHECK Full.Cmp4 proof Full.Smo.cmp_pt | propext Classical.choice Quot.sound
+CHECK Full.Cmp4 other Full.Wk.recOn | propext Classical.choice Quot.sound
+CHECK Full.Cmp4 other Full.Wk.rec | propext Classical.choice Quot.sound
+CHECK Full.Cmp4 proof Full.Smo.wk | propext Classical.choice Quot.sound
+CHECK Full.Cmp4 other Full.Wk | propext Classical.choice Quot.sound
+CHECK Full.Cmp4 proof Full.dl'.congr_simp | propext Classical.choice Quot.sound
+CHECK Full.Cmp4 proof Full.Ph_mcomp | propext Classical.choice Quot.sound
+CHECK Full.Cmp4 proof Full.Wk.bd | propext Classical.choice Quot.sound
+CHECK Full.Cmp4 other Full.Wk.mk._flat_ctor | propext Classical.choice Quot.sound
+CHECK Full.Cmp4 proof Full.Wk.lip | propext Classical.choice Quot.sound
+CHECK Full.Cmp4 proof Full.Ph_abs | propext Classical.choice Quot.sound
+CHECK Full.Cmp4 proof Full.Wk.ind_mean | propext Classical.choice Quot.sound
+MODULE Full.Cmp5 22
+CHECK Full.Cmp5 proof Full.const_sq | propext Classical.choice Quot.sound
+CHECK Full.Cmp5 proof Full.inf_sq | propext Classical.choice Quot.sound
+CHECK Full.Cmp5 proof Full.Smo.Ph_lin._simp_1_8 | propext
+CHECK Full.Cmp5 proof Full.Smo.Ph_lin._simp_1_3 | propext
+CHECK Full.Cmp5 proof Full.Smo.Ph_lin._simp_1_5 | propext
+CHECK Full.Cmp5 proof Full.Smo.cpl_z._simp_1_1 | propext
+CHECK Full.Cmp5 proof Full.Smo.Ph_lin | propext Classical.choice Quot.sound
+CHECK Full.Cmp5 proof Full.Smo.cpl_z._simp_1_3 | propext
+CHECK Full.Cmp5 proof Full.Smo.cpl_z | propext Classical.choice Quot.sound
+CHECK Full.Cmp5 proof Full.lin_sq | propext Classical.choice Quot.sound
+CHECK Full.Cmp5 proof Full.Cpl.le | propext Classical.choice Quot.sound
+CHECK Full.Cmp5 proof Full.Smo.Ph_lin._simp_1_6 | propext
+CHECK Full.Cmp5 proof Full.Smo.Ph_lin._simp_1_7 | propext Classical.choice Quot.sound
+CHECK Full.Cmp5 proof Full.Smo.Ph_lin._simp_1_4 | propext
+CHECK Full.Cmp5 proof Full.Smo.Ph_lin._simp_1_2 | propext
+CHECK Full.Cmp5 proof Full.log_sq | propext Classical.choice Quot.sound
+CHECK Full.Cmp5 proof Full.Smo.cpl_z._simp_1_5 | propext
+CHECK Full.Cmp5 proof Full.Mz.congr_simp | propext Classical.choice Quot.sound
+CHECK Full.Cmp5 proof Full.Smo.cpl_z._simp_1_6 | propext Classical.choice Quot.sound
+CHECK Full.Cmp5 proof Full.Smo.cpl_z._simp_1_2 | propext
+CHECK Full.Cmp5 proof Full.Smo.cpl_z._simp_1_4 | propext
+CHECK Full.Cmp5 proof Full.Smo.cpl_z._simp_1_7 | propext
+MODULE Full.Cmp6 21
+CHECK Full.Cmp6 proof Full.Smo.ramp_lm | propext Classical.choice Quot.sound
+CHECK Full.Cmp6 proof Full.erc_le | propext Classical.choice Quot.sound
+CHECK Full.Cmp6 proof Full.erc_small._simp_1_2 | propext
+CHECK Full.Cmp6 proof Full.erc_small._simp_1_6 | propext Classical.choice Quot.sound
+CHECK Full.Cmp6 proof Full.erc_small._simp_1_7 | propext
+CHECK Full.Cmp6 proof Full.erc_small._simp_1_4 | propext
+CHECK Full.Cmp6 proof Full.erc_le._simp_1_3 | propext
+CHECK Full.Cmp6 proof Full.rp_lip | propext Classical.choice Quot.sound
+CHECK Full.Cmp6 proof Full.Smo.ramp_z | propext Classical.choice Quot.sound
+CHECK Full.Cmp6 proof Full.erc_le._simp_1_1 | propext
+CHECK Full.Cmp6 proof Full.erc_le._simp_1_5 | propext
+CHECK Full.Cmp6 proof Full.Smo.ramp_bl | propext Classical.choice Quot.sound
+CHECK Full.Cmp6 proof Full.erc_small._simp_1_5 | propext
+CHECK Full.Cmp6 proof Full.erc_small._simp_1_3 | propext
+CHECK Full.Cmp6 proof Full.erc_le._simp_1_7 | propext
+CHECK Full.Cmp6 proof Full.erc_le._simp_1_2 | propext
+CHECK Full.Cmp6 proof Full.erc_le._simp_1_6 | propext Classical.choice Quot.sound
+CHECK Full.Cmp6 proof Full.erc_le._simp_1_4 | propext
+CHECK Full.Cmp6 proof Full.erc_small._simp_1_1 | propext
+CHECK Full.Cmp6 proof Full.Smo.ramp_meas | propext Classical.choice Quot.sound
+CHECK Full.Cmp6 proof Full.erc_small | propext Classical.choice Quot.sound
+MODULE Full.Cmp7 18
+CHECK Full.Cmp7 proof Full.Fd_crude._simp_1_1 | propext
+CHECK Full.Cmp7 proof Full.Smo.Fd_z | propext Classical.choice Quot.sound
+CHECK Full.Cmp7 proof Full.Smo.Fd_z._simp_1_2 | propext
+CHECK Full.Cmp7 proof Full.Smo.Fd_z._simp_1_6 | propext Classical.choice Quot.sound
+CHECK Full.Cmp7 proof Full.Smo.Fd_z._simp_1_4 | propext
+CHECK Full.Cmp7 proof Full.Smo.Fd_z._simp_1_7 | propext
+CHECK Full.Cmp7 proof Full.Smo.det_lim | propext Classical.choice Quot.sound
+CHECK Full.Cmp7 proof Full.Fd_crude._simp_1_7 | propext
+CHECK Full.Cmp7 proof Full.Fd_crude._simp_1_2 | propext
+CHECK Full.Cmp7 proof Full.Fd_crude._simp_1_6 | propext Classical.choice Quot.sound
+CHECK Full.Cmp7 proof Full.Fd_crude._simp_1_4 | propext
+CHECK Full.Cmp7 proof Full.Fd_crude | propext Classical.choice Quot.sound
+CHECK Full.Cmp7 proof Full.good_bad | propext Classical.choice Quot.sound
+CHECK Full.Cmp7 proof Full.Smo.Fd_z._simp_1_1 | propext
+CHECK Full.Cmp7 proof Full.Fd_crude._simp_1_5 | propext
+CHECK Full.Cmp7 proof Full.Smo.Fd_z._simp_1_5 | propext
+CHECK Full.Cmp7 proof Full.Smo.Fd_z._simp_1_3 | propext
+CHECK Full.Cmp7 proof Full.Fd_crude._simp_1_3 | propext
+MODULE Full.Dis 14
+CHECK Full.Dis proof Full.dc_meas | propext Classical.choice Quot.sound
+CHECK Full.Dis proof Full.kl_one | propext Classical.choice Quot.sound
+CHECK Full.Dis proof Full.kl_one._simp_1_2 | propext
+CHECK Full.Dis proof Full.kl_one._simp_1_6 | propext Classical.choice Quot.sound
+CHECK Full.Dis proof Full.kl_one._simp_1_7 | propext
+CHECK Full.Dis proof Full.kl_one._simp_1_4 | propext
+CHECK Full.Dis proof Full.dc_self | propext Classical.choice Quot.sound
+CHECK Full.Dis proof Full.tc_dis | propext Classical.choice Quot.sound
+CHECK Full.Dis proof Full.dc_le | propext Classical.choice Quot.sound
+CHECK Full.Dis proof Full.kl_one._simp_1_1 | propext
+CHECK Full.Dis proof Full.kl_one._simp_1_5 | propext
+CHECK Full.Dis proof Full.kl_one._simp_1_3 | propext
+CHECK Full.Dis proof Full.dc.eq_1 | propext Classical.choice Quot.sound
+CHECK Full.Dis other Full.dc | propext Classical.choice Quot.sound
+MODULE Full.Scl 33
+CHECK Full.Scl proof Full.Pg._proof_5 | propext Classical.choice Quot.sound
+CHECK Full.Scl proof Full.mat_std | propext Classical.choice Quot.sound
+CHECK Full.Scl proof Full.gv_inner | propext Classical.choice Quot.sound
+CHECK Full.Scl other Full.Th | propext Classical.choice Quot.sound
+CHECK Full.Scl other Full.Pg | propext Classical.choice Quot.sound
+CHECK Full.Scl proof Full.Pg.congr_simp | propext Classical.choice Quot.sound
+CHECK Full.Scl proof Full.Pg_idem | propext Classical.choice Quot.sound
+CHECK Full.Scl proof Full.Th.eq_1 | propext Classical.choice Quot.sound
+CHECK Full.Scl proof Full.Pg._proof_8 | propext Classical.choice Quot.sound
+CHECK Full.Scl proof Full.Pg._proof_9 | propext Classical.choice Quot.sound
+CHECK Full.Scl proof Full.Pg_symm | propext Classical.choice Quot.sound
+CHECK Full.Scl proof Full.Pg._proof_10 | propext Classical.choice Quot.sound
+CHECK Full.Scl proof Full.Pg._proof_6 | propext Classical.choice Quot.sound
+CHECK Full.Scl proof Full.Th_law | propext Classical.choice Quot.sound
+CHECK Full.Scl other Full.gv | propext Classical.choice Quot.sound
+CHECK Full.Scl proof Full.gv_eq | propext Classical.choice Quot.sound
+CHECK Full.Scl proof Full.Pg_apply | propext Classical.choice Quot.sound
+CHECK Full.Scl proof Full.gv_mean | propext Classical.choice Quot.sound
+CHECK Full.Scl proof Full.gv_gv._simp_1_2 | 
+CHECK Full.Scl other Full.lt | propext Classical.choice Quot.sound
+CHECK Full.Scl proof Full.lt._proof_1 | propext
+CHECK Full.Scl proof Full.Pg_norm | propext Classical.choice Quot.sound
+CHECK Full.Scl proof Full.Pg._proof_1 | propext Classical.choice Quot.sound
+CHECK Full.Scl proof Full.Pg._proof_4 | propext Classical.choice Quot.sound
+CHECK Full.Scl proof Full.gv_gv | propext Classical.choice Quot.sound
+CHECK Full.Scl proof Full.Pg._simp_2 | propext Quot.sound
+CHECK Full.Scl proof Full.proj_law | propext Classical.choice Quot.sound
+CHECK Full.Scl proof Full.Pg._simp_1 | 
+CHECK Full.Scl proof Full.Pg._proof_7 | propext Classical.choice Quot.sound
+CHECK Full.Scl proof Full.Pg._proof_2 | propext Classical.choice Quot.sound
+CHECK Full.Scl proof Full.gv.eq_1 | propext Classical.choice Quot.sound
+CHECK Full.Scl proof Full.Pg._proof_3 | propext Classical.choice Quot.sound
+CHECK Full.Scl proof Full.gv_mean._simp_1_2 | 
+MODULE Full.Tg1 31
+CHECK Full.Tg1 other Full.kvv | propext Classical.choice Quot.sound
+CHECK Full.Tg1 proof Full.ter_eq | propext Classical.choice Quot.sound
+CHECK Full.Tg1 proof Full.Smo.kv_exp._simp_1_3 | propext
+CHECK Full.Tg1 proof Full.comb_norm | propext Classical.choice Quot.sound
+CHECK Full.Tg1 proof Full.pp_smul | propext Classical.choice Quot.sound
+CHECK Full.Tg1 other Full.ter | propext Classical.choice Quot.sound
+CHECK Full.Tg1 proof Full.kvv.eq_1 | propext Classical.choice Quot.sound
+CHECK Full.Tg1 proof Full.ter_eq._simp_1_5 | propext
+CHECK Full.Tg1 proof Full.pp.eq_1 | propext Classical.choice Quot.sound
+CHECK Full.Tg1 proof Full.Smo.kv_exp._simp_1_8 | propext Classical.choice Quot.sound
+CHECK Full.Tg1 proof Full.Smo.kv_exp._simp_1_9 | propext
+CHECK Full.Tg1 proof Full.pp_self | propext Classical.choice Quot.sound
+CHECK Full.Tg1 proof Full.pp_le | propext Classical.choice Quot.sound
+CHECK Full.Tg1 proof Full.Smo.kv_exp._simp_1_5 | propext
+CHECK Full.Tg1 proof Full.ter_eq._simp_1_2 | propext
+CHECK Full.Tg1 proof Full.ter_eq._simp_1_4 | propext
+CHECK Full.Tg1 proof Full.ter_eq._simp_1_7 | propext
+CHECK Full.Tg1 other Full.pp | propext Classical.choice Quot.sound
+CHECK Full.Tg1 proof Full.ter_eq._simp_1_6 | propext Classical.choice Quot.sound
+CHECK Full.Tg1 proof Full.pp_meas | propext Classical.choice Quot.sound
+CHECK Full.Tg1 proof Full.pp_add | propext Classical.choice Quot.sound
+CHECK Full.Tg1 proof Full.tay2 | propext Classical.choice Quot.sound
+CHECK Full.Tg1 proof Full.AA.eq_1 | propext Classical.choice Quot.sound
+CHECK Full.Tg1 proof Full.Smo.kv_exp._simp_1_4 | propext
+CHECK Full.Tg1 proof Full.Smo.kv_exp._simp_1_6 | propext
+CHECK Full.Tg1 proof Full.Smo.kv_exp._simp_1_7 | propext
+CHECK Full.Tg1 proof Full.ter.eq_1 | propext Classical.choice Quot.sound
+CHECK Full.Tg1 proof Full.ter_eq._simp_1_1 | propext
+CHECK Full.Tg1 proof Full.ter.congr_simp | propext Classical.choice Quot.sound
+CHECK Full.Tg1 proof Full.Smo.kv_exp | propext Classical.choice Quot.sound
+CHECK Full.Tg1 proof Full.ter_eq._simp_1_3 | propext
+MODULE Full.Tg2 29
+CHECK Full.Tg2 proof Full.ter_four._simp_1_1 | propext
+CHECK Full.Tg2 proof Full.ter_two._simp_1_1 | propext
+CHECK Full.Tg2 proof Full.Smo.ter_sq | propext Classical.choice Quot.sound
+CHECK Full.Tg2 proof Full.Smo.tg_z._simp_1_4 | propext
+CHECK Full.Tg2 proof Full.Smo.tg_z._simp_1_2 | propext
+CHECK Full.Tg2 proof Full.Smo.tg_z._simp_1_6 | propext Classical.choice Quot.sound
+CHECK Full.Tg2 proof Full.Smo.tg_z._simp_1_7 | propext
+CHECK Full.Tg2 proof Full.ter_four._simp_1_3 | propext
+CHECK Full.Tg2 proof Full.ter_two._simp_1_3 | propext
+CHECK Full.Tg2 proof Full.Smo.tg_z | propext Classical.choice Quot.sound
+CHECK Full.Tg2 proof Full.ter_four | propext Classical.choice Quot.sound
+CHECK Full.Tg2 proof Full.ter_two | propext Classical.choice Quot.sound
+CHECK Full.Tg2 proof Full.Smo.tg_z._simp_1_5 | propext
+CHECK Full.Tg2 proof Full.sum_sq3 | propext Classical.choice Quot.sound
+CHECK Full.Tg2 proof Full.kvv_sq | propext Classical.choice Quot.sound
+CHECK Full.Tg2 proof Full.sq_le_14 | propext Classical.choice Quot.sound
+CHECK Full.Tg2 proof Full.ter_four._simp_1_5 | propext
+CHECK Full.Tg2 proof Full.ter_two._simp_1_5 | propext
+CHECK Full.Tg2 proof Full.Smo.tg_z._simp_1_3 | propext
+CHECK Full.Tg2 proof Full.ter_four._simp_1_7 | propext
+CHECK Full.Tg2 proof Full.ter_four._simp_1_6 | propext Classical.choice Quot.sound
+CHECK Full.Tg2 proof Full.ter_two._simp_1_2 | propext
+CHECK Full.Tg2 proof Full.ter_two._simp_1_7 | propext
+CHECK Full.Tg2 proof Full.ter_two._simp_1_4 | propext
+CHECK Full.Tg2 proof Full.ter_four._simp_1_2 | propext
+CHECK Full.Tg2 proof Full.ter_two._simp_1_6 | propext Classical.choice Quot.sound
+CHECK Full.Tg2 proof Full.ter_four._simp_1_4 | propext
+CHECK Full.Tg2 proof Full.Smo.tg_z._simp_1_1 | propext
+CHECK Full.Tg2 proof Full.ter_meas | propext Classical.choice Quot.sound
+MODULE Full.Cpg 3
+CHECK Full.Cpg proof Full.cpl_gen._simp_1_1 | propext
+CHECK Full.Cpg proof Full.TC.mono | propext Classical.choice Quot.sound
+CHECK Full.Cpg proof Full.cpl_gen | propext Classical.choice Quot.sound
+MODULE Full.Ref1 31
+CHECK Full.Ref1 other Full.Lb | propext Classical.choice Quot.sound
+CHECK Full.Ref1 proof Full.xl.eq_1 | propext Classical.choice Quot.sound
+CHECK Full.Ref1 proof Full.Smo.gvb_meas | propext Classical.choice Quot.sound
+CHECK Full.Ref1 proof Full.Lb.eq_1 | propext Classical.choice Quot.sound
+CHECK Full.Ref1 proof Full.Smo.nu_prob | propext Classical.choice Quot.sound
+CHECK Full.Ref1 proof Full.ar.eq_1 | propext Classical.choice Quot.sound
+CHECK Full.Ref1 proof Full.hh_one | propext Classical.choice Quot.sound
+CHECK Full.Ref1 other Full.Gd | propext Classical.choice Quot.sound
+CHECK Full.Ref1 proof Full.hh.eq_1 | propext Classical.choice Quot.sound
+CHECK Full.Ref1 proof Full.Smo.Tb_law | propext Classical.choice Quot.sound
+CHECK Full.Ref1 proof Full.Tb.eq_1 | propext Classical.choice Quot.sound
+CHECK Full.Ref1 proof Full.Smo.nu_lint | propext Classical.choice Quot.sound
+CHECK Full.Ref1 proof Full.xl._proof_1 | propext
+CHECK Full.Ref1 other Full.xl | propext Classical.choice Quot.sound
+CHECK Full.Ref1 proof Full.Smo.Gd_meas | propext Classical.choice Quot.sound
+CHECK Full.Ref1 proof Full.Smo.ar_eq | propext Classical.choice Quot.sound
+CHECK Full.Ref1 proof Full.be.congr_simp | propext Classical.choice Quot.sound
+CHECK Full.Ref1 proof Full.Smo.la_meas | propext Classical.choice Quot.sound
+CHECK Full.Ref1 proof Full.nu.eq_1 | propext Classical.choice Quot.sound
+CHECK Full.Ref1 other Full.kvb | propext Classical.choice Quot.sound
+CHECK Full.Ref1 other Full.Tb | propext Classical.choice Quot.sound
+CHECK Full.Ref1 other Full.nu | propext Classical.choice Quot.sound
+CHECK Full.Ref1 proof Full.Smo.hh_meas | propext Classical.choice Quot.sound
+CHECK Full.Ref1 proof Full.xr_eq | propext Classical.choice Quot.sound
+CHECK Full.Ref1 other Full.la | propext Classical.choice Quot.sound
+CHECK Full.Ref1 proof Full.Smo.Tb_meas | propext Classical.choice Quot.sound
+CHECK Full.Ref1 proof Full.Smo.kvb_meas | propext Classical.choice Quot.sound
+CHECK Full.Ref1 other Full.hh | propext Classical.choice Quot.sound
+CHECK Full.Ref1 proof Full.Smo.lrs_meas | propext Classical.choice Quot.sound
+CHECK Full.Ref1 proof Full.Smo.Lb_meas | propext Classical.choice Quot.sound
+CHECK Full.Ref1 other Full.ar | propext Classical.choice Quot.sound
+MODULE Full.Ref2 31
+CHECK Full.Ref2 proof Full.gv_pp | propext Classical.choice Quot.sound
+CHECK Full.Ref2 proof Full.gv_row | propext Classical.choice Quot.sound
+CHECK Full.Ref2 proof Full.g2_bd | propext Classical.choice Quot.sound
+CHECK Full.Ref2 other Full.cb | propext Classical.choice Quot.sound
+CHECK Full.Ref2 proof Full.g2_bd._simp_1_6 | propext
+CHECK Full.Ref2 proof Full.g2_bd._simp_1_4 | propext
+CHECK Full.Ref2 proof Full.g2_bd._simp_1_7 | propext
+CHECK Full.Ref2 proof Full.D1.congr_simp | propext Classical.choice Quot.sound
+CHECK Full.Ref2 proof Full.instMeasurableEqProdReal_ref2._simp_1 | propext
+CHECK Full.Ref2 proof Full.sqs_meas | propext Classical.choice Quot.sound
+CHECK Full.Ref2 proof Full.Smo.tc_ref | propext Classical.choice Quot.sound
+CHECK Full.Ref2 other Full.g2 | propext Classical.choice Quot.sound
+CHECK Full.Ref2 proof Full.sqs.eq_1 | propext Classical.choice Quot.sound
+CHECK Full.Ref2 proof Full.three_meas | propext Classical.choice Quot.sound
+CHECK Full.Ref2 proof Full.g2_bd._simp_1_5 | propext
+CHECK Full.Ref2 proof Full.tc_scale | propext Classical.choice Quot.sound
+CHECK Full.Ref2 proof Full.g2_bd._simp_1_3 | propext
+CHECK Full.Ref2 proof Full.lt.eq_1 | propext Classical.choice Quot.sound
+CHECK Full.Ref2 proof Full.g2_bd._simp_1_8 | propext Classical.choice Quot.sound
+CHECK Full.Ref2 proof Full.g2_bd._simp_1_9 | propext
+CHECK Full.Ref2 proof Full.P1.congr_simp | propext Classical.choice Quot.sound
+CHECK Full.Ref2 proof Full.g2.eq_1 | propext Classical.choice Quot.sound
+CHECK Full.Ref2 proof Full.g2._proof_1 | propext
+CHECK Full.Ref2 proof Full.cb_meas | propext Classical.choice Quot.sound
+CHECK Full.Ref2 proof Full.dcs_meas | propext Classical.choice Quot.sound
+CHECK Full.Ref2 proof Full.instMeasurableEqProdReal_ref2 | propext Classical.choice Quot.sound
+CHECK Full.Ref2 other Full.sqs | propext Classical.choice Quot.sound
+CHECK Full.Ref2 proof Full.la.eq_1 | propext Classical.choice Quot.sound
+CHECK Full.Ref2 proof Full.TC.three | propext Classical.choice Quot.sound
+CHECK Full.Ref2 proof Full.al.congr_simp | propext Classical.choice Quot.sound
+CHECK Full.Ref2 proof Full.Smo.cpl_ref | propext Classical.choice Quot.sound
+MODULE Full.Ref3 16
+CHECK Full.Ref3 proof Full.Smo.av_rate._simp_1_4 | propext
+CHECK Full.Ref3 proof Full.Smo.av_rate._simp_1_7 | propext
+CHECK Full.Ref3 proof Full.Smo.av_rate._simp_1_2 | propext
+CHECK Full.Ref3 proof Full.Smo.av_rate._simp_1_6 | propext Classical.choice Quot.sound
+CHECK Full.Ref3 proof Full.Smo.nx_z._abel_1_1 | propext Classical.choice Quot.sound
+CHECK Full.Ref3 proof Full.Smo.dx_z | propext Classical.choice Quot.sound
+CHECK Full.Ref3 proof Full.dz_meas | propext Classical.choice Quot.sound
+CHECK Full.Ref3 proof Full.dsub_meas | propext Classical.choice Quot.sound
+CHECK Full.Ref3 proof Full.Smo.nx_z | propext Classical.choice Quot.sound
+CHECK Full.Ref3 proof Full.inf_lin | propext Classical.choice Quot.sound
+CHECK Full.Ref3 proof Full.Smo.av_rate._simp_1_5 | propext
+CHECK Full.Ref3 proof Full.Smo.av_rate._simp_1_3 | propext
+CHECK Full.Ref3 proof Full.Smo.P1_qf | propext Classical.choice Quot.sound
+CHECK Full.Ref3 proof Full.Smo.av_rate._simp_1_1 | propext
+CHECK Full.Ref3 proof Full.Smo.av_rate | propext Classical.choice Quot.sound
+CHECK Full.Ref3 proof Full.Smo.dx_z._abel_1_1 | propext Classical.choice Quot.sound
+MODULE Full.Ref4 20
+CHECK Full.Ref4 other Full.sg | propext Classical.choice Quot.sound
+CHECK Full.Ref4 proof Full.log_ratio._simp_1_3 | propext
+CHECK Full.Ref4 proof Full.fin_g | propext Classical.choice Quot.sound
+CHECK Full.Ref4 proof Full.log_ratio._simp_1_1 | propext
+CHECK Full.Ref4 proof Full.fin_x | propext Classical.choice Quot.sound
+CHECK Full.Ref4 proof Full.Smo.g2_mb | propext Classical.choice Quot.sound
+CHECK Full.Ref4 proof Full.log_const | propext Classical.choice Quot.sound
+CHECK Full.Ref4 proof Full.log_ratio | propext Classical.choice Quot.sound
+CHECK Full.Ref4 proof Full.r_log | propext Classical.choice Quot.sound
+CHECK Full.Ref4 proof Full.fin_a | propext Classical.choice Quot.sound
+CHECK Full.Ref4 proof Full.Mb.eight | propext Classical.choice Quot.sound
+CHECK Full.Ref4 proof Full.Mb.neg_of_abs | propext Classical.choice Quot.sound
+CHECK Full.Ref4 proof Full.log_ratio._simp_1_4 | propext
+CHECK Full.Ref4 proof Full.log_ratio._simp_1_6 | propext Classical.choice Quot.sound
+CHECK Full.Ref4 proof Full.log_ratio._simp_1_2 | propext
+CHECK Full.Ref4 proof Full.log_ratio._simp_1_7 | propext
+CHECK Full.Ref4 proof Full.Smo.g2_z | propext Classical.choice Quot.sound
+CHECK Full.Ref4 proof Full.g2_num | propext Classical.choice Quot.sound
+CHECK Full.Ref4 proof Full.g2_fin | propext Classical.choice Quot.sound
+CHECK Full.Ref4 proof Full.log_ratio._simp_1_5 | propext
+MODULE Full.Fin1 15
+CHECK Full.Fin1 proof Full.prj_le | propext Classical.choice Quot.sound
+CHECK Full.Fin1 proof Full.Smo.cpl_lim | propext Classical.choice Quot.sound
+CHECK Full.Fin1 other Full.Xs | propext Classical.choice Quot.sound
+CHECK Full.Fin1 proof Full.gv_sub._abel_1_1 | propext Classical.choice Quot.sound
+CHECK Full.Fin1 proof Full.prj_sub | propext Classical.choice Quot.sound
+CHECK Full.Fin1 proof Full.gv_sub | propext Classical.choice Quot.sound
+CHECK Full.Fin1 proof Full.five_sq | propext Classical.choice Quot.sound
+CHECK Full.Fin1 proof Full.Mt_sub._simp_1_1 | propext Quot.sound
+CHECK Full.Fin1 proof Full.unit_sub | propext Classical.choice Quot.sound
+CHECK Full.Fin1 proof Full.Mt_sub | propext Classical.choice Quot.sound
+CHECK Full.Fin1 proof Full.Mt.eq_1 | propext Classical.choice Quot.sound
+CHECK Full.Fin1 proof Full.Mt_sub._simp_1_2 | propext Quot.sound
+CHECK Full.Fin1 proof Full.Mt_eq | propext Classical.choice Quot.sound
+CHECK Full.Fin1 other Full.Mt | propext Classical.choice Quot.sound
+CHECK Full.Fin1 proof Full.prj_rows | propext Classical.choice Quot.sound
+MODULE Full.Fin2 14
+CHECK Full.Fin2 proof Full.unv_sub | propext Classical.choice Quot.sound
+CHECK Full.Fin2 proof Full.card_dc | propext Classical.choice Quot.sound
+CHECK Full.Fin2 proof Full.Mb.mk | propext Classical.choice Quot.sound
+CHECK Full.Fin2 proof Full.mis_sq | propext Classical.choice Quot.sound
+CHECK Full.Fin2 proof Full.tsq_nn | propext Classical.choice Quot.sound
+CHECK Full.Fin2 other Full.unv | propext Classical.choice Quot.sound
+CHECK Full.Fin2 proof Full.unv_le | propext Classical.choice Quot.sound
+CHECK Full.Fin2 proof Full.tsq_sq | propext Classical.choice Quot.sound
+CHECK Full.Fin2 proof Full.tsq_qd | propext Classical.choice Quot.sound
+CHECK Full.Fin2 proof Full.tsq.eq_1 | propext Classical.choice Quot.sound
+CHECK Full.Fin2 other Full.tsq | propext Classical.choice Quot.sound
+CHECK Full.Fin2 proof Full.unv.eq_1 | propext Classical.choice Quot.sound
+CHECK Full.Fin2 proof Full.tsq_four | propext Classical.choice Quot.sound
+CHECK Full.Fin2 proof Full.mis_ks | propext Classical.choice Quot.sound
+MODULE Full.Fin3 27
+CHECK Full.Fin3 other Full.Nr.mk._flat_ctor | propext Classical.choice Quot.sound
+CHECK Full.Fin3 proof Full.Qc._proof_1 | propext
+CHECK Full.Fin3 proof Full.Qc._proof_4 | propext
+CHECK Full.Fin3 proof Full.good_near | propext Classical.choice Quot.sound
+CHECK Full.Fin3 proof Full.good_near._simp_1_1 | propext
+CHECK Full.Fin3 other Full.Xr | propext Classical.choice Quot.sound
+CHECK Full.Fin3 proof Full.Sp.eq_1 | propext Classical.choice Quot.sound
+CHECK Full.Fin3 proof Full.good_near._simp_1_3 | propext
+CHECK Full.Fin3 other Full.Nr.rec | propext Classical.choice Quot.sound
+CHECK Full.Fin3 proof Full.Qc.eq_1 | propext Classical.choice Quot.sound
+CHECK Full.Fin3 other Full.Nr | propext Classical.choice Quot.sound
+CHECK Full.Fin3 other Full.Nr.mk | propext Classical.choice Quot.sound
+CHECK Full.Fin3 other Full.Qc | propext Classical.choice Quot.sound
+CHECK Full.Fin3 other Full.Nr.casesOn | propext Classical.choice Quot.sound
+CHECK Full.Fin3 proof Full.Nr.rows | propext Classical.choice Quot.sound
+CHECK Full.Fin3 proof Full.Nr.axis | propext Classical.choice Quot.sound
+CHECK Full.Fin3 proof Full.Tb_rows | propext Classical.choice Quot.sound
+CHECK Full.Fin3 proof Full.cb_pieces | propext Classical.choice Quot.sound
+CHECK Full.Fin3 proof Full.Qc._proof_2 | propext
+CHECK Full.Fin3 proof Full.Qc._proof_3 | propext
+CHECK Full.Fin3 proof Full.Nr.marks | propext Classical.choice Quot.sound
+CHECK Full.Fin3 proof Full.good_near._simp_1_4 | propext
+CHECK Full.Fin3 proof Full.good_near._simp_1_7 | propext
+CHECK Full.Fin3 proof Full.good_near._simp_1_2 | propext
+CHECK Full.Fin3 proof Full.good_near._simp_1_6 | propext Classical.choice Quot.sound
+CHECK Full.Fin3 other Full.Nr.recOn | propext Classical.choice Quot.sound
+CHECK Full.Fin3 proof Full.good_near._simp_1_5 | propext
+MODULE Full.Fin4 7
+CHECK Full.Fin4 proof Full.be_op | propext Classical.choice Quot.sound
+CHECK Full.Fin4 proof Full.Mb.pi_sum | propext Classical.choice Quot.sound
+CHECK Full.Fin4 proof Full.Smo.nu_mb | propext Classical.choice Quot.sound
+CHECK Full.Fin4 proof Full.Mb.fst | propext Classical.choice Quot.sound
+CHECK Full.Fin4 proof Full.Smo.rg_four | propext Classical.choice Quot.sound
+CHECK Full.Fin4 proof Full.Mb.snd | propext Classical.choice Quot.sound
+CHECK Full.Fin4 proof Full.Smo.ref_sum | propext Classical.choice Quot.sound
+MODULE Full.Fin5 29
+CHECK Full.Fin5 proof Full.Smo.tr_ex._simp_1_1 | propext
+CHECK Full.Fin5 proof Full.Smo.Nr_meas._simp_1_5 | propext Classical.choice Quot.sound
+CHECK Full.Fin5 proof Full.Smo.sq_ex | propext Classical.choice Quot.sound
+CHECK Full.Fin5 proof Full.Smo.tr_ex._simp_1_5 | propext
+CHECK Full.Fin5 proof Full.Smo.tr_ex._simp_1_3 | propext
+CHECK Full.Fin5 proof Full.Smo.Nr_meas._simp_1_2 | propext
+CHECK Full.Fin5 proof Full.Smo.Nr_meas._simp_1_4 | propext
+CHECK Full.Fin5 proof Full.Smo.Nr_meas._simp_1_6 | propext
+CHECK Full.Fin5 proof Full.Smo.sq_ex._simp_1_5 | propext
+CHECK Full.Fin5 proof Full.Tb_ks | propext Classical.choice Quot.sound
+CHECK Full.Fin5 proof Full.Smo.sq_ex._simp_1_7 | propext
+CHECK Full.Fin5 proof Full.Smo.sq_ex._simp_1_2 | propext
+CHECK Full.Fin5 proof Full.Smo.sq_ex._simp_1_6 | propext Classical.choice Quot.sound
+CHECK Full.Fin5 proof Full.Smo.sq_ex._simp_1_4 | propext
+CHECK Full.Fin5 proof Full.Tb_tsq | propext Classical.choice Quot.sound
+CHECK Full.Fin5 proof Full.Smo.Nr_meas._simp_1_1 | propext
+CHECK Full.Fin5 proof Full.Smo.tr_ex | propext Classical.choice Quot.sound
+CHECK Full.Fin5 proof Full.Tb_fst | propext Classical.choice Quot.sound
+CHECK Full.Fin5 proof Full.Smo.tr_ex._simp_1_6 | propext Classical.choice Quot.sound
+CHECK Full.Fin5 proof Full.Smo.tr_ex._simp_1_7 | propext
+CHECK Full.Fin5 proof Full.Smo.tr_ex._simp_1_4 | propext
+CHECK Full.Fin5 proof Full.Smo.tr_ex._simp_1_2 | propext
+CHECK Full.Fin5 proof Full.Smo.Xr_meas | propext Classical.choice Quot.sound
+CHECK Full.Fin5 proof Full.Smo.Nr_meas._simp_1_3 | propext
+CHECK Full.Fin5 proof Full.Tb_mark | propext Classical.choice Quot.sound
+CHECK Full.Fin5 proof Full.Smo.Nr_meas | propext Classical.choice Quot.sound
+CHECK Full.Fin5 proof Full.Smo.sq_ex._simp_1_1 | propext
+CHECK Full.Fin5 proof Full.tau_ex | propext Classical.choice Quot.sound
+CHECK Full.Fin5 proof Full.Smo.sq_ex._simp_1_3 | propext
+MODULE Full.Fin6 35
+CHECK Full.Fin6 proof Full.Nm.d0 | propext Classical.choice Quot.sound
+CHECK Full.Fin6 proof Full.Nm.th | propext Classical.choice Quot.sound
+CHECK Full.Fin6 proof Full.Nm.τ0 | propext Classical.choice Quot.sound
+CHECK Full.Fin6 proof Full.Nm.B0 | propext Classical.choice Quot.sound
+CHECK Full.Fin6 proof Full.mk_lint | propext Classical.choice Quot.sound
+CHECK Full.Fin6 proof Full.Nm.axis | propext Classical.choice Quot.sound
+CHECK Full.Fin6 proof Full.un_eight | propext Classical.choice Quot.sound
+CHECK Full.Fin6 other Full.Nm.recOn | propext Classical.choice Quot.sound
+CHECK Full.Fin6 other Full.Nm.mk._flat_ctor | propext Classical.choice Quot.sound
+CHECK Full.Fin6 proof Full.Nm.l0 | propext Classical.choice Quot.sound
+CHECK Full.Fin6 proof Full.Nm.n0 | propext Classical.choice Quot.sound
+CHECK Full.Fin6 proof Full.Nm.low | propext Classical.choice Quot.sound
+CHECK Full.Fin6 proof Full.near_of | propext Classical.choice Quot.sound
+CHECK Full.Fin6 proof Full.Nm.a0' | propext Classical.choice Quot.sound
+CHECK Full.Fin6 proof Full.Nm.τp | propext Classical.choice Quot.sound
+CHECK Full.Fin6 proof Full.Smo.near_prob | propext Classical.choice Quot.sound
+CHECK Full.Fin6 other Full.Nm.casesOn | propext Classical.choice Quot.sound
+CHECK Full.Fin6 proof Full.Nm.a2 | propext Classical.choice Quot.sound
+CHECK Full.Fin6 proof Full.Nm.rows | propext Classical.choice Quot.sound
+CHECK Full.Fin6 proof Full.Nm.s0 | propext Classical.choice Quot.sound
+CHECK Full.Fin6 proof Full.Smo.near_prob._simp_1_2 | propext
+CHECK Full.Fin6 proof Full.un_two | propext Classical.choice Quot.sound
+CHECK Full.Fin6 proof Full.Nm.τl | propext Classical.choice Quot.sound
+CHECK Full.Fin6 other Full.Nm | propext Classical.choice Quot.sound
+CHECK Full.Fin6 proof Full.Nm.p0 | propext Classical.choice Quot.sound
+CHECK Full.Fin6 proof Full.near_of._abel_1_1 | propext Classical.choice Quot.sound
+CHECK Full.Fin6 proof Full.Nm.δ0 | propext Classical.choice Quot.sound
+CHECK Full.Fin6 proof Full.Nm.aa | propext Classical.choice Quot.sound
+CHECK Full.Fin6 other Full.Nm.mk | propext Classical.choice Quot.sound
+CHECK Full.Fin6 proof Full.Nm.th1 | propext Classical.choice Quot.sound
+CHECK Full.Fin6 proof Full.Nm.marks | propext Classical.choice Quot.sound
+CHECK Full.Fin6 other Full.Nm.rec | propext Classical.choice Quot.sound
+CHECK Full.Fin6 proof Full.Nm.s1 | propext Classical.choice Quot.sound
+CHECK Full.Fin6 proof Full.Nm.s2 | propext Classical.choice Quot.sound
+CHECK Full.Fin6 proof Full.Smo.near_prob._simp_1_1 | propext
+MODULE Full.Fin7 6
+CHECK Full.Fin7 proof Full.Pz_map | propext Classical.choice Quot.sound
+CHECK Full.Fin7 other Full.Smo.sm_cpl.match_1_3 | propext Classical.choice Quot.sound
+CHECK Full.Fin7 proof Full.sg_ev | propext Classical.choice Quot.sound
+CHECK Full.Fin7 proof Full.sg.eq_1 | propext Classical.choice Quot.sound
+CHECK Full.Fin7 other Full.Smo.sm_cpl.match_1_1 | propext Classical.choice Quot.sound
+CHECK Full.Fin7 proof Full.Smo.sm_cpl | propext Classical.choice Quot.sound
 MODULE Full.Prop8 1
 CHECK Full.Prop8 proof Full.proposition8 | propext Classical.choice Quot.sound
-PASS 89 modules, 1853 entries, 1853 distinct names, 1559 theorem entries
+PASS 119 modules, 2553 entries, 2553 distinct names, 2169 theorem entries
