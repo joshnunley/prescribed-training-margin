@@ -12,8 +12,8 @@ Expected terminal summary includes
 
 ```text
 All 8 negative tests passed.
-PASS 300 modules, 6379 entries, 6379 distinct names, 5384 theorem entries
-100 theorem types and axiom reports, 174 definition or structure displays.
+PASS 324 modules, 6794 entries, 6794 distinct names, 5754 theorem entries
+109 theorem types and axiom reports, 183 definition or structure displays.
 ```
 
 For the table alone run `python3 illustrations/report.py examples`. For an integrity check that includes the stored reports and table use `python3 verify.py --audit`. Neither command runs Lean.

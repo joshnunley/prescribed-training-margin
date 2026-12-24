@@ -295,7 +295,31 @@ import Full.Fh4
 import Full.Fh5
 import Full.Fh6
 import Full.Fh7
+import Full.Fi1
+import Full.Fi2
+import Full.Fi3
+import Full.Gi1
+import Full.Gi2
+import Full.Gi3
+import Full.Gi4
+import Full.Gi5
+import Full.Gi6
+import Full.Gi7
+import Full.Gi8
+import Full.Gi9
+import Full.Gi10
+import Full.Gi11
+import Full.Gi12
+import Full.Gi13
+import Full.Gi14
+import Full.Gi15
+import Full.Gi16
+import Full.Gi17
+import Full.Gi18
+import Full.Gi19
 import Full.Prop8
+import Full.Proposition9
+import Full.Stall
 import Full.Theorem6
 import Full.Theorem7
 import Lean.Util.CollectAxioms
@@ -602,7 +626,31 @@ run_cmd do
     `Full.Fh5,
     `Full.Fh6,
     `Full.Fh7,
+    `Full.Fi1,
+    `Full.Fi2,
+    `Full.Fi3,
+    `Full.Gi1,
+    `Full.Gi2,
+    `Full.Gi3,
+    `Full.Gi4,
+    `Full.Gi5,
+    `Full.Gi6,
+    `Full.Gi7,
+    `Full.Gi8,
+    `Full.Gi9,
+    `Full.Gi10,
+    `Full.Gi11,
+    `Full.Gi12,
+    `Full.Gi13,
+    `Full.Gi14,
+    `Full.Gi15,
+    `Full.Gi16,
+    `Full.Gi17,
+    `Full.Gi18,
+    `Full.Gi19,
     `Full.Prop8,
+    `Full.Proposition9,
+    `Full.Stall,
     `Full.Theorem6,
     `Full.Theorem7]
   let allowed : Std.HashSet Name := Std.HashSet.ofList [`propext, `Classical.choice, `Quot.sound]
@@ -638,6 +686,6 @@ run_cmd do
         found := found.insert n
         let kind := if ci.isTheorem then "proof" else "other"
         IO.println s!"CHECK {modName} {kind} {n} | {String.intercalate " " (deps.toList.map toString)}"
-  unless files == wanted.size && files == 300 do
-    throwError "Visited {files} project modules, expected 300"
+  unless files == wanted.size && files == 324 do
+    throwError "Visited {files} project modules, expected 324"
   IO.println s!"PASS {files} modules, {count} entries, {found.size} distinct names, {proofs} theorem entries"

@@ -582,6 +582,49 @@ def Full.Tsd : (ℝ → ℝ) → ℝ → ℝ → ℝ :=
 fun f u s => Full.Isd f s / (Full.Isd f s + u ^ 2)
 def Full.Easy : (ℝ → ℝ) → ℝ → ℝ → Prop :=
 fun f u p => ∀ (s : ℝ), 0 ≤ s → s < p → s < Full.Tsd f u s
+def Full.stl : ℝ → ℝ → ℝ → ℝ :=
+fun δ b g => 1 + δ * (Full.pP (g - b) + Full.pP (g + b) - 1)
+def Full.Jst : ℝ → ℝ → ℝ → ℝ :=
+fun δ b s => δ ^ 2 / (Real.pi * √(4 - s ^ 2)) * (Real.exp (-(b ^ 2 / (2 + s))) + Real.exp (-(b ^ 2 / (2 - s))))
+def Full.ztf : {S : Type} → (S → ℝ → ℝ) → ℝ → S → ℝ → ℝ :=
+fun {S} h p m b =>
+  ((∫ (z : ℝ), (√p * b + √(1 - p) * z) * h m (√p * b + √(1 - p) * z) ∂Full.g1) /
+      ∫ (z : ℝ), h m (√p * b + √(1 - p) * z) ∂Full.g1) /
+    √p
+structure Full.Rule {S : Type} [MeasurableSpace S] (π : MeasureTheory.Measure S) (h χ : S → ℝ → ℝ) (p : ℝ)
+  (k : S → ℝ → ℝ) : Prop
+number of parameters: 7
+fields:
+  Full.Rule.meas : Measurable (Function.uncurry k)
+  Full.Rule.bd : ∃ K, ∀ (m : S) (y : ℝ), |k m y| ≤ K
+  Full.Rule.cont : ∀ (m : S) (b : ℝ), ContinuousAt (k m) (Full.ztf h p m b)
+  Full.Rule.cond : ∀ (A : Set (S × ℝ)),
+      MeasurableSet A →
+        ∫ (ω : (S × ℝ) × ℝ) in {ω | (ω.1.1, Full.zet π h p ω) ∈ A}, χ ω.1.1 ω.1.2 ∂Full.scl π h =
+          ∫ (ω : (S × ℝ) × ℝ) in {ω | (ω.1.1, Full.zet π h p ω) ∈ A}, k ω.1.1 (Full.zet π h p ω) ∂Full.scl π h
+constructor:
+  Full.Rule.mk {S : Type} [MeasurableSpace S] {π : MeasureTheory.Measure S} {h χ : S → ℝ → ℝ} {p : ℝ} {k : S → ℝ → ℝ}
+    (meas : Measurable (Function.uncurry k)) (bd : ∃ K, ∀ (m : S) (y : ℝ), |k m y| ≤ K)
+    (cont : ∀ (m : S) (b : ℝ), ContinuousAt (k m) (Full.ztf h p m b))
+    (cond :
+      ∀ (A : Set (S × ℝ)),
+        MeasurableSet A →
+          ∫ (ω : (S × ℝ) × ℝ) in {ω | (ω.1.1, Full.zet π h p ω) ∈ A}, χ ω.1.1 ω.1.2 ∂Full.scl π h =
+            ∫ (ω : (S × ℝ) × ℝ) in {ω | (ω.1.1, Full.zet π h p ω) ∈ A}, k ω.1.1 (Full.zet π h p ω) ∂Full.scl π h) :
+    Full.Rule π h χ p k
+def Full.kz : {S : Type} → (S → ℝ → ℝ) → (S → ℝ → ℝ) → S → ℝ :=
+fun {S} h χ m => ∫ (x : ℝ), χ m x * h m x ∂Full.g1
+def Full.emp : {n : ℕ} → {T : Type} → [inst : MeasurableSpace T] → (Fin n → T) → MeasureTheory.Measure T :=
+fun {n} {T} [MeasurableSpace T] Y => (↑n)⁻¹ • ∑ i, MeasureTheory.Measure.dirac (Y i)
+def Full.rcost : {S : Type} → S × ℝ → S × ℝ → ℝ :=
+fun {S} x x' => (if x.1 = x'.1 then 0 else 1) + (x.2 - x'.2) ^ 2
+def Full.mzl : {S : Type} →
+  [inst : MeasurableSpace S] → MeasureTheory.Measure S → (S → ℝ → ℝ) → ℝ → MeasureTheory.Measure (S × ℝ) :=
+fun {S} [MeasurableSpace S] π h p => MeasureTheory.Measure.map (fun ω => (ω.1.1, Full.zet π h p ω)) (Full.scl π h)
+def Full.Wclose : {S : Type} →
+  [inst : MeasurableSpace S] → MeasureTheory.Measure (S × ℝ) → MeasureTheory.Measure (S × ℝ) → ℝ → Prop :=
+fun {S} [MeasurableSpace S] μ ν ε =>
+  ∃ Δ, Full.Coupling μ ν Δ ∧ ∫⁻ (x : (S × ℝ) × S × ℝ), ENNReal.ofReal (Full.rcost x.1 x.2) ∂Δ ≤ ENNReal.ofReal ε
 TrainingMargin.norm_unit.{u_2} {E : Type u_2} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {w : E} (hx : w ≠ 0) :
   ‖TrainingMargin.unit w‖ = 1
 TrainingMargin.cone_zero.{u_1, u_2} {ι : Type u_1} {E : Type u_2} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -1245,6 +1288,14 @@ Full.corollary5 {u : ℝ} (hu : 0 < u) :
                     (nhds (Real.exp (Real.exp (-(s / 2)) / (8 * √(2 * Real.pi) * u ^ 2))))) ∧
           Filter.Tendsto (fun μ => Full.Rmar μ u 0 / Full.Rfree μ u) Filter.atTop (nhds 1) ∧
             Filter.Tendsto (fun μ => Full.Rfree μ u) Filter.atTop (nhds 0)
+Full.zet_ae {S : Type} [MeasurableSpace S] {π : MeasureTheory.Measure S} {h : S → ℝ → ℝ} {p : ℝ} (ch : Full.Chan π h)
+  (h0 : 0 ≤ p) (h1 : p ≤ 1) : Full.zet π h p =ᵐ[Full.scl π h] fun ω => Full.ztf h p ω.1.1 (√p * ω.1.2 + √(1 - p) * ω.2)
+Full.ztf_range {S : Type} [MeasurableSpace S] {π : MeasureTheory.Measure S} {h : S → ℝ → ℝ} {p : ℝ} [Fintype S]
+  [MeasurableSingletonClass S] (M : Full.Margin π h) (h0 : 0 < p) (h1 : p < 1) (m : S) :
+  Continuous (Full.ztf h p m) ∧ StrictMono (Full.ztf h p m) ∧ IsOpen (Set.range (Full.ztf h p m))
+Full.rule_ex {S : Type} [MeasurableSpace S] {π : MeasureTheory.Measure S} {h χ : S → ℝ → ℝ} {p K : ℝ} [Fintype S]
+  [MeasurableSingletonClass S] (M : Full.Margin π h) (mχ : Measurable (Function.uncurry χ))
+  (bχ : ∀ (m : S) (x : ℝ), |χ m x| ≤ K) (h0 : 0 < p) (h1 : p < 1) : ∃ k, Full.Rule π h χ p k
 Full.proposition8 {S : Type} [MeasurableSpace S] [Fintype S] [MeasurableSingletonClass S] {π : MeasureTheory.Measure S}
   {h : S → ℝ → ℝ} (M : Full.Margin π h) {u s : ℝ} (hu : 0 < u) (hs : 0 ≤ s) :
   (∀ q ∈ Set.Icc 0 1,
@@ -1272,6 +1323,96 @@ Full.proposition8 {S : Type} [MeasurableSpace S] [Fintype S] [MeasurableSingleto
                                     ↑(n k) -
                                   (Full.Psi π h p + u ^ 2 / 2 * (p + Real.log (1 - p) + s * p))|})
                       Filter.atTop (nhds 0)
+Full.kz_cond {S : Type} [MeasurableSpace S] [Fintype S] [MeasurableSingletonClass S] {π : MeasureTheory.Measure S}
+  {h χ : S → ℝ → ℝ} {K : ℝ} (M : Full.Margin π h) (mχ : Measurable (Function.uncurry χ))
+  (bχ : ∀ (m : S) (x : ℝ), |χ m x| ≤ K) (A : Set S) :
+  ∫ (q : S × ℝ) in Prod.fst ⁻¹' A, χ q.1 q.2 ∂Full.markLaw π h =
+    ∫ (q : S × ℝ) in Prod.fst ⁻¹' A, Full.kz h χ q.1 ∂Full.markLaw π h
+Full.proposition9 {S : Type} [MeasurableSpace S] [Fintype S] [MeasurableSingletonClass S] {π : MeasureTheory.Measure S}
+  {h χ : S → ℝ → ℝ} {p K : ℝ} (M : Full.Margin π h) (mχ : Measurable (Function.uncurry χ))
+  (bχ : ∀ (m : S) (x : ℝ), |χ m x| ≤ K) {u : ℝ} (hu : 0 < u) (hp : p ∈ Set.Ico 0 1)
+  (hmax :
+    ∀ q ∈ Set.Ico 0 1,
+      q ≠ p → Full.Psi π h q + u ^ 2 / 2 * (q + Real.log (1 - q)) < Full.Psi π h p + u ^ 2 / 2 * (p + Real.log (1 - p)))
+  {n d : ℕ → ℕ} (hn : Filter.Tendsto n Filter.atTop Filter.atTop)
+  (hd : Filter.Tendsto (fun k => ↑(d k) / ↑(n k)) Filter.atTop (nhds (u ^ 2))) :
+  (0 < p →
+      (∀ ε > 0,
+          Filter.Tendsto
+            (fun k =>
+              ((MeasureTheory.Measure.map Prod.snd (Full.smp π h (d k) (n k))).prod
+                  (ProbabilityTheory.stdGaussian (Full.Ed (d k))))
+                {q |
+                  ¬Full.Wclose (Full.emp fun i => ((q.1 i).1, inner ℝ (q.1 i).2 (Full.fitAxis h (d k) (n k) q.1 q.2)))
+                      (Full.mzl π h p) ε})
+            Filter.atTop (nhds 0)) ∧
+        ∀ (r : S → ℝ → ℝ),
+          Full.Rule π h χ p r →
+            ∀ (Ξ : ℕ → Type) [inst : (k : ℕ) → MeasurableSpace (Ξ k)] (κ : (k : ℕ) → MeasureTheory.Measure (Ξ k))
+              [∀ (k : ℕ), MeasureTheory.IsProbabilityMeasure (κ k)]
+              (c : (k : ℕ) → ((Fin (n k) → S × Full.Ed (d k)) × Full.Ed (d k)) × Ξ k → Fin (n k) → ℝ),
+              (∀ (k : ℕ), Measurable (c k)) →
+                (∀ᶠ (k : ℕ) in Filter.atTop,
+                    ∀ (x : ((Fin (n k) → S × Full.Ed (d k)) × Full.Ed (d k)) × Ξ k), ∑ i, c k x i ^ 2 ≤ ↑(n k)) →
+                  ∀ ε > 0,
+                    Filter.Tendsto
+                      (fun k =>
+                        (((Full.smp π h (d k) (n k)).prod (ProbabilityTheory.stdGaussian (Full.Ed (d k)))).prod (κ k))
+                          {q |
+                            ε <
+                              |(∑ i,
+                                    c k ((q.1.1.2, q.1.2), q.2) i *
+                                      (χ (q.1.1.2 i).1
+                                          (inner ℝ (q.1.1.2 i).2
+                                            (Full.orient h (Full.fitAxis h (d k) (n k) q.1.1.2 q.1.2) q.1.1.1)) -
+                                        r (q.1.1.2 i).1
+                                          (inner ℝ (q.1.1.2 i).2 (Full.fitAxis h (d k) (n k) q.1.1.2 q.1.2)))) /
+                                  ↑(n k)|})
+                      Filter.atTop (nhds 0)) ∧
+    (p = 0 →
+      ∀ (Ξ : ℕ → Type) [inst : (k : ℕ) → MeasurableSpace (Ξ k)] (κ : (k : ℕ) → MeasureTheory.Measure (Ξ k))
+        [∀ (k : ℕ), MeasureTheory.IsProbabilityMeasure (κ k)]
+        (c : (k : ℕ) → (Fin (n k) → S × Full.Ed (d k)) × Ξ k → Fin (n k) → ℝ),
+        (∀ (k : ℕ), Measurable (c k)) →
+          (∀ᶠ (k : ℕ) in Filter.atTop, ∀ (x : (Fin (n k) → S × Full.Ed (d k)) × Ξ k), ∑ i, c k x i ^ 2 ≤ ↑(n k)) →
+            ∀ ε > 0,
+              Filter.Tendsto
+                (fun k =>
+                  ((Full.smp π h (d k) (n k)).prod (κ k))
+                    {q |
+                      ε <
+                        |(∑ i,
+                              c k (q.1.2, q.2) i *
+                                (χ (q.1.2 i).1 (inner ℝ (q.1.2 i).2 q.1.1) - Full.kz h χ (q.1.2 i).1)) /
+                            ↑(n k)|})
+                Filter.atTop (nhds 0))
+Full.Isd_nn {δ b : ℝ} (C : Full.Cls (Full.stl δ b)) {s : ℝ} (s0 : 0 ≤ s) : 0 ≤ Full.Isd (Full.stl δ b) s
+Full.stl_obj {δ b u : ℝ} (h0 : 0 < δ) (h1 : δ < 1)
+  (gap : 54 * (1 + δ) / (1 - δ) * Full.Jst δ b (1 / 4) ≤ Full.Jst δ b (1 / 2))
+  (hi : u ^ 2 < 9 * Full.Isd (Full.stl δ b) (1 / 4)) {q : ℝ} (q0 : 0 ≤ q) (q1 : q ≤ 1 / 4) :
+  Full.Psi Full.dU (Full.U1 (Full.stl δ b)) q + u ^ 2 / 2 * (q + Real.log (1 - q)) <
+    Full.Psi Full.dU (Full.U1 (Full.stl δ b)) (3 / 4) + u ^ 2 / 2 * (3 / 4 + Real.log (1 - 3 / 4))
+Full.stl_ratio {δ : ℝ} (h0 : 0 < δ) (h1 : δ < 1) :
+  Filter.Tendsto (fun b => Full.Isd (Full.stl δ b) (1 / 2) / Full.Isd (Full.stl δ b) (1 / 4)) Filter.atTop Filter.atTop
+Full.stalling {δ : ℝ} (h0 : 0 < δ) (h1 : δ < 1) :
+  ∀ᶠ (b : ℝ) in Filter.atTop,
+    (Full.Link fun g => Full.stl δ b g / 2) ∧
+      StrictMono (Full.stl δ b) ∧
+        (∀ s ∈ Set.Ioo 0 1,
+            Full.Jst δ b s / (1 + δ) ≤ Full.Isd (Full.stl δ b) s ∧
+              Full.Isd (Full.stl δ b) s ≤ Full.Jst δ b s / (1 - δ)) ∧
+          {u | 0 < u ∧ ¬∃ p, Full.Pmax (Full.stl δ b) u p}.Countable ∧
+            (∃ u > 0,
+                6 * Full.Isd (Full.stl δ b) (1 / 4) < u ^ 2 ∧
+                  u ^ 2 < 9 * Full.Isd (Full.stl δ b) (1 / 4) ∧ ∃ p, Full.Pmax (Full.stl δ b) u p) ∧
+              ∀ u > 0,
+                6 * Full.Isd (Full.stl δ b) (1 / 4) < u ^ 2 →
+                  u ^ 2 < 9 * Full.Isd (Full.stl δ b) (1 / 4) →
+                    ∀ (p : ℝ),
+                      Full.Pmax (Full.stl δ b) u p →
+                        Full.Tsd (Full.stl δ b) u (1 / 4) < 1 / 4 ∧
+                          1 / 4 < p ∧
+                            ¬Full.Easy (Full.stl δ b) u p ∧ ∀ (n : ℕ), (Full.Tsd (Full.stl δ b) u)^[n] 0 < 1 / 4
 Full.theorem6 :
   ∃ W,
     (∀ (κ : ℝ) (d n : ℕ), Measurable (W κ d n)) ∧

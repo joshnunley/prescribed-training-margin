@@ -388,8 +388,41 @@ Checking Full.Fh4
 Checking Full.Fh5
 Checking Full.Fh6
 Checking Full.Fh7
+Checking Full.Fi1
+Checking Full.Fi2
+Checking Full.Fi3
+Checking Full.Gi1
+Checking Full.Gi2
+Checking Full.Gi3
+Checking Full.Gi4
+Checking Full.Gi5
+Checking Full.Gi6
+Checking Full.Gi7
+Checking Full.Gi8
+Checking Full.Gi9
+Checking Full.Gi10
+Checking Full.Gi11
+Checking Full.Gi12
+Checking Full.Gi13
+Checking Full.Gi14
+'Full.zet_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Full.ztf_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Full.rule_ex' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Full.Gi15
+Checking Full.Gi16
+Checking Full.Gi17
+Checking Full.Gi18
+Checking Full.Gi19
 Checking Full.Prop8
 'Full.proposition8' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Full.Proposition9
+'Full.kz_cond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Full.proposition9' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Full.Stall
+'Full.Isd_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Full.stl_obj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Full.stl_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Full.stalling' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking Full.Theorem6
 'Full.theorem6' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Full.adaptive_direction' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -32,8 +32,6 @@ The Lean proof takes a different route from §§9 to 12. It uses no nets and no 
 4. **General channels.** The maximizer is stable under approximation of the channel ([Stab](lean/Full/Stab.lean), [Apx6](lean/Full/Apx6.lean)). The data of two channels are compared on a common sample with marked rows, and the posterior mean of the common part is close to both ([Flag](lean/Full/Flag.lean), [Axs2](lean/Full/Axs2.lean)). This gives the coupling for every channel of finite entropy, still with a weak side observation ([Full.gen_cpl](lean/Full/Gen3.lean)). The case p = 0 is [Full.zero_cpl](lean/Full/Zer.lean).
 5. **Removing the side observation.** The predictive law of a further row hardly changes ([Tvr](lean/Full/Tvr.lean), [Trg](lean/Full/Trg.lean)). Fixed test functions of that row determine the overlap of two posterior draws, up to its sign in the symmetric case ([Full.ov_zero, Full.ov_abs](lean/Full/Ovz.lean)). The axis and the second moment then follow ([Full.ga_lim](lean/Full/Axl.lean), [Full.rep_pos](lean/Full/Rep.lean), [Full.rep_zero](lean/Full/Rep0.lean)).
 
-Proposition 9 is not stated in Lean yet.
-
 The following modules check single steps of the written proof in §§8 to 12. `Full.theorem1` does not use them.
 
 | Paper | Lean result | Interface and step of the written proof |
@@ -126,12 +124,33 @@ The Lean proof follows §6 with these changes.
 * Uniqueness and (24) follow when (1−s)I(s)/s decreases strictly ([Full.Gdec.uni](lean/Full/Fh1.lean), [Full.Gdec.easy](lean/Full/Fg2.lean)). The proof uses the first-order condition at the ratios with a unique maximizer and the order of the maximizers, with no derivative of the entropy.
 * For log-concave densities the comparison of I at two levels is a variance bound for a monotone function on each line ([Full.Lcv.step](lean/Full/Fh5.lean), [Full.Lcv.dec](lean/Full/Fh6.lean)) in place of the formula for I′. For the threshold and probit family the product Φ(x)Φ(−x)/φ(x)² is a double integral of a hyperbolic cosine, which increases with |x| ([Full.mll_mono](lean/Full/Fh2.lean)).
 
+## Section 6.5
+
+[Full.stalling](lean/Full/Stall.lean) is the example where the scalar iteration stalls. `Full.stl` is h, `Full.Jst` is J_b(s). For every 0 < δ < 1 and all large b, h/2 is a link and h is strictly increasing, both bounds on I(s) hold for 0 < s < 1, and there is a u with 6 I(1/4) < u² < 9 I(1/4) and a unique p. For every such u, T(1/4) < 1/4 < p, condition (24) fails, and the iteration of T from zero stays below 1/4. All but countably many u have a unique p. [Full.stl_ratio](lean/Full/Stall.lean) is I(1/2)/I(1/4) → ∞.
+
+## Proposition 9
+
+[Full.proposition9](lean/Full/Proposition9.lean) is the full statement, with no assumption beyond those of the paper. It covers p > 0 and p = 0, and every bounded measurable χ.
+
+| Object in the paper | Lean definition |
+|---|---|
+| empirical law of (M_i, z_{e,i}) | `Full.emp`, with the products of the rows with `Full.fitAxis` |
+| Law(M, ζ) | `Full.mzl` |
+| quadratic transport | `Full.Wclose`: a coupling with E[1{M ≠ M′} + (Z − Z′)²] ≤ ε |
+| k(j, ζ) = E[χ(M, G) given M = j, ζ] | `Full.Rule`: any bounded measurable version of the conditional expectation that is continuous at the points of the range of ζ. [Full.rule_ex](lean/Full/Gi14.lean) proves that one exists. |
+| range of ζ for the mark j | the values of `Full.ztf`. [Full.zet_ae and Full.ztf_range](lean/Full/Gi14.lean) prove that ζ is this function of the observation B, and that it is continuous and strictly increasing with an open range. |
+| k(j) = E[χ(M, G) given M = j] at p = 0 | `Full.kz`, with [Full.kz_cond](lean/Full/Proposition9.lean) |
+
+The vector c may depend on the data, the axis and independent randomness.
+
+The Lean proof does not leave out a pair of rows. The empirical law of the reference variables converges by the law of large numbers with a finite partition ([Gi15 to Gi18](lean/Full/Gi18.lean)). The coupling of Theorem 1 and a bound on the operator norm of the sample transfer this to the fitted column ([Full.emp_row](lean/Full/Gi19.lean)). For the rows, one row is added to the posterior law with a weak side observation. This gives the prediction of one row and small correlations between two rows ([Gi1 to Gi5](lean/Full/Gi5.lean)), and then the bound for weighted averages, uniformly in c ([Gi8 to Gi12](lean/Full/Gi12.lean), [Gi13](lean/Full/Gi13.lean) at p = 0).
+
 ## Steps of the written proofs of Theorems 6 and 7
 
 | Step | Formal part | Written inputs or conclusion |
 |---|---|---|
 | §5 and (28) | [change_axis](lean/MarginWitness.lean) and [Adaptive.selection](lean/MarginAdaptive.lean) | Replacing the objective direction costs at most twice its norm error at the optimum over unit vectors. A validation winner has true risk within 2η of the best candidate on a uniform η event. The probability steps are in Full.theorem6 and Full.theorem7. |
-| (24) | [Iteration.logistic, threshold, easy, converge](lean/MarginIteration.lean) | The first two lemmas give antitonicity of (1−s)I(s) from the logistic differential bound or the probit/flip representation I(s) = U(s)/(1−ρs) with U nonnegative and decreasing, ρ ≤ 1. For a location shift I is constant. An interior root, positivity and antitonicity give the strict crossing on both sides. An increasing continuous self-iteration from zero converges to p under the one-sided strict condition. The density computations are in Full.fast_examples. The stalling example remains written. |
+| (24) | [Iteration.logistic, threshold, easy, converge](lean/MarginIteration.lean) | The first two lemmas give antitonicity of (1−s)I(s) from the logistic differential bound or the probit/flip representation I(s) = U(s)/(1−ρs) with U nonnegative and decreasing, ρ ≤ 1. For a location shift I is constant. An interior root, positivity and antitonicity give the strict crossing on both sides. An increasing continuous self-iteration from zero converges to p under the one-sided strict condition. The density computations are in Full.fast_examples. The stalling example is Full.stalling. |
 | §§6.2–6.3 | [Adaptive.linearization, fit_rate](lean/MarginAdaptive.lean) | Work in the Hilbert space of convolved densities. Given the linear comparison with a competitor and a squared diameter bound C, the squared gap satisfies the one-step estimate. The recursion at step size 2/(j+2) gives gap ≤ 4C/(j+2) at j ≥ 1. The grid fit, the Gaussian conditioning at fixed steps, the consistency and the score bounds are in the modules of Full.theorem7. |
 | §6.4 | [Correction.progress, backtrack](lean/MarginCorrection.lean) and [inside, closest, minimizes, step_length](lean/MarginBall.lean) | A = X/√n as a linear map, b = (κ+δ)1/√n, y = (b−Aw)₊. Dual slack c gives a feasible linear improvement of at least c‖y‖+‖y‖². The coordinate inequality proves the model test for K ≥ ‖A‖². Projection of w+g/K for g = Aᵀy minimizes that model when K > 0, and for K ≥ 1 the step is at most ‖g‖. |
 | Correction and stop | [Correction.contract, motion](lean/MarginContract.lean), [Adaptive.path](lean/MarginAdaptive.lean) and [Correction.strict_stop](lean/MarginCorrection.lean) | The accepted model comparison gives squared residual factor 1−αc when α‖y‖ ≤ 1 and 4Kα ≤ c. Take α positive and small enough to keep the factor in (0,1). A second movement estimate uses only model minimality and costs a factor two. The path bound sums geometric decay. For s = 1/√n > 0, residual norm < sδ/2 and ‖w‖ ≤ 1 give a nonzero vector and all normalized signed scores strictly above κ+δ/2. The initial saddle gap and the constants with high probability are in the modules of Full.theorem7. The product count is written. |
