@@ -29,34 +29,40 @@ theorem two_cf (s t : ℝ) : ∫ p : ℝ × ℝ, Complex.exp (((s * p.1 + t * p.
     cf_g1, cf_g1, ← Complex.exp_add]
   congr 1; push_cast; ring
 
+/-- A pair with the characteristic function of a correlated standard Gaussian pair has its law. -/
+theorem pair_map {Ω : Type} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ] {X Y : Ω → ℝ} (hX : Measurable X)
+    (hY : Measurable Y) {r : ℝ} (hr : r ^ 2 ≤ 1)
+    (h : ∀ s t : ℝ, ∫ ω, Complex.exp (((s * X ω + t * Y ω : ℝ) : ℂ) * Complex.I) ∂μ =
+      Complex.exp (-(s ^ 2 + 2 * r * s * t + t ^ 2 : ℝ) / 2)) :
+    μ.map (fun ω => (X ω, Y ω)) = (g1.prod g1).map fun p => (p.1, r * p.1 + √(1 - r ^ 2) * p.2) := by
+  have m1 : Measurable fun ω => (X ω, Y ω) := hX.prodMk hY
+  have m2 : Measurable fun p : ℝ × ℝ => (p.1, r * p.1 + √(1 - r ^ 2) * p.2) := by fun_prop
+  have := Measure.isProbabilityMeasure_map (μ := μ) m1.aemeasurable
+  have := Measure.isProbabilityMeasure_map (μ := g1.prod g1) m2.aemeasurable
+  apply Measure.ext_of_charFunDual
+  ext L
+  obtain ⟨a, b, hL⟩ : ∃ a b : ℝ, ∀ x y : ℝ, L (x, y) = a * x + b * y := by
+    refine ⟨L (1, 0), L (0, 1), fun x y => ?_⟩
+    have : (x, y) = x • ((1:ℝ), (0:ℝ)) + y • ((0:ℝ), (1:ℝ)) :=
+      Prod.ext (by change x = x * 1 + y * 0; ring) (by change y = x * 0 + y * 1; ring)
+    rw [this, map_add, map_smul, map_smul, smul_eq_mul, smul_eq_mul]; ring
+  rw [charFunDual_apply, charFunDual_apply, integral_map m1.aemeasurable (by fun_prop), integral_map m2.aemeasurable (by fun_prop)]
+  simp_rw [hL]
+  rw [h]
+  have e (p : ℝ × ℝ) : a * p.1 + b * (r * p.1 + √(1 - r ^ 2) * p.2) =
+      (a + b * r) * p.1 + (b * √(1 - r ^ 2)) * p.2 := by ring
+  simp_rw [e]
+  have h3 := Real.sq_sqrt (by linarith : 0 ≤ 1 - r ^ 2)
+  have e2 : (a + b * r) ^ 2 + (b * √(1 - r ^ 2)) ^ 2 = a ^ 2 + 2 * r * a * b + b ^ 2 := by linear_combination b ^ 2 * h3
+  rw [two_cf, e2]
+
 /-- A pair with the characteristic function of a correlated standard Gaussian pair. -/
 theorem pair_law {Ω : Type} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ] {X Y : Ω → ℝ} (hX : Measurable X)
     (hY : Measurable Y) {r : ℝ} (hr : r ^ 2 ≤ 1)
     (h : ∀ s t : ℝ, ∫ ω, Complex.exp (((s * X ω + t * Y ω : ℝ) : ℂ) * Complex.I) ∂μ =
       Complex.exp (-(s ^ 2 + 2 * r * s * t + t ^ 2 : ℝ) / 2)) {f : ℝ → ℝ} (hf : Measurable f) :
     ∫ ω, f (X ω) * f (Y ω) ∂μ = cf f r := by
-  have key : μ.map (fun ω => (X ω, Y ω)) = (g1.prod g1).map fun p => (p.1, r * p.1 + √(1 - r ^ 2) * p.2) := by
-    have m1 : Measurable fun ω => (X ω, Y ω) := hX.prodMk hY
-    have m2 : Measurable fun p : ℝ × ℝ => (p.1, r * p.1 + √(1 - r ^ 2) * p.2) := by fun_prop
-    have := Measure.isProbabilityMeasure_map (μ := μ) m1.aemeasurable
-    have := Measure.isProbabilityMeasure_map (μ := g1.prod g1) m2.aemeasurable
-    apply Measure.ext_of_charFunDual
-    ext L
-    obtain ⟨a, b, hL⟩ : ∃ a b : ℝ, ∀ x y : ℝ, L (x, y) = a * x + b * y := by
-      refine ⟨L (1, 0), L (0, 1), fun x y => ?_⟩
-      have : (x, y) = x • ((1:ℝ), (0:ℝ)) + y • ((0:ℝ), (1:ℝ)) :=
-        Prod.ext (by change x = x * 1 + y * 0; ring) (by change y = x * 0 + y * 1; ring)
-      rw [this, map_add, map_smul, map_smul, smul_eq_mul, smul_eq_mul]; ring
-    rw [charFunDual_apply, charFunDual_apply, integral_map m1.aemeasurable (by fun_prop), integral_map m2.aemeasurable (by fun_prop)]
-    simp_rw [hL]
-    rw [h]
-    have e (p : ℝ × ℝ) : a * p.1 + b * (r * p.1 + √(1 - r ^ 2) * p.2) =
-        (a + b * r) * p.1 + (b * √(1 - r ^ 2)) * p.2 := by ring
-    simp_rw [e]
-    rw [two_cf]
-    congr 3
-    have := Real.sq_sqrt (by linarith : 0 ≤ 1 - r ^ 2)
-    rw [mul_pow b, this]; ring
+  have key := pair_map hX hY hr h
   have hF : Measurable fun p : ℝ × ℝ => f p.1 * f p.2 := by fun_prop
   have e1 := integral_map (μ := μ) (hX.prodMk hY).aemeasurable (f := fun p : ℝ × ℝ => f p.1 * f p.2) hF.aestronglyMeasurable
   have e2 := integral_map (μ := g1.prod g1) (φ := fun p : ℝ × ℝ => (p.1, r * p.1 + √(1 - r ^ 2) * p.2))

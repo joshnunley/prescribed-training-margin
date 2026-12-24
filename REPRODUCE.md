@@ -6,14 +6,14 @@ The [guide](SCOPE.md) describes the mathematical coverage. The [checksums](SHA25
 
 Run `python3 verify.py` from the root with Python 3.10+, Git and elan. Use a fresh directory. The verifier checks the [toolchain](lean/lean-toolchain), [Mathlib requirement](lean/lakefile.toml) and [Lake lock](lean/lake-manifest.json) including the eight indirect dependencies. It runs Lake's cache fetch in the lean directory with Lean 4.33.1 and compares the pinned Git revisions. For an offline build supply `MATHLIB_PACKAGES` as the absolute path of a trusted, prebuilt Lake packages directory including mathlib and the other eight checkouts. This skips the cache fetch. The recorded run used this mode on Linux x86-64.
 
-The command rebuilds the project in [module order](lean/modules.txt) in a new temporary directory with warnings as errors. It relies on the specified compiler and trusted Mathlib dependency objects. Mathlib itself is not rebuilt. [Inspect.lean](checks/Inspect.lean) checks project declarations for axiom dependencies. Only `propext`, `Classical.choice` and `Quot.sound` are permitted. The verifier compares the regenerated inspection, axiom reports and statement display to [the saved logs](logs). Negative tests use temporary copies or isolated fixtures. They require rejection of a changed source, a modified dependency, missing and unexpected axiom evidence, a missing module, a placeholder, an invalid proof and an unused project axiom.
+The command rebuilds the project in a new temporary directory with warnings as errors. Modules are compiled in parallel, each one after its imports, and reported in [module order](lean/modules.txt). It relies on the specified compiler and trusted Mathlib dependency objects. Mathlib itself is not rebuilt. [Inspect.lean](checks/Inspect.lean) checks project declarations for axiom dependencies. Only `propext`, `Classical.choice` and `Quot.sound` are permitted. The verifier compares the regenerated inspection, axiom reports and statement display to [the saved logs](logs). Negative tests use temporary copies or isolated fixtures. They require rejection of a changed source, a modified dependency, missing and unexpected axiom evidence, a missing module, a placeholder, an invalid proof and an unused project axiom.
 
 Expected terminal summary includes
 
 ```text
 All 8 negative tests passed.
-PASS 16 modules, 127 entries, 127 distinct names, 101 theorem entries
-66 theorem types and axiom reports, 16 definition or structure displays.
+PASS 47 modules, 957 entries, 957 distinct names, 773 theorem entries
+67 theorem types and axiom reports, 26 definition or structure displays.
 ```
 
 For the table alone run `python3 illustrations/report.py examples`. For an integrity check that includes the stored reports and table use `python3 verify.py --audit`. Neither command runs Lean.

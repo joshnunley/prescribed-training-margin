@@ -1,8 +1,14 @@
 # From the paper to Lean
 
-Use the sections and equations of *Optimal Generalization at a Prescribed Training Margin* (standalone main.tex SHA-256 `37fe235de100fd66e60e2383f9d14ca6c003cc3277345169196ed6b19fd1cd75`). All names below have prefix `TrainingMargin.`. The [Lean requests](checks/Statements.lean) and [exact output](logs/statements.log) cover every public definition, structure and named theorem in this set of files. See [direct axiom reports](logs/lean.log) and [full module inspection](logs/inspection.log). No mathematical implication depends on numerical output.
+Use the sections and equations of *Optimal Generalization at a Prescribed Training Margin* (standalone main.tex SHA-256 `37fe235de100fd66e60e2383f9d14ca6c003cc3277345169196ed6b19fd1cd75`). Names below have prefix `TrainingMargin.`, except those starting with `Full.`. The [Lean requests](checks/Statements.lean) and [exact output](logs/statements.log) cover every public definition, structure and named theorem of the `Margin` modules, and the definitions and the main theorem of the modules in [lean/Full](lean/Full). See [direct axiom reports](logs/lean.log) and [full module inspection](logs/inspection.log). No mathematical implication depends on numerical output.
 
-## Theorem 1 and the input from Proposition 8
+## Proposition 8
+
+[Full.proposition8](lean/Full/Prop8.lean) is the full statement, with no assumption beyond those of the paper. [Full.Margin](lean/Full/Model.lean) is the model: finitely many marks of positive probability and a density h_j for each mark with finite entropy. `Full.rowLaw` is the law of (M, Gv + P_v^⊥ Z), `Full.obsLaw` the law of n rows and the side observation √s V + g with V = √d v and v uniform on the unit sphere of ℝ^d, `Full.nullLaw` the law with independent marks and pure noise. The theorem gives the attained maximum, the limit of the relative entropy divided by n when n → ∞ and d/n → u² > 0 for each fixed s ≥ 0, and the same limit in probability for the log likelihood ratio divided by n under the observed law. It also identifies Ψ(q) with the relative entropy of (M, √q G + √(1−q) N).
+
+The Lean proof reaches the limit by a different route than §8. Rows are added one at a time. For densities that are bounded, bounded below and Lipschitz, the entropy of the next row is Ψ at the current mean overlap up to a small error, since the overlap concentrates at most side strengths ([Step](lean/Full/Step.lean)). The growth of the entropy in n and in the side strength then determines it ([Path](lean/Full/Path.lean), [Ent](lean/Full/Ent.lean)). General densities follow by approximation, one row at a time ([Smooth](lean/Full/Smooth.lean), [Entropy](lean/Full/Entropy.lean)). The bound `Full.entropy` is uniform in the number of rows and the side strength. For the log likelihood, the likelihood of a nearby bounded density has bounded differences in the rows and is close in mean to the actual one ([LogLik](lean/Full/LogLik.lean), [LogLim](lean/Full/LogLim.lean)).
+
+## Theorem 1
 
 | Paper | Lean result | Interface and remaining argument |
 |---|---|---|
@@ -12,7 +18,7 @@ Use the sections and equations of *Optimal Generalization at a Prescribed Traini
 | §9, (6) | [Axis.orient, axis_abs, off, orth, shrink, split_error, prediction](lean/MarginAxis.lean) | Fix the observations and external randomness. Take μ to be the posterior, a = √p and U = V or the pointwise sign-adjustment of V. If the mean squared axial error is ≤ ε and the second moment on e-perpendicular vectors r is ≤ δ‖r‖², the selected unit vector has mean squared error ≤ 2ε + 2δ. Integrability follows from unit norms. The second bound uses δ = ‖A−peeᵀ‖F. The side observation and its removal prove the inputs in writing. The conclusion applies to each data-only procedure. |
 | §§11–12, (43), (48)–(49) | [Transfer.curvature, cancellation](lean/MarginTransfer.lean) | For t = f_b and 1+βt > 0, the reciprocal identity handles the Jacobian of the score transformation. With β = (1−p)/p, m = E[BF], L = E log(1+β f_b) and a as above, the cost terms cancel exactly. The signed spectral limit, clipped determinant concentration, volume and likelihood comparison are written. |
 
-Proposition 8's full entropy limit (29), the prediction-law comparison, Proposition 9 including the common orientation under two deletions, the sphere integration by parts and the replacement coupling (5) are **written**. This includes the p = 0 case and the approximation with a data-dependent mask in §12.2. The formal results above neither construct a Gaussian coupling nor assume a table of fitted parameters.
+The prediction-law comparison, Proposition 9 including the common orientation under two deletions, the sphere integration by parts and the replacement coupling (5) are **written**. This includes the p = 0 case and the approximation with a data-dependent mask in §12.2. The formal results above neither construct a Gaussian coupling nor assume a table of fitted parameters.
 
 ## Theorems 2 and 3
 

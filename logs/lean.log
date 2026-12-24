@@ -80,3 +80,35 @@ Checking MarginWitness
 'TrainingMargin.margin_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TrainingMargin.height_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TrainingMargin.change_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Full.Gauss
+Checking Full.Side
+Checking Full.Info
+Checking Full.Slope
+Checking Full.Thermal
+Checking Full.Overlap
+Checking Full.Exper
+Checking Full.Chain
+Checking Full.Rows
+Checking Full.Pair
+Checking Full.Fresh
+Checking Full.Mix
+Checking Full.Approx
+Checking Full.Conc
+Checking Full.Convex
+Checking Full.Path
+Checking Full.Fluct
+Checking Full.Same
+Checking Full.Step
+Checking Full.Prior
+Checking Full.Ent
+Checking Full.Smooth
+Checking Full.Entropy
+Checking Full.Law
+Checking Full.Model
+Checking Full.Cross
+Checking Full.Limit
+Checking Full.LogLik
+Checking Full.LogLim
+Checking Full.Scalar
+Checking Full.Prop8
+'Full.proposition8' depends on axioms: [propext, Classical.choice, Quot.sound]

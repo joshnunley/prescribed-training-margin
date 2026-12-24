@@ -156,15 +156,22 @@ theorem tr_mul (v : E) : (e.mul e').tr v = (e.tr v).prod (e'.tr v) := by
   refine congrArg _ (funext fun p => ?_)
   exact ENNReal.ofReal_mul (e.nn _ _)
 
-/-- The log likelihood fluctuates with variance at most `V`, for every prior. -/
-structure Con (V : ℝ) : Prop where
+/-- The log likelihood fluctuates with variance at most `V`, for every prior, when the data have law `T v`. -/
+structure Cot (T : E → Measure e.Ω) (V : ℝ) : Prop where
   pos : ∀ ρ, Sph ρ → ∀ ω, 0 < e.ev ρ ω
-  lp : ∀ ρ, Sph ρ → ∀ v, ‖v‖ = 1 → MemLp (fun ω => Real.log (e.ev ρ ω)) 2 (e.tr v)
-  vr : ∀ ρ, Sph ρ → ∀ v, ‖v‖ = 1 → Full.vr (e.tr v) (fun ω => Real.log (e.ev ρ ω)) ≤ V
+  lp : ∀ ρ, Sph ρ → ∀ v, ‖v‖ = 1 → MemLp (fun ω => Real.log (e.ev ρ ω)) 2 (T v)
+  vr : ∀ ρ, Sph ρ → ∀ v, ‖v‖ = 1 → Full.vr (T v) (fun ω => Real.log (e.ev ρ ω)) ≤ V
 
-/-- One bounded row adds a constant to the variance. -/
-theorem Con.step {V c C : ℝ} (h : e'.Con V) (c0 : 0 < c) (lo : ∀ ω v, c ≤ e.L ω v) (hi : ∀ ω v, e.L ω v ≤ C) :
-    (e.mul e').Con (V + (Real.log C - Real.log c) ^ 2) := by
+/-- The log likelihood fluctuates with variance at most `V`, for every prior. -/
+abbrev Con (V : ℝ) : Prop := e.Cot e.tr V
+
+/-- Joint law of independent data. -/
+def two (T : E → Measure e.Ω) (T' : E → Measure e'.Ω) : E → Measure (e.mul e').Ω := fun v => (T v).prod (T' v)
+
+/-- One bounded row adds a constant to the variance, whatever its law. -/
+theorem Cot.step {T : E → Measure e.Ω} {T' : E → Measure e'.Ω} {V c C : ℝ} (h : e'.Cot T' V) (hT : ∀ v, ‖v‖ = 1 → IsProbabilityMeasure (T v))
+    (hT' : ∀ v, ‖v‖ = 1 → IsProbabilityMeasure (T' v)) (c0 : 0 < c) (lo : ∀ ω v, c ≤ e.L ω v) (hi : ∀ ω v, e.L ω v ≤ C) :
+    (e.mul e').Cot (e.two e' T T') (V + (Real.log C - Real.log c) ^ 2) := by
   have hint (ρ : Measure E) (hρ : Sph ρ) (ω : e.Ω) : Integrable (e.L ω) ρ := by
     have := hρ.prob
     refine Integrable.of_bound (e.meas_right ω).aestronglyMeasurable C (Eventually.of_forall fun v => ?_)
@@ -197,9 +204,9 @@ theorem Con.step {V c C : ℝ} (h : e'.Con V) (c0 : 0 < c) (lo : ∀ ω v, c ≤
     rw [abs_le]; constructor <;> linarith [(k a).1, (k a).2, (k a').1, (k a').2]
   have both (ρ : Measure E) (hρ : Sph ρ) (v : E) (hv : ‖v‖ = 1) (f : e.Ω × e'.Ω → ℝ)
       (hf : ∀ a b, f (a, b) = Real.log ((e.mul e').ev ρ (e.pr e' a b))) (hm : Measurable f) :
-      MemLp f 2 ((e.tr v).prod (e'.tr v)) ∧ Full.vr ((e.tr v).prod (e'.tr v)) f ≤ V + (Real.log C - Real.log c) ^ 2 := by
-    have := e.tr_prob hv
-    have := e'.tr_prob hv
+      MemLp f 2 ((T v).prod (T' v)) ∧ Full.vr ((T v).prod (T' v)) f ≤ V + (Real.log C - Real.log c) ^ 2 := by
+    have := hT v hv
+    have := hT' v hv
     have e1 (a : e.Ω) (b : e'.Ω) : f (a, b) = Real.log (e.ev ρ a) + Real.log (e'.ev (e.po ρ a) b) := by
       rw [hf, hev ρ hρ, Real.log_mul (p1 ρ hρ a).ne' (h.pos _ (e.po_sph hρ a) b).ne']
     refine vr_prod hm (fun a => ?_) (fun a => ?_) (fun a a' b => by rw [hf, hf]; exact osc ρ hρ a a' b)
@@ -209,11 +216,16 @@ theorem Con.step {V c C : ℝ} (h : e'.Con V) (c0 : 0 < c) (lo : ∀ ω v, c ≤
       exact h.vr _ (e.po_sph hρ a) v hv
   refine ⟨fun ρ hρ ω => p2 ρ hρ ω.1 ω.2, fun ρ hρ v hv => ?_, fun ρ hρ v hv => ?_⟩
   · have := hρ.prob
-    rw [e.tr_mul e' v]
     exact (both ρ hρ v hv _ (fun _ _ => rfl) (Real.measurable_log.comp ((e.mul e').ev_meas ρ))).1
   · have := hρ.prob
-    rw [e.tr_mul e' v]
     exact (both ρ hρ v hv _ (fun _ _ => rfl) (Real.measurable_log.comp ((e.mul e').ev_meas ρ))).2
+
+/-- One bounded row adds a constant to the variance. -/
+theorem Con.step {V c C : ℝ} (h : e'.Con V) (c0 : 0 < c) (lo : ∀ ω v, c ≤ e.L ω v) (hi : ∀ ω v, e.L ω v ≤ C) :
+    (e.mul e').Con (V + (Real.log C - Real.log c) ^ 2) := by
+  have := Cot.step e e' h (fun v hv => e.tr_prob hv) (fun v hv => e'.tr_prob hv) c0 lo hi
+  have e1 : e.two e' e.tr e'.tr = (e.mul e').tr := funext fun v => (e.tr_mul e' v).symm
+  rwa [e1] at this
 
 end Ex
 end Full

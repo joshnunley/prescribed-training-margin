@@ -14,6 +14,37 @@ import MarginSlack
 import MarginIteration
 import MarginAdaptive
 import MarginWitness
+import Full.Gauss
+import Full.Side
+import Full.Info
+import Full.Slope
+import Full.Thermal
+import Full.Overlap
+import Full.Exper
+import Full.Chain
+import Full.Rows
+import Full.Pair
+import Full.Fresh
+import Full.Mix
+import Full.Approx
+import Full.Conc
+import Full.Convex
+import Full.Path
+import Full.Fluct
+import Full.Same
+import Full.Step
+import Full.Prior
+import Full.Ent
+import Full.Smooth
+import Full.Entropy
+import Full.Law
+import Full.Model
+import Full.Cross
+import Full.Limit
+import Full.LogLik
+import Full.LogLim
+import Full.Scalar
+import Full.Prop8
 import Lean.Util.CollectAxioms
 open Lean
 set_option maxHeartbeats 100000000 in
@@ -36,7 +67,38 @@ run_cmd do
     `MarginSlack,
     `MarginIteration,
     `MarginAdaptive,
-    `MarginWitness]
+    `MarginWitness,
+    `Full.Gauss,
+    `Full.Side,
+    `Full.Info,
+    `Full.Slope,
+    `Full.Thermal,
+    `Full.Overlap,
+    `Full.Exper,
+    `Full.Chain,
+    `Full.Rows,
+    `Full.Pair,
+    `Full.Fresh,
+    `Full.Mix,
+    `Full.Approx,
+    `Full.Conc,
+    `Full.Convex,
+    `Full.Path,
+    `Full.Fluct,
+    `Full.Same,
+    `Full.Step,
+    `Full.Prior,
+    `Full.Ent,
+    `Full.Smooth,
+    `Full.Entropy,
+    `Full.Law,
+    `Full.Model,
+    `Full.Cross,
+    `Full.Limit,
+    `Full.LogLik,
+    `Full.LogLim,
+    `Full.Scalar,
+    `Full.Prop8]
   let allowed : Std.HashSet Name := Std.HashSet.ofList [`propext, `Classical.choice, `Quot.sound]
   let mut files := 0
   let mut count := 0
@@ -70,6 +132,6 @@ run_cmd do
         found := found.insert n
         let kind := if ci.isTheorem then "proof" else "other"
         IO.println s!"CHECK {modName} {kind} {n} | {String.intercalate " " (deps.toList.map toString)}"
-  unless files == wanted.size && files == 16 do
-    throwError "Visited {files} project modules, expected 16"
+  unless files == wanted.size && files == 47 do
+    throwError "Visited {files} project modules, expected 47"
   IO.println s!"PASS {files} modules, {count} entries, {found.size} distinct names, {proofs} theorem entries"

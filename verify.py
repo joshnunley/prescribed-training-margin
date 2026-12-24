@@ -1,5 +1,6 @@
 """Verify the pinned source tree and rebuild the analytical proof fragments."""
 import argparse
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 import hashlib
 import json
 import os
@@ -17,7 +18,8 @@ CHECKS = ROOT / "checks"
 TOOLCHAIN = "leanprover/lean4:v4.33.1"
 MATHLIB = "0df444a360eaa60ab8c11dca51a86af692955474"
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
-SUMMARY = "PASS 16 modules, 127 entries, 127 distinct names, 101 theorem entries"
+MODULES, ENTRIES, NAMES, PROOFS, THEOREMS, DISPLAYS = 47, 957, 957, 773, 67, 26
+SUMMARY = f"PASS {MODULES} modules, {ENTRIES} entries, {NAMES} distinct names, {PROOFS} theorem entries"
 
 
 class BadCheck(Exception):
@@ -46,29 +48,34 @@ def integrity(root=ROOT):
     require({"README.md","SCOPE.md","verify.py","REPRODUCE.md","requirements.txt"} <= known,
             "incomplete manifest")
     for d in ["lean","checks","logs","illustrations","examples"]:
-        for p in (root/d).iterdir():
-            if p.is_file() and p.name != ".DS_Store":
+        for p in (root/d).rglob("*"):
+            if p.is_file() and p.name != ".DS_Store" and not {".lake","__pycache__"} & set(p.parts):
                 require(p.relative_to(root).as_posix() in known,"unlisted input "+p.name)
     return len(known)
 
 
+def location(src, name):
+    return src/(name.replace(".","/")+".lean")
+
+
 def inventory(src=SRC):
     order = read(src/"modules.txt").splitlines()
-    require(len(order)==len(set(order))==16 and set(order)=={p.stem for p in src.glob("*.lean")},
-            "module inventory")
+    present = {".".join(p.relative_to(src).with_suffix("").parts) for p in src.rglob("*.lean")
+               if ".lake" not in p.parts}
+    require(len(order)==len(set(order))==MODULES and set(order)==present, "module inventory")
     targets = {}
     for name in order:
-        require(re.fullmatch("Margin[A-Za-z]+",name),"module path")
-        s = read(src/(name+".lean"))
+        require(re.fullmatch(r"Margin[A-Za-z]+|Full\.[A-Za-z0-9]+",name),"module path")
+        s = read(location(src,name))
         require(not re.search(r"\b(sorry|axiom|admit|unsafe|native_decide)\b",s),"proof source")
         for imp in re.findall(r"^import (\S+)$",s,re.M):
             require(imp in targets or imp.startswith("Mathlib."),"unknown or later import "+imp)
         targets[name] = re.findall(r"^#print axioms (\S+)$",s,re.M)
     proofs = [p for group in targets.values() for p in group]
     statements = read(CHECKS/"Statements.lean")
-    require(len(set(proofs))==len(proofs)==66 and
+    require(len(set(proofs))==len(proofs)==THEOREMS and
             re.findall(r"^#check (\S+)$",statements,re.M)==proofs,"theorem list")
-    require(len(re.findall(r"^#print ",statements,re.M))==16,"definition list")
+    require(len(re.findall(r"^#print ",statements,re.M))==DISPLAYS,"definition list")
     return targets
 
 
@@ -96,7 +103,7 @@ def audit(targets, log, inspected):
             entries[name]=(module,kind)
             modules[module] -= 1
     require(set(modules)==set(targets) and not any(modules.values()),"incomplete inspection")
-    require(len(entries)==127 and sum(k=="proof" for _,k in entries.values())==101
+    require(len(entries)==ENTRIES==NAMES and sum(k=="proof" for _,k in entries.values())==PROOFS
             and inspected.splitlines()[-1]==SUMMARY,"declaration counts")
     for module,names in targets.items():
         for name in names:
@@ -153,6 +160,23 @@ def lean(path, env, obj=None):
     return p.stdout
 
 
+def build(targets, env, obj):
+    """Compile the modules in parallel, each one after its imports, and return the reports in module order."""
+    (obj/"Full").mkdir()
+    needs = {m:[i for i in re.findall(r"^import (\S+)$",read(location(SRC,m)),re.M) if i in targets] for m in targets}
+    reports, running = {}, {}
+    with ThreadPoolExecutor(max(1,min(12,(os.cpu_count() or 2)//2))) as pool:
+        while len(reports)<len(targets):
+            for m in targets:
+                if m not in reports and m not in running.values() and all(i in reports for i in needs[m]):
+                    running[pool.submit(lean,location(SRC,m),env,obj/(m.replace(".","/")+".olean"))]=m
+            for job in wait(running,return_when=FIRST_COMPLETED)[0]:
+                m = running.pop(job)
+                reports[m] = job.result()
+                print("Checked",m,flush=True)
+    return "".join("Checking "+m+"\n"+reports[m] for m in targets)
+
+
 def self_test(env, scratch, targets, direct, inspection):
     def rejects(label, fun, expected):
         try:
@@ -196,7 +220,7 @@ def self_test(env, scratch, targets, direct, inspection):
     check.write_text("import Fault\nimport Lean.Elab.Command\nimport Lean.Util.CollectAxioms\nopen Lean\n"+
                      inspector[inspector.index("set_option"):inspector.index("  let wanted")]+
                      "  let wanted : Std.HashSet Name := Std.HashSet.ofList ["+chr(96)+"Fault]\n"+
-                     inspector[inspector.index("  let allowed"):].replace("16","1"))
+                     inspector[inspector.index("  let allowed"):].replace(str(MODULES),"1"))
     local = dict(env,LEAN_PATH=str(fixture)+os.pathsep+env["LEAN_PATH"])
     rejects("unused axiom",lambda:lean(check,local),"Project axiom")
     print("All 8 negative tests passed.",flush=True)
@@ -223,16 +247,13 @@ def run(args):
         obj.mkdir()
         env["LEAN_PATH"] = os.pathsep.join([str(obj)]+libs)
         self_test(env,scratch,targets,direct,inspection)
-        log = ""
-        for name in targets:
-            print("Checking",name,flush=True)
-            log += "Checking "+name+"\n"+lean(SRC/(name+".lean"),env,obj/(name+".olean"))
+        log = build(targets,env,obj)
         new = lean(CHECKS/"Inspect.lean",env)
         audit(targets,log,new)
         require(log==direct and new==inspection, "fresh proof reports differ")
         require(lean(CHECKS/"Statements.lean",env).split()==types.split(), "statement display differs")
         print(SUMMARY,flush=True)
-        print("66 theorem types and axiom reports, 16 definition or structure displays.",flush=True)
+        print(f"{THEOREMS} theorem types and axiom reports, {DISPLAYS} definition or structure displays.",flush=True)
     if args.reproduce:
         out = Path(args.reproduce).resolve()
         out.mkdir(parents=True,exist_ok=False)

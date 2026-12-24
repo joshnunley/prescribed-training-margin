@@ -65,6 +65,78 @@ def TrainingMargin.Correction.ball.{u_1} : {E : Type u_1} →
 fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] x => if ‖x‖ ≤ 1 then x else TrainingMargin.unit x
 def TrainingMargin.Iteration.step : (ℝ → ℝ) → ℝ → ℝ → ℝ :=
 fun I r s => I s / (I s + r)
+@[reducible] def Full.g1 : MeasureTheory.Measure ℝ :=
+ProbabilityTheory.gaussianReal 0 1
+def Full.gm : (ℝ → ℝ) → ℝ → ℝ → ℝ :=
+fun f q u => ∫ (z : ℝ), f (u + √(1 - q) * z) ∂Full.g1
+def Full.Psi : {S : Type} → [inst : MeasurableSpace S] → MeasureTheory.Measure S → (S → ℝ → ℝ) → ℝ → ℝ :=
+fun {S} [MeasurableSpace S] π h q =>
+  ∫ (m : S), ∫ (b : ℝ), InformationTheory.klFun (Full.gm (h m) q (√q * b)) ∂Full.g1 ∂π
+structure Full.Margin {S : Type} [MeasurableSpace S] [Fintype S] [MeasurableSingletonClass S]
+  (π : MeasureTheory.Measure S) (h : S → ℝ → ℝ) : Prop
+number of parameters: 6
+fields:
+  Full.Margin.prob : MeasureTheory.IsProbabilityMeasure π
+  Full.Margin.full : ∀ (m : S), 0 < π {m}
+  Full.Margin.meas : ∀ (m : S), Measurable (h m)
+  Full.Margin.nn : ∀ (m : S) (x : ℝ), 0 ≤ h m x
+  Full.Margin.one : ∀ (m : S), ∫ (x : ℝ), h m x ∂Full.g1 = 1
+  Full.Margin.ent : ∀ (m : S), MeasureTheory.Integrable (fun x => InformationTheory.klFun (h m x)) Full.g1
+constructor:
+  Full.Margin.mk {S : Type} [MeasurableSpace S] [Fintype S] [MeasurableSingletonClass S] {π : MeasureTheory.Measure S}
+    {h : S → ℝ → ℝ} (prob : MeasureTheory.IsProbabilityMeasure π) (full : ∀ (m : S), 0 < π {m})
+    (meas : ∀ (m : S), Measurable (h m)) (nn : ∀ (m : S) (x : ℝ), 0 ≤ h m x)
+    (one : ∀ (m : S), ∫ (x : ℝ), h m x ∂Full.g1 = 1)
+    (ent : ∀ (m : S), MeasureTheory.Integrable (fun x => InformationTheory.klFun (h m x)) Full.g1) : Full.Margin π h
+def Full.markLaw : {S : Type} →
+  [inst : MeasurableSpace S] → MeasureTheory.Measure S → (S → ℝ → ℝ) → MeasureTheory.Measure (S × ℝ) :=
+fun {S} [MeasurableSpace S] π h => (π.prod Full.g1).withDensity fun p => ENNReal.ofReal (h p.1 p.2)
+def Full.noisyLaw : {S : Type} →
+  [inst : MeasurableSpace S] → MeasureTheory.Measure S → (S → ℝ → ℝ) → ℝ → MeasureTheory.Measure (S × ℝ) :=
+fun {S} [MeasurableSpace S] π h q =>
+  MeasureTheory.Measure.map (fun p => (p.1.1, √q * p.1.2 + √(1 - q) * p.2)) ((Full.markLaw π h).prod Full.g1)
+def Full.rowLaw : {S : Type} →
+  [inst : MeasurableSpace S] →
+    {E : Type} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : InnerProductSpace ℝ E] →
+          [FiniteDimensional ℝ E] →
+            [inst_4 : MeasurableSpace E] → MeasureTheory.Measure S → (S → ℝ → ℝ) → E → MeasureTheory.Measure (S × E) :=
+fun {S} [MeasurableSpace S] {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [MeasurableSpace E] π h v =>
+  MeasureTheory.Measure.map (fun p => (p.1.1, p.1.2 • v + (p.2 - inner ℝ p.2 v • v)))
+    ((Full.markLaw π h).prod (ProbabilityTheory.stdGaussian E))
+def Full.sphU : (E : Type) →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : InnerProductSpace ℝ E] →
+      [FiniteDimensional ℝ E] → [inst_3 : MeasurableSpace E] → [BorelSpace E] → MeasureTheory.Measure E :=
+fun E [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] =>
+  MeasureTheory.Measure.map (fun x => ‖x‖⁻¹ • x) (ProbabilityTheory.stdGaussian E)
+def Full.obsLaw : {S : Type} →
+  [inst : MeasurableSpace S] →
+    {E : Type} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : InnerProductSpace ℝ E] →
+          [FiniteDimensional ℝ E] →
+            [inst_4 : MeasurableSpace E] →
+              MeasureTheory.Measure S →
+                (S → ℝ → ℝ) → MeasureTheory.Measure E → (n : ℕ) → ℝ → MeasureTheory.Measure ((Fin n → S × E) × E) :=
+fun {S} [MeasurableSpace S] {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [MeasurableSpace E] π h ρ n s =>
+  ρ.bind fun v =>
+    (MeasureTheory.Measure.pi fun x => Full.rowLaw π h v).prod
+      (MeasureTheory.Measure.map (fun g => √s • √↑(Module.finrank ℝ E) • v + g) (ProbabilityTheory.stdGaussian E))
+def Full.nullLaw : {S : Type} →
+  [inst : MeasurableSpace S] →
+    MeasureTheory.Measure S →
+      (E : Type) →
+        [inst_1 : NormedAddCommGroup E] →
+          [inst_2 : InnerProductSpace ℝ E] →
+            [FiniteDimensional ℝ E] →
+              [inst_4 : MeasurableSpace E] → [BorelSpace E] → (n : ℕ) → MeasureTheory.Measure ((Fin n → S × E) × E) :=
+fun {S} [MeasurableSpace S] π E [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [MeasurableSpace E] [BorelSpace E] n =>
+  (MeasureTheory.Measure.pi fun x => π.prod (ProbabilityTheory.stdGaussian E)).prod (ProbabilityTheory.stdGaussian E)
 TrainingMargin.norm_unit.{u_2} {E : Type u_2} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {w : E} (hx : w ≠ 0) :
   ‖TrainingMargin.unit w‖ = 1
 TrainingMargin.cone_zero.{u_1, u_2} {ι : Type u_1} {E : Type u_2} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -282,3 +354,30 @@ TrainingMargin.height_projection.{u_1, u_2} {ι : Type u_1} {E : Type u_2} [Fint
     ∀ (w : E), TrainingMargin.feasible X (h / ‖v‖) w → inner ℝ e w ≤ inner ℝ e (TrainingMargin.unit v)
 TrainingMargin.change_axis.{u_2} {E : Type u_2} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {e v w e' : E}
   (hw : ‖w‖ = 1) (hv : ‖v‖ = 1) (best : inner ℝ e' v ≤ inner ℝ e' w) : inner ℝ e v - 2 * ‖e - e'‖ ≤ inner ℝ e w
+Full.proposition8 {S : Type} [MeasurableSpace S] [Fintype S] [MeasurableSingletonClass S] {π : MeasureTheory.Measure S}
+  {h : S → ℝ → ℝ} (M : Full.Margin π h) {u s : ℝ} (hu : 0 < u) (hs : 0 ≤ s) :
+  (∀ q ∈ Set.Icc 0 1,
+      InformationTheory.klDiv (Full.noisyLaw π h q) (π.prod Full.g1) = ENNReal.ofReal (Full.Psi π h q)) ∧
+    ∃ p ∈ Set.Ico 0 1,
+      IsMaxOn (fun q => Full.Psi π h q + u ^ 2 / 2 * (q + Real.log (1 - q) + s * q)) (Set.Ico 0 1) p ∧
+        ∀ (n d : ℕ → ℕ),
+          Filter.Tendsto n Filter.atTop Filter.atTop →
+            Filter.Tendsto (fun k => ↑(d k) / ↑(n k)) Filter.atTop (nhds (u ^ 2)) →
+              Filter.Tendsto
+                  (fun k =>
+                    (InformationTheory.klDiv (Full.obsLaw π h (Full.sphU (EuclideanSpace ℝ (Fin (d k)))) (n k) s)
+                          (Full.nullLaw π (EuclideanSpace ℝ (Fin (d k))) (n k))).toReal /
+                      ↑(n k))
+                  Filter.atTop (nhds (Full.Psi π h p + u ^ 2 / 2 * (p + Real.log (1 - p) + s * p))) ∧
+                ∀ (ε : ℝ),
+                  0 < ε →
+                    Filter.Tendsto
+                      (fun k =>
+                        (Full.obsLaw π h (Full.sphU (EuclideanSpace ℝ (Fin (d k)))) (n k) s)
+                          {ω |
+                            ε ≤
+                              |MeasureTheory.llr (Full.obsLaw π h (Full.sphU (EuclideanSpace ℝ (Fin (d k)))) (n k) s)
+                                      (Full.nullLaw π (EuclideanSpace ℝ (Fin (d k))) (n k)) ω /
+                                    ↑(n k) -
+                                  (Full.Psi π h p + u ^ 2 / 2 * (p + Real.log (1 - p) + s * p))|})
+                      Filter.atTop (nhds 0)
