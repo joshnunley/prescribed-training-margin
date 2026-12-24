@@ -325,14 +325,43 @@ Checking Full.Str4
 Checking Full.Str5
 Checking Full.Corollary5
 'Full.corollary5' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking Full.Prop8
-'Full.proposition8' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking Full.Un1
 Checking Full.Un2
+Checking Full.Fa1
 Checking Full.Un3
 Checking Full.Un4
 Checking Full.Un5
 Checking Full.Un6
+Checking Full.Fa2
+Checking Full.Fa3
+Checking Full.Fa4
+Checking Full.Fa5
+Checking Full.Fa6
+Checking Full.Fa7
+Checking Full.Fa8
+Checking Full.Fa9
+Checking Full.Fa10
+Checking Full.Fa11
+Checking Full.Fb1
+Checking Full.Fb2
+Checking Full.Fb3
+Checking Full.Fb4
+Checking Full.Fb5
+Checking Full.Fb6
+Checking Full.Fb7
+Checking Full.Fb8
+Checking Full.Fc1
+Checking Full.Fc2
+Checking Full.Fc3
+Checking Full.Fc4
+Checking Full.Fc5
+Checking Full.Fc6
+Checking Full.Fc7
+Checking Full.Fc8
+Checking Full.Fc9
+Checking Full.Fc10
+Checking Full.Fc11
+Checking Full.Fc12
 Checking Full.Un7
 Checking Full.Un8
 Checking Full.Un9
@@ -341,6 +370,31 @@ Checking Full.Un11
 Checking Full.Un12
 Checking Full.Un13
 Checking Full.Un14
+Checking Full.Fd1
+Checking Full.Fd2
+Checking Full.Fd3
+Checking Full.Fe1
+Checking Full.Fe2
+Checking Full.Fe3
+Checking Full.Fe4
+Checking Full.Fe5
+Checking Full.Fe6
+Checking Full.Fg1
+Checking Full.Fg2
+Checking Full.Fh1
+Checking Full.Fh2
+Checking Full.Fh3
+Checking Full.Fh4
+Checking Full.Fh5
+Checking Full.Fh6
+Checking Full.Fh7
+Checking Full.Prop8
+'Full.proposition8' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking Full.Theorem6
 'Full.theorem6' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Full.adaptive_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Full.Theorem7
+'Full.theorem7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Full.easy_of_decrease' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Full.fast_examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Full.fixed_level' depends on axioms: [propext, Classical.choice, Quot.sound]

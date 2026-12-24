@@ -232,13 +232,43 @@ import Full.Str3
 import Full.Str4
 import Full.Str5
 import Full.Corollary5
-import Full.Prop8
 import Full.Un1
 import Full.Un2
+import Full.Fa1
 import Full.Un3
 import Full.Un4
 import Full.Un5
 import Full.Un6
+import Full.Fa2
+import Full.Fa3
+import Full.Fa4
+import Full.Fa5
+import Full.Fa6
+import Full.Fa7
+import Full.Fa8
+import Full.Fa9
+import Full.Fa10
+import Full.Fa11
+import Full.Fb1
+import Full.Fb2
+import Full.Fb3
+import Full.Fb4
+import Full.Fb5
+import Full.Fb6
+import Full.Fb7
+import Full.Fb8
+import Full.Fc1
+import Full.Fc2
+import Full.Fc3
+import Full.Fc4
+import Full.Fc5
+import Full.Fc6
+import Full.Fc7
+import Full.Fc8
+import Full.Fc9
+import Full.Fc10
+import Full.Fc11
+import Full.Fc12
 import Full.Un7
 import Full.Un8
 import Full.Un9
@@ -247,7 +277,27 @@ import Full.Un11
 import Full.Un12
 import Full.Un13
 import Full.Un14
+import Full.Fd1
+import Full.Fd2
+import Full.Fd3
+import Full.Fe1
+import Full.Fe2
+import Full.Fe3
+import Full.Fe4
+import Full.Fe5
+import Full.Fe6
+import Full.Fg1
+import Full.Fg2
+import Full.Fh1
+import Full.Fh2
+import Full.Fh3
+import Full.Fh4
+import Full.Fh5
+import Full.Fh6
+import Full.Fh7
+import Full.Prop8
 import Full.Theorem6
+import Full.Theorem7
 import Lean.Util.CollectAxioms
 open Lean
 set_option maxHeartbeats 100000000 in
@@ -489,13 +539,43 @@ run_cmd do
     `Full.Str4,
     `Full.Str5,
     `Full.Corollary5,
-    `Full.Prop8,
     `Full.Un1,
     `Full.Un2,
+    `Full.Fa1,
     `Full.Un3,
     `Full.Un4,
     `Full.Un5,
     `Full.Un6,
+    `Full.Fa2,
+    `Full.Fa3,
+    `Full.Fa4,
+    `Full.Fa5,
+    `Full.Fa6,
+    `Full.Fa7,
+    `Full.Fa8,
+    `Full.Fa9,
+    `Full.Fa10,
+    `Full.Fa11,
+    `Full.Fb1,
+    `Full.Fb2,
+    `Full.Fb3,
+    `Full.Fb4,
+    `Full.Fb5,
+    `Full.Fb6,
+    `Full.Fb7,
+    `Full.Fb8,
+    `Full.Fc1,
+    `Full.Fc2,
+    `Full.Fc3,
+    `Full.Fc4,
+    `Full.Fc5,
+    `Full.Fc6,
+    `Full.Fc7,
+    `Full.Fc8,
+    `Full.Fc9,
+    `Full.Fc10,
+    `Full.Fc11,
+    `Full.Fc12,
     `Full.Un7,
     `Full.Un8,
     `Full.Un9,
@@ -504,7 +584,27 @@ run_cmd do
     `Full.Un12,
     `Full.Un13,
     `Full.Un14,
-    `Full.Theorem6]
+    `Full.Fd1,
+    `Full.Fd2,
+    `Full.Fd3,
+    `Full.Fe1,
+    `Full.Fe2,
+    `Full.Fe3,
+    `Full.Fe4,
+    `Full.Fe5,
+    `Full.Fe6,
+    `Full.Fg1,
+    `Full.Fg2,
+    `Full.Fh1,
+    `Full.Fh2,
+    `Full.Fh3,
+    `Full.Fh4,
+    `Full.Fh5,
+    `Full.Fh6,
+    `Full.Fh7,
+    `Full.Prop8,
+    `Full.Theorem6,
+    `Full.Theorem7]
   let allowed : Std.HashSet Name := Std.HashSet.ofList [`propext, `Classical.choice, `Quot.sound]
   let mut files := 0
   let mut count := 0
@@ -538,6 +638,6 @@ run_cmd do
         found := found.insert n
         let kind := if ci.isTheorem then "proof" else "other"
         IO.println s!"CHECK {modName} {kind} {n} | {String.intercalate " " (deps.toList.map toString)}"
-  unless files == wanted.size && files == 250 do
-    throwError "Visited {files} project modules, expected 250"
+  unless files == wanted.size && files == 300 do
+    throwError "Visited {files} project modules, expected 300"
   IO.println s!"PASS {files} modules, {count} entries, {found.size} distinct names, {proofs} theorem entries"

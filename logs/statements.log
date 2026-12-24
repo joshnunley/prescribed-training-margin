@@ -420,6 +420,168 @@ def Full.Kv : {d n : ℕ} → ℝ → ℝ → (Fin n → Full.Ed d) → Full.Ed 
 fun {d n} κ c X e => {w | ‖w‖ < 1 ∧ (∀ (i : Fin n), κ < inner ℝ (X i) w) ∧ c < inner ℝ w e}
 def Full.kbar : {d n : ℕ} → ℝ → ℝ → (Fin n → Full.Ed d) → Full.Ed d → Full.Ed d :=
 fun {d n} κ c X e => ∫ (w : Full.Ed d) in Full.Kv κ c X e, w
+def Full.lgn : ℕ → ℕ :=
+fun n => ⌈Real.log ↑n⌉₊
+def Full.gex : ℝ → ℝ → ℝ :=
+fun q u => Real.exp (-u ^ 2 / (2 * q))
+def Full.gpt : (m : ℕ) → Fin (2 * m ^ 2 + 1) → ℝ :=
+fun m k => (↑↑k - ↑m ^ 2) / ↑m
+def Full.kgu : ℝ → ℝ → ℝ :=
+fun s u => √(2 / s) * Full.gex s u
+def Full.amn : {N : ℕ} → (Fin (N + 1) → ℝ) → Fin (N + 1) :=
+fun {N} G => {k | ∀ (l : Fin (N + 1)), G k ≤ G l}.min' ⋯
+def Full.grd : {n : ℕ} → (m : ℕ) → ℝ → (Fin n → ℝ) → (Fin (2 * m ^ 2 + 1) → ℝ) → Fin (2 * m ^ 2 + 1) → ℝ :=
+fun {n} m q y w k =>
+  ∑ l, w l * Full.kgu (2 * q + 2) (Full.gpt m l - Full.gpt m k) - (∑ i, Full.kgu (q + 2) (y i - Full.gpt m k)) / ↑n
+def Full.fww : {n : ℕ} → (m : ℕ) → ℝ → (Fin n → ℝ) → ℕ → Fin (2 * m ^ 2 + 1) → ℝ :=
+fun {n} m q y x => Nat.brecOn (motive := fun x => Fin (2 * m ^ 2 + 1) → ℝ) x (Full.fww._f m q y)
+def Full.gmn : ℕ → ℕ :=
+fun n => ⌈↑n ^ (1 / 4)⌉₊
+def Full.fs0 : (m : ℕ) → (Fin (2 * m ^ 2 + 1) → ℝ) → ℝ → ℝ → ℝ :=
+fun m w q x => ∑ k, w k * Full.gex q (x - Full.gpt m k)
+def Full.fs1 : (m : ℕ) → (Fin (2 * m ^ 2 + 1) → ℝ) → ℝ → ℝ → ℝ :=
+fun m w q x => ∑ k, w k * (-((x - Full.gpt m k) / q) * Full.gex q (x - Full.gpt m k))
+def Full.fs2 : (m : ℕ) → (Fin (2 * m ^ 2 + 1) → ℝ) → ℝ → ℝ → ℝ :=
+fun m w q x => ∑ k, w k * ((((x - Full.gpt m k) / q) ^ 2 - 1 / q) * Full.gex q (x - Full.gpt m k))
+def Full.fsv : (m : ℕ) → (Fin (2 * m ^ 2 + 1) → ℝ) → ℝ → ℝ → ℝ :=
+fun m w q x => x + Full.fs1 m w q x / Full.fs0 m w q x
+def Full.fsg : (m : ℕ) → (Fin (2 * m ^ 2 + 1) → ℝ) → ℝ → ℝ → ℝ :=
+fun m w q x => 1 + (Full.fs2 m w q x / Full.fs0 m w q x - (Full.fs1 m w q x / Full.fs0 m w q x) ^ 2)
+def Full.clq : ℕ → ℝ → ℝ :=
+fun n q => max (1 / ↑n) (min q 1)
+def Full.qhx : (k : ℕ × ℕ) → Full.Ed k.2 × ℝ × Full.Ed k.2 → ℝ :=
+fun k a => Full.clq k.2 (↑k.1 / ↑k.2 * (‖a.1‖ ^ 2 / ↑k.2) / a.2.1 ^ 2)
+def Full.whx : (k : ℕ × ℕ) → Full.Ed k.2 × ℝ × Full.Ed k.2 → Fin (2 * Full.gmn k.2 ^ 2 + 1) → ℝ :=
+fun k a => Full.fww (Full.gmn k.2) (Full.qhx k a) (fun i => a.2.2.ofLp i) (Full.gmn k.2 ^ 3)
+def Full.Smx : (k : ℕ × ℕ) → Full.Ed k.2 × ℝ × Full.Ed k.2 → Full.Ed k.2 × ℝ :=
+fun k a =>
+  (Full.cvc fun j => Full.fsv (Full.gmn k.2) (Full.whx k a) (Full.qhx k a) (a.2.2.ofLp j),
+    (∑ j, Full.fsg (Full.gmn k.2) (Full.whx k a) (Full.qhx k a) (a.2.2.ofLp j)) / ↑k.2)
+@[reducible] def Full.cvc : {n : ℕ} → (Fin n → ℝ) → Full.Ed n :=
+fun {n} b => WithLp.toLp 2 b
+@[reducible] def Full.Mp : Type → ℕ → Type :=
+fun E n => E × Full.Ed n × ℝ
+def Full.mp0 : {E : Type} → [NormedAddCommGroup E] → {n : ℕ} → Full.Mp E n :=
+fun {E} [NormedAddCommGroup E] {n} => (0, Full.cvc fun x => 1, 0)
+def Full.rm : {E : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : InnerProductSpace ℝ E] → {n : ℕ} → (Fin n → E) → E →L[ℝ] EuclideanSpace ℝ (Fin n) :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n} x =>
+  ↑(EuclideanSpace.equiv (Fin n) ℝ).symm ∘SL ContinuousLinearMap.pi fun i => (innerSL ℝ) (x i)
+def Full.bk : {E : Type} →
+  [inst : NormedAddCommGroup E] → [InnerProductSpace ℝ E] → {n : ℕ} → (Fin n → E) → Full.Ed n → E :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n} x q => ∑ i, q.ofLp i • x i
+def Full.mpt : {E : Type} → [inst : NormedAddCommGroup E] → [InnerProductSpace ℝ E] → {n : ℕ} → E → Full.Mp E n → E :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n} c s => (↑n)⁻¹ • c - s.2.2 • s.1
+def Full.mpn : {E : Type} →
+  [inst : NormedAddCommGroup E] →
+    [InnerProductSpace ℝ E] →
+      {n : ℕ} → (Full.Ed n × ℝ × Full.Ed n → Full.Ed n × ℝ) → ℝ → E → (E → Full.Ed n) → Full.Mp E n → Full.Mp E n :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n} S α c R s =>
+  (Full.dr (Full.mpt c s), S (s.2.1, ‖Full.mpt c s‖, R (Full.dr (Full.mpt c s)) - (α / ‖Full.mpt c s‖) • s.2.1))
+def Full.mpx : {E : Type} →
+  [inst : NormedAddCommGroup E] →
+    [InnerProductSpace ℝ E] →
+      {n : ℕ} → (Full.Ed n × ℝ × Full.Ed n → Full.Ed n × ℝ) → ℝ → (Fin n → E) → Full.Mp E n → Full.Mp E n :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n} S α X s =>
+  Full.mpn S α (Full.bk X s.2.1) (fun w => (Full.rm X) w) s
+def Full.mpi : {E : Type} →
+  [inst : NormedAddCommGroup E] →
+    [InnerProductSpace ℝ E] →
+      {n : ℕ} → (Full.Ed n × ℝ × Full.Ed n → Full.Ed n × ℝ) → ℝ → (Fin n → E) → ℕ → Full.Mp E n :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n} S α X x => Nat.brecOn x (Full.mpi._f S α X)
+def Full.wtr : (d n : ℕ) → ℕ → (Fin n → Full.Ed d) → Full.Ed d :=
+fun d n l X => (Full.mpi (Full.Smx (d, n)) (↑d / ↑n) X l).1
+def Full.cfd : (d n : ℕ) → ℕ → (Fin n → Full.Ed d) → Full.Ed d :=
+fun d n l X =>
+  if ∀ j ∈ Finset.Icc 1 l, Full.wtr d (n - n.sqrt) j (Full.fst ⋯ X) ≠ 0 then Full.wtr d (n - n.sqrt) l (Full.fst ⋯ X)
+  else 0
+def Full.rcv : (d n : ℕ) → ℕ → (Fin n → Full.Ed d) → ℝ :=
+fun d n l x => ∑ i, if ¬↑i < n - n.sqrt ∧ inner ℝ (x i) (Full.cfd d n l x) ≤ 0 then 1 else 0
+def Full.vsv : (d n : ℕ) → ℕ → (Fin n → Full.Ed d) → ℝ :=
+fun d n l x => Full.rcv d n l x + if Full.cfd d n l x = 0 then 1 else 0
+def Full.wnv : (d n : ℕ) → (Fin n → Full.Ed d) → ℕ :=
+fun d n x => Nat.findGreatest (fun l => ∀ l' ≤ Full.lgn n, Full.vsv d n l x ≤ Full.vsv d n l' x) (Full.lgn n)
+def Full.esv : (d n : ℕ) → (Fin n → Full.Ed d) → Full.Ed d :=
+fun d n x => Full.cfd d n (Full.wnv d n x) x
+def Full.psp : {n : ℕ} → Full.Ed n → Full.Ed n :=
+fun {n} y => WithLp.toLp 2 fun i => max 0 (y.ofLp i)
+def Full.rbl : {F : Type} → [inst : NormedAddCommGroup F] → [NormedSpace ℝ F] → ℝ → F → F :=
+fun {F} [NormedAddCommGroup F] [NormedSpace ℝ F] M y => if ‖y‖ ≤ M then y else (M / ‖y‖) • y
+def Full.opx : {d n : ℕ} → (Fin n → Full.Ed d) → Full.Ed d →ₗ[ℝ] Full.Ed n :=
+fun {d n} X => (√↑n)⁻¹ • ↑(Full.rm X)
+def Full.otx : {d n : ℕ} → (Fin n → Full.Ed d) → Full.Ed n → Full.Ed d :=
+fun {d n} X y => (√↑n)⁻¹ • Full.bk X y
+def Full.bvx : ℝ → (n : ℕ) → Full.Ed n :=
+fun κ n => Full.cvc fun x => (√↑n)⁻¹ * κ
+def Full.dlt : ℕ → ℝ :=
+fun n => ↑(Full.lgn n) ^ (-(1 / 8))
+def Full.mlt : ℕ → ℝ :=
+fun n => ↑(Full.lgn n) ^ (1 / 8)
+def Full.pdu : {E : Type} →
+  [inst : NormedAddCommGroup E] →
+    [InnerProductSpace ℝ E] →
+      {n : ℕ} → (E → Full.Ed n) → (Full.Ed n → E) → E → Full.Ed n → ℝ → ℝ → E × Full.Ed n → E × Full.Ed n :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n} A T e b τ M z =>
+  (TrainingMargin.Correction.ball (z.1 + τ • (e + T z.2)), Full.rbl M (Full.psp (z.2 + τ • (b - A z.1))))
+def Full.pit : {E : Type} →
+  [inst : NormedAddCommGroup E] →
+    [InnerProductSpace ℝ E] → {n : ℕ} → (E → Full.Ed n) → (Full.Ed n → E) → E → Full.Ed n → ℝ → ℝ → ℕ → E × Full.Ed n :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n} A T e b τ M x => Nat.brecOn x (Full.pit._f A T e b τ M)
+def Full.pav : {E : Type} →
+  [inst : NormedAddCommGroup E] →
+    [InnerProductSpace ℝ E] → {n : ℕ} → (E → Full.Ed n) → (Full.Ed n → E) → E → Full.Ed n → ℝ → ℕ → E :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n} A T e b M J =>
+  (↑J)⁻¹ • ∑ j ∈ Finset.range J, (Full.pit A T e b (√↑J)⁻¹ M j).1
+def Full.rsd : {E : Type} → {n : ℕ} → (E → Full.Ed n) → Full.Ed n → E → Full.Ed n :=
+fun {E} {n} A b w => Full.psp (b - A w)
+def Full.trl : {E : Type} →
+  [inst : NormedAddCommGroup E] →
+    [InnerProductSpace ℝ E] → {n : ℕ} → (E → Full.Ed n) → (Full.Ed n → E) → Full.Ed n → E × ℝ → E × ℝ :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n} A T b s =>
+  if
+      ‖Full.rsd A b (TrainingMargin.Correction.ball (s.1 + s.2⁻¹ • T (Full.rsd A b s.1)))‖ ^ 2 ≤
+        ‖Full.rsd A b s.1‖ ^ 2 -
+            2 *
+              inner ℝ (Full.rsd A b s.1)
+                (A (TrainingMargin.Correction.ball (s.1 + s.2⁻¹ • T (Full.rsd A b s.1))) - A s.1) +
+          s.2 * ‖TrainingMargin.Correction.ball (s.1 + s.2⁻¹ • T (Full.rsd A b s.1)) - s.1‖ ^ 2 then
+    (TrainingMargin.Correction.ball (s.1 + s.2⁻¹ • T (Full.rsd A b s.1)), s.2)
+  else (s.1, 2 * s.2)
+def Full.trs : {E : Type} →
+  [inst : NormedAddCommGroup E] →
+    [InnerProductSpace ℝ E] → {n : ℕ} → (E → Full.Ed n) → (Full.Ed n → E) → Full.Ed n → ℝ → E × ℝ → E × ℝ :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n} A T b ε s =>
+  if ‖Full.rsd A b s.1‖ < ε then s else Full.trl A T b s
+def Full.crn : {E : Type} →
+  [inst : NormedAddCommGroup E] →
+    [InnerProductSpace ℝ E] → {n : ℕ} → (E → Full.Ed n) → (Full.Ed n → E) → Full.Ed n → ℝ → E → ℕ → E × ℝ :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n} A T b ε w x => Nat.brecOn x (Full.crn._f A T b ε w)
+def Full.frs : {d n : ℕ} → ℝ → (Fin n → Full.Ed d) → Full.Ed d → Full.Ed d :=
+fun {d n} κ X e => Full.pav (⇑(Full.opx X)) (Full.otx X) e (Full.bvx (κ + Full.dlt n) n) (Full.mlt n) (Full.lgn n)
+def Full.fcr : {d n : ℕ} → ℝ → (Fin n → Full.Ed d) → Full.Ed d → Full.Ed d × ℝ :=
+fun {d n} κ X e =>
+  Full.crn (⇑(Full.opx X)) (Full.otx X) (Full.bvx (κ + Full.dlt n) n) ((√↑n)⁻¹ * Full.dlt n / 2) (Full.frs κ X e)
+    (Full.lgn n ^ 2)
+def Full.fcl : {d n : ℕ} → ℝ → (Fin n → Full.Ed d) → Full.Ed d → Full.Ed d :=
+fun {d n} κ X e =>
+  if ‖Full.rsd (⇑(Full.opx X)) (Full.bvx (κ + Full.dlt n) n) (Full.fcr κ X e).1‖ < (√↑n)⁻¹ * Full.dlt n / 2 then
+    Full.dr (Full.fcr κ X e).1
+  else 0
+def Full.fas : ℝ → (d n : ℕ) → (Fin n → Full.Ed d) → Full.Ed d :=
+fun κ d n X => Full.fcl κ X (Full.esv d n X)
+def Full.hsd : (ℝ → ℝ) → ℝ → ℝ → ℝ :=
+fun f s b => ∫ (z : ℝ), f (√s * b + √(1 - s) * z) ∂Full.g1
+def Full.fsd : (ℝ → ℝ) → ℝ → ℝ → ℝ :=
+fun f s b => deriv (fun b => Real.log (Full.hsd f s b)) b
+def Full.Isd : (ℝ → ℝ) → ℝ → ℝ :=
+fun f s =>
+  if s = 0 then (∫ (x : ℝ), x * f x ∂Full.g1) ^ 2
+  else (∫ (q : ℝ × ℝ), Full.fsd f s (√s * q.1 + √(1 - s) * q.2) ^ 2 ∂(Full.mlw f).prod Full.g1) / s
+def Full.Tsd : (ℝ → ℝ) → ℝ → ℝ → ℝ :=
+fun f u s => Full.Isd f s / (Full.Isd f s + u ^ 2)
+def Full.Easy : (ℝ → ℝ) → ℝ → ℝ → Prop :=
+fun f u p => ∀ (s : ℝ), 0 ≤ s → s < p → s < Full.Tsd f u s
 TrainingMargin.norm_unit.{u_2} {E : Type u_2} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {w : E} (hx : w ≠ 0) :
   ‖TrainingMargin.unit w‖ = 1
 TrainingMargin.cone_zero.{u_1, u_2} {ι : Type u_1} {E : Type u_2} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -1159,3 +1321,54 @@ Full.adaptive_direction :
                                     ¬(‖W (d k) (n k) z‖ = 1 ∧
                                         |Full.terr f (v k) (W (d k) (n k) z) - Full.risk f √p| < η)})
                               Filter.atTop (nhds 0)
+Full.theorem7 :
+  ∃ V W,
+    ((∀ (d n : ℕ), Measurable (V d n)) ∧
+        ∀ (d n : ℕ) (O : Full.Ed d ≃ₗᵢ[ℝ] Full.Ed d) (z : Fin n → Full.Ed d × Bool),
+          V d n (Full.rtl O z) = O (V d n z)) ∧
+      ((∀ (κ : ℝ) (d n : ℕ), Measurable (W κ d n)) ∧
+          ∀ (κ : ℝ) (d n : ℕ) (O : Full.Ed d ≃ₗᵢ[ℝ] Full.Ed d) (z : Fin n → Full.Ed d × Bool),
+            W κ d n (Full.rtl O z) = O (W κ d n z)) ∧
+        ∀ (f : ℝ → ℝ) (p u : ℝ),
+          Full.Cls f →
+            0 < u →
+              Full.Pmax f u p →
+                Full.Easy f u p →
+                  ∀ (n d : ℕ → ℕ),
+                    Filter.Tendsto n Filter.atTop Filter.atTop →
+                      Filter.Tendsto (fun k => ↑(d k) / ↑(n k)) Filter.atTop (nhds (u ^ 2)) →
+                        ∀ (v : (k : ℕ) → Full.Ed (d k)),
+                          (∀ (k : ℕ), ‖v k‖ = 1) →
+                            ∀ η > 0,
+                              Filter.Tendsto
+                                  (fun k =>
+                                    (Full.smd f (n k) (v k))
+                                      {z |
+                                        ¬(‖V (d k) (n k) z‖ = 1 ∧
+                                            |Full.terr f (v k) (V (d k) (n k) z) - Full.risk f √p| < η)})
+                                  Filter.atTop (nhds 0) ∧
+                                ∀ (κ : ℝ),
+                                  0 ≤ κ →
+                                    κ < Full.kmax f p u →
+                                      Filter.Tendsto
+                                        (fun k =>
+                                          (Full.smd f (n k) (v k))
+                                            {z |
+                                              ¬(‖W κ (d k) (n k) z‖ = 1 ∧
+                                                  (∀ (i : Fin (n k)),
+                                                      κ < Full.sgy (z i).2 * inner ℝ (z i).1 (W κ (d k) (n k) z)) ∧
+                                                    |Full.terr f (v k) (W κ (d k) (n k) z) - Full.bopt f p (u ^ 2) κ| <
+                                                      η)})
+                                        Filter.atTop (nhds 0)
+Full.easy_of_decrease {u p : ℝ} {f : ℝ → ℝ} (C : Full.Cls f)
+  (G : StrictAntiOn (fun s => (1 - s) * Full.Isd f s / s) (Set.Ioo 0 1)) (hu : 0 < u) (hp : Full.Pmax f u p) :
+  Full.Easy f u p
+Full.fast_examples {u : ℝ} (hu : 0 < u) :
+  (∀ μ > 0, Full.Pmax (Full.locf μ) u (μ ^ 2 / (μ ^ 2 + u ^ 2)) ∧ Full.Easy (Full.locf μ) u (μ ^ 2 / (μ ^ 2 + u ^ 2))) ∧
+    (∀ θ > 0, ∃ p, Full.Pmax (fun x => 2 * Full.logistic θ x) u p ∧ Full.Easy (fun x => 2 * Full.logistic θ x) u p) ∧
+      (∀ θ > 0, ∃ p, Full.Pmax (fun x => 2 * Full.probit θ x) u p ∧ Full.Easy (fun x => 2 * Full.probit θ x) u p) ∧
+        ∀ (η : ℝ),
+          0 ≤ η →
+            η < 1 / 2 →
+              ∃ p, Full.Pmax (fun x => 2 * Full.flipped η x) u p ∧ Full.Easy (fun x => 2 * Full.flipped η x) u p
+Full.fixed_level {u p : ℝ} {f : ℝ → ℝ} (C : Full.Cls f) (hu : 0 < u) (hp : Full.Pmax f u p) : Full.Tsd f u p = p
