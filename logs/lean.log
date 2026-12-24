@@ -127,10 +127,30 @@ Checking Full.Emp
 Checking Full.Emp2
 Checking Full.Emp3
 Checking Full.Op
-Checking Full.Prop8
-'Full.proposition8' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking Full.Tan
 Checking Full.Tan2
 Checking Full.Tan3
 Checking Full.Tan4
 Checking Full.Tan5
+Checking Full.Eig
+Checking Full.Lip
+Checking Full.Sec
+Checking Full.Sec2
+Checking Full.Quad
+Checking Full.Pol
+Checking Full.Bump
+Checking Full.Shell
+Checking Full.Neg
+Checking Full.Null
+Checking Full.Val
+Checking Full.Val2
+Checking Full.Coup
+Checking Full.Val3
+Checking Full.Val4
+Checking Full.Lists
+Checking Full.Val5
+Checking Full.Gib
+Checking Full.Ind
+Checking Full.Aux1
+Checking Full.Prop8
+'Full.proposition8' depends on axioms: [propext, Classical.choice, Quot.sound]

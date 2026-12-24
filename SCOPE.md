@@ -27,6 +27,9 @@ The following limits are proved in Lean for densities that are bounded, bounded 
 * [Full.Tam.op_mom](lean/Full/Op.lean): every moment of ‖X‖/√n is bounded.
 * [Full.Smo.tan_lim](lean/Full/Tan5.lean): the equation (p/n) Σ K(M_i, ⟨X_i, m⟩) X_i = κ m + o(1) for the posterior mean m, where K is the score as a function of the fitted value. It comes from the invariance of the prior under rotations ([Tan](lean/Full/Tan.lean)).
 * [Full.tc_g1](lean/Full/Base.lean), [Full.TC.pi](lean/Full/Trans.lean): for every density f with respect to the standard normal law there is a coupling with squared cost at most 3 times the relative entropy plus any δ > 0, measurable in parameters, and the same for product laws. This is the tool for the coupling (5), which is not yet constructed.
+* [Full.Smo.order](lean/Full/Sec2.lean): the first and second order conditions at the maximizer p > 0, E S² = u²p/(1−p) and E (S')² ≤ u²/(1−p)², where S is the score at √p B.
+* [Full.val](lean/Full/Val5.lean): the determinant bound. For a Gaussian matrix with rows x_i, marks s_i in a bounded range with 1 + s_i ≥ a > 0 and A = (u² + E s) I − (1/n) Σ s_i/(1 + s_i) x_i x_iᵀ, the mean of ½ log det(A² + c²) is at most (u² log u² + E s − E log(1 + s) + 2c + ε) n. It holds for every list of marks whose averages of finitely many fixed functions are close to those of a law with E s² ≤ u². The determinant is defined through a Gaussian integral ([Lip](lean/Full/Lip.lean)).
+* [Full.yl_law, yl_mom, yl_ent](lean/Full/Aux1.lean), [Full.TC.ind](lean/Full/Ind.lean): law, moments and entropy of a Gaussian vector around the posterior mean with covariance proportional to (A² + c²)⁻¹, and the transport inequality in the form that keeps a parameter fixed. Both prepare the coupling (5).
 
 ## Theorems 2 and 3
 

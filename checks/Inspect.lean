@@ -61,12 +61,32 @@ import Full.Emp
 import Full.Emp2
 import Full.Emp3
 import Full.Op
-import Full.Prop8
 import Full.Tan
 import Full.Tan2
 import Full.Tan3
 import Full.Tan4
 import Full.Tan5
+import Full.Eig
+import Full.Lip
+import Full.Sec
+import Full.Sec2
+import Full.Quad
+import Full.Pol
+import Full.Bump
+import Full.Shell
+import Full.Neg
+import Full.Null
+import Full.Val
+import Full.Val2
+import Full.Coup
+import Full.Val3
+import Full.Val4
+import Full.Lists
+import Full.Val5
+import Full.Gib
+import Full.Ind
+import Full.Aux1
+import Full.Prop8
 import Lean.Util.CollectAxioms
 open Lean
 set_option maxHeartbeats 100000000 in
@@ -137,12 +157,32 @@ run_cmd do
     `Full.Emp2,
     `Full.Emp3,
     `Full.Op,
-    `Full.Prop8,
     `Full.Tan,
     `Full.Tan2,
     `Full.Tan3,
     `Full.Tan4,
-    `Full.Tan5]
+    `Full.Tan5,
+    `Full.Eig,
+    `Full.Lip,
+    `Full.Sec,
+    `Full.Sec2,
+    `Full.Quad,
+    `Full.Pol,
+    `Full.Bump,
+    `Full.Shell,
+    `Full.Neg,
+    `Full.Null,
+    `Full.Val,
+    `Full.Val2,
+    `Full.Coup,
+    `Full.Val3,
+    `Full.Val4,
+    `Full.Lists,
+    `Full.Val5,
+    `Full.Gib,
+    `Full.Ind,
+    `Full.Aux1,
+    `Full.Prop8]
   let allowed : Std.HashSet Name := Std.HashSet.ofList [`propext, `Classical.choice, `Quot.sound]
   let mut files := 0
   let mut count := 0
@@ -176,6 +216,6 @@ run_cmd do
         found := found.insert n
         let kind := if ci.isTheorem then "proof" else "other"
         IO.println s!"CHECK {modName} {kind} {n} | {String.intercalate " " (deps.toList.map toString)}"
-  unless files == wanted.size && files == 69 do
-    throwError "Visited {files} project modules, expected 69"
+  unless files == wanted.size && files == 89 do
+    throwError "Visited {files} project modules, expected 89"
   IO.println s!"PASS {files} modules, {count} entries, {found.size} distinct names, {proofs} theorem entries"

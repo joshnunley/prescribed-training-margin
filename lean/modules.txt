@@ -82,5 +82,8 @@ Full.Coup
 Full.Val3
 Full.Val4
 Full.Lists
-Full.Prop8
 Full.Val5
+Full.Gib
+Full.Ind
+Full.Aux1
+Full.Prop8
