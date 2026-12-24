@@ -377,6 +377,49 @@ def Full.Rfree : ℝ → ℝ → ℝ :=
 fun μ u => Full.risk (Full.locf μ) √(Full.pg μ u)
 def Full.Rmar : ℝ → ℝ → ℝ → ℝ :=
 fun μ u κ => Full.bopt (Full.locf μ) (Full.pg μ u) (u ^ 2) κ
+def Full.gw : MeasureTheory.Measure ℝ :=
+Full.g1.withDensity fun x => ENNReal.ofReal (1 + x ^ 2)
+def Full.clp : ℝ → ℝ → ℝ :=
+fun B x => max (1 / B) (min x B)
+def Full.dsq : ℕ → ℝ → ℝ :=
+fun j => ↑↑(TopologicalSpace.denseSeq (↥(MeasureTheory.Lp ℝ 1 Full.gw)) j)
+def Full.sfu : ℕ → ℝ → ℝ :=
+fun k x =>
+  Full.clp (↑(Nat.unpair k).2 + 1) (Full.dsq (Nat.unpair k).1 x) /
+    ∫ (y : ℝ), Full.clp (↑(Nat.unpair k).2 + 1) (Full.dsq (Nat.unpair k).1 y) ∂Full.g1
+def Full.pfm : {E : Type} →
+  [inst : NormedAddCommGroup E] → [InnerProductSpace ℝ E] → (ℝ → ℝ) → {m : ℕ} → (Fin m → E) → E → ℝ :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] f {m} x v => ∏ i, f (inner ℝ (x i) v)
+def Full.m1d : (ℝ → ℝ) → ℝ :=
+fun g => ∫ (x : ℝ), x * g x ∂Full.g1
+def Full.cnd : {E : Type} →
+  [inst : NormedAddCommGroup E] →
+    [InnerProductSpace ℝ E] →
+      [inst : MeasurableSpace E] → MeasureTheory.Measure E → (ℝ → ℝ) → {m : ℕ} → (Fin m → E) → E :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [MeasurableSpace E] ρ s {m} x =>
+  Full.dr (Full.m1d s • ∫ (v : E), Full.pfm s x v • v ∂ρ)
+def Full.fst : {n m : ℕ} → m ≤ n → {X : Type} → (Fin n → X) → Fin m → X :=
+fun {n m} h {X} x i => x (Fin.castLE h i)
+def Full.cln : ℕ → ℕ → ℕ :=
+fun n l => min (Nat.unpair l).2 (n - n.sqrt)
+def Full.cdl : (d n : ℕ) → ℕ → (Fin n → Full.Ed d) → Full.Ed d :=
+fun d n l x => Full.cnd (Full.sphU (Full.Ed d)) (Full.sfu (Nat.unpair l).1) (Full.fst ⋯ x)
+def Full.vsc : (d n : ℕ) → ℕ → (Fin n → Full.Ed d) → ℝ :=
+fun d n l x => ∑ i, if ¬↑i < n - n.sqrt ∧ inner ℝ (x i) (Full.cdl d n l x) ≤ 0 then 1 else 0
+def Full.win : (d n : ℕ) → (Fin n → Full.Ed d) → ℕ :=
+fun d n x => Nat.find ⋯
+def Full.est : (d n : ℕ) → (Fin n → Full.Ed d) → Full.Ed d :=
+fun d n x => Full.cdl d n (Full.win d n x) x
+def Full.lvl : {d n : ℕ} → ℝ → (Fin n → Full.Ed d) → Full.Ed d → ℕ :=
+fun {d n} κ X e => Nat.findGreatest (fun j => (Full.Kv κ (↑j / (↑n + 1)) X e).Nonempty) n
+def Full.mxd : {d n : ℕ} → ℝ → (Fin n → Full.Ed d) → Full.Ed d → Full.Ed d :=
+fun {d n} κ X e => Full.dr (Full.kbar κ (↑(Full.lvl κ X e) / (↑n + 1)) X e)
+def Full.ada : ℝ → (d n : ℕ) → (Fin n → Full.Ed d × Bool) → Full.Ed d :=
+fun κ d n z => Full.mxd κ (Full.rws (Full.uns z)) (Full.est d n (Full.rws (Full.uns z)))
+def Full.Kv : {d n : ℕ} → ℝ → ℝ → (Fin n → Full.Ed d) → Full.Ed d → Set (Full.Ed d) :=
+fun {d n} κ c X e => {w | ‖w‖ < 1 ∧ (∀ (i : Fin n), κ < inner ℝ (X i) w) ∧ c < inner ℝ w e}
+def Full.kbar : {d n : ℕ} → ℝ → ℝ → (Fin n → Full.Ed d) → Full.Ed d → Full.Ed d :=
+fun {d n} κ c X e => ∫ (w : Full.Ed d) in Full.Kv κ c X e, w
 TrainingMargin.norm_unit.{u_2} {E : Type u_2} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {w : E} (hx : w ≠ 0) :
   ‖TrainingMargin.unit w‖ = 1
 TrainingMargin.cone_zero.{u_1, u_2} {ι : Type u_1} {E : Type u_2} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -1067,3 +1110,52 @@ Full.proposition8 {S : Type} [MeasurableSpace S] [Fintype S] [MeasurableSingleto
                                     ↑(n k) -
                                   (Full.Psi π h p + u ^ 2 / 2 * (p + Real.log (1 - p) + s * p))|})
                       Filter.atTop (nhds 0)
+Full.theorem6 :
+  ∃ W,
+    (∀ (κ : ℝ) (d n : ℕ), Measurable (W κ d n)) ∧
+      (∀ (κ : ℝ) (d n : ℕ) (O : Full.Ed d ≃ₗᵢ[ℝ] Full.Ed d) (z : Fin n → Full.Ed d × Bool),
+          W κ d n (Full.rtl O z) = O (W κ d n z)) ∧
+        ∀ (f : ℝ → ℝ) (p u : ℝ),
+          Full.Cls f →
+            0 < u →
+              Full.Pmax f u p →
+                ∀ (κ : ℝ),
+                  0 ≤ κ →
+                    κ < Full.kmax f p u →
+                      ∀ (n d : ℕ → ℕ),
+                        Filter.Tendsto n Filter.atTop Filter.atTop →
+                          Filter.Tendsto (fun k => ↑(d k) / ↑(n k)) Filter.atTop (nhds (u ^ 2)) →
+                            ∀ (v : (k : ℕ) → Full.Ed (d k)),
+                              (∀ (k : ℕ), ‖v k‖ = 1) →
+                                ∀ η > 0,
+                                  Filter.Tendsto
+                                    (fun k =>
+                                      (Full.smd f (n k) (v k))
+                                        {z |
+                                          ¬(‖W κ (d k) (n k) z‖ = 1 ∧
+                                              (∀ (i : Fin (n k)),
+                                                  κ < Full.sgy (z i).2 * inner ℝ (z i).1 (W κ (d k) (n k) z)) ∧
+                                                |Full.terr f (v k) (W κ (d k) (n k) z) - Full.bopt f p (u ^ 2) κ| < η)})
+                                    Filter.atTop (nhds 0)
+Full.adaptive_direction :
+  ∃ W,
+    (∀ (d n : ℕ), Measurable (W d n)) ∧
+      (∀ (d n : ℕ) (O : Full.Ed d ≃ₗᵢ[ℝ] Full.Ed d) (z : Fin n → Full.Ed d × Bool),
+          W d n (Full.rtl O z) = O (W d n z)) ∧
+        ∀ (f : ℝ → ℝ) (p u : ℝ),
+          Full.Cls f →
+            0 < u →
+              Full.Pmax f u p →
+                ∀ (n d : ℕ → ℕ),
+                  Filter.Tendsto n Filter.atTop Filter.atTop →
+                    Filter.Tendsto (fun k => ↑(d k) / ↑(n k)) Filter.atTop (nhds (u ^ 2)) →
+                      ∀ (v : (k : ℕ) → Full.Ed (d k)),
+                        (∀ (k : ℕ), ‖v k‖ = 1) →
+                          ∀ η > 0,
+                            Filter.Tendsto
+                              (fun k =>
+                                (Full.smd f (n k) (v k))
+                                  {z |
+                                    ¬(‖W (d k) (n k) z‖ = 1 ∧
+                                        |Full.terr f (v k) (W (d k) (n k) z) - Full.risk f √p| < η)})
+                              Filter.atTop (nhds 0)

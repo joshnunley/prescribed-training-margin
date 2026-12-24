@@ -233,6 +233,21 @@ import Full.Str4
 import Full.Str5
 import Full.Corollary5
 import Full.Prop8
+import Full.Un1
+import Full.Un2
+import Full.Un3
+import Full.Un4
+import Full.Un5
+import Full.Un6
+import Full.Un7
+import Full.Un8
+import Full.Un9
+import Full.Un10
+import Full.Un11
+import Full.Un12
+import Full.Un13
+import Full.Un14
+import Full.Theorem6
 
 #print TrainingMargin.cone
 #print TrainingMargin.feasible
@@ -335,6 +350,24 @@ import Full.Prop8
 #print Full.kgs
 #print Full.Rfree
 #print Full.Rmar
+#print Full.gw
+#print Full.clp
+#print Full.dsq
+#print Full.sfu
+#print Full.pfm
+#print Full.m1d
+#print Full.cnd
+#print Full.fst
+#print Full.cln
+#print Full.cdl
+#print Full.vsc
+#print Full.win
+#print Full.est
+#print Full.lvl
+#print Full.mxd
+#print Full.ada
+#print Full.Kv
+#print Full.kbar
 
 #check TrainingMargin.norm_unit
 #check TrainingMargin.cone_zero
@@ -430,3 +463,5 @@ import Full.Prop8
 #check Full.normal_integral
 #check Full.corollary5
 #check Full.proposition8
+#check Full.theorem6
+#check Full.adaptive_direction

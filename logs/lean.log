@@ -327,3 +327,20 @@ Checking Full.Corollary5
 'Full.corollary5' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking Full.Prop8
 'Full.proposition8' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Full.Un1
+Checking Full.Un2
+Checking Full.Un3
+Checking Full.Un4
+Checking Full.Un5
+Checking Full.Un6
+Checking Full.Un7
+Checking Full.Un8
+Checking Full.Un9
+Checking Full.Un10
+Checking Full.Un11
+Checking Full.Un12
+Checking Full.Un13
+Checking Full.Un14
+Checking Full.Theorem6
+'Full.theorem6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Full.adaptive_direction' depends on axioms: [propext, Classical.choice, Quot.sound]

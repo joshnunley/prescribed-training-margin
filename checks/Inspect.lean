@@ -233,6 +233,21 @@ import Full.Str4
 import Full.Str5
 import Full.Corollary5
 import Full.Prop8
+import Full.Un1
+import Full.Un2
+import Full.Un3
+import Full.Un4
+import Full.Un5
+import Full.Un6
+import Full.Un7
+import Full.Un8
+import Full.Un9
+import Full.Un10
+import Full.Un11
+import Full.Un12
+import Full.Un13
+import Full.Un14
+import Full.Theorem6
 import Lean.Util.CollectAxioms
 open Lean
 set_option maxHeartbeats 100000000 in
@@ -474,7 +489,22 @@ run_cmd do
     `Full.Str4,
     `Full.Str5,
     `Full.Corollary5,
-    `Full.Prop8]
+    `Full.Prop8,
+    `Full.Un1,
+    `Full.Un2,
+    `Full.Un3,
+    `Full.Un4,
+    `Full.Un5,
+    `Full.Un6,
+    `Full.Un7,
+    `Full.Un8,
+    `Full.Un9,
+    `Full.Un10,
+    `Full.Un11,
+    `Full.Un12,
+    `Full.Un13,
+    `Full.Un14,
+    `Full.Theorem6]
   let allowed : Std.HashSet Name := Std.HashSet.ofList [`propext, `Classical.choice, `Quot.sound]
   let mut files := 0
   let mut count := 0
@@ -508,6 +538,6 @@ run_cmd do
         found := found.insert n
         let kind := if ci.isTheorem then "proof" else "other"
         IO.println s!"CHECK {modName} {kind} {n} | {String.intercalate " " (deps.toList.map toString)}"
-  unless files == wanted.size && files == 235 do
-    throwError "Visited {files} project modules, expected 235"
+  unless files == wanted.size && files == 250 do
+    throwError "Visited {files} project modules, expected 250"
   IO.println s!"PASS {files} modules, {count} entries, {found.size} distinct names, {proofs} theorem entries"
