@@ -10,27 +10,39 @@ The Lean proof reaches the limit by a different route than §8. Rows are added o
 
 ## Theorem 1
 
-| Paper | Lean result | Interface and remaining argument |
+[Full.theorem1](lean/Full/Theorem1.lean) is the full statement, with no assumption beyond those of the paper: finitely many marks of positive probability, densities of finite entropy, n → ∞, d/n → u² > 0 and a unique maximizer p of (2). It covers p > 0 and p = 0.
+
+| Object in the paper | Lean definition |
+|---|---|
+| direction, marks and rows of (1) | `Full.smp`, the joint law of v and the pairs (M_i, G_i v + P_v^⊥ Z_i) |
+| posterior law of v | `Full.post`, the uniform law reweighted by ∏ h_{M_i}(⟨X_i, v⟩). [Full.post_cond](lean/Full/Theorem1.lean) proves that it is the conditional law of v given the data. |
+| fitted axis e | `Full.fitAxis`, the normalized posterior mean, or in the symmetric case (`Full.Symm`) the normalized projection of an independent Gaussian vector on the top eigenspace of A, which is uniform on its unit sphere |
+| orientation of the truth | `Full.orient` |
+| (M, ζ, F) of (3) | `Full.trip`, with the conditional mean E[G given M, B] of Mathlib (`Full.zet`) |
+| reference matrix (4) | `Full.refRow`, `Full.refLaw` |
+| ‖X − X₀‖_F/√n + ‖e − e₀‖ + #{M_i ≠ M_i⁰}/n of (5) | `Full.gap`, and `Full.gap0` for p = 0 |
+
+The conclusions are one sequence of couplings along which this distance tends to 0 in probability, ‖A − p e eᵀ‖_F → 0 in probability, and (6) for every sequence of unit vectors computed from the data, the axis and independent randomness.
+
+The Lean proof takes a different route from §§9 to 12. It uses no nets and no volume counts.
+
+1. **Smooth channels with a weak side observation.** The densities are bounded, bounded below and twice differentiable (`Full.Smo`), and the side observation has a small strength s > 0. Rows are added one at a time to get the overlap of two posterior draws ([Full.ov_lim](lean/Full/Emp3.lean)), averages over the rows of functions of the mark and the fitted value ([Full.Smo.ma_lim](lean/Full/Emp3.lean)) and the equation of the posterior mean ([Full.Smo.tan_lim](lean/Full/Tan5.lean)).
+2. **Determinant.** [Full.val](lean/Full/Val5.lean) bounds the mean of ½ log det(A² + c²) for A = (u² + E s) I − (1/n) Σ s_i/(1 + s_i) x_i x_iᵀ. The first and second order conditions at p are [Full.Smo.order](lean/Full/Sec2.lean).
+3. **Coupling.** The data, together with a short Gaussian vector around the posterior mean, are compared with an explicit image of the reference law. Their relative entropy is o(n) ([Full.Smo.g2_z](lean/Full/Ref4.lean)), and one use of a Gaussian transport inequality ([Full.tc_g1](lean/Full/Base.lean), [Full.TC.ind](lean/Full/Ind.lean)) gives the coupling ([Full.Smo.sm_cpl](lean/Full/Fin7.lean)).
+4. **General channels.** The maximizer is stable under approximation of the channel ([Stab](lean/Full/Stab.lean), [Apx6](lean/Full/Apx6.lean)). The data of two channels are compared on a common sample with marked rows, and the posterior mean of the common part is close to both ([Flag](lean/Full/Flag.lean), [Axs2](lean/Full/Axs2.lean)). This gives the coupling for every channel of finite entropy, still with a weak side observation ([Full.gen_cpl](lean/Full/Gen3.lean)). The case p = 0 is [Full.zero_cpl](lean/Full/Zer.lean).
+5. **Removing the side observation.** The predictive law of a further row hardly changes ([Tvr](lean/Full/Tvr.lean), [Trg](lean/Full/Trg.lean)). Fixed test functions of that row determine the overlap of two posterior draws, up to its sign in the symmetric case ([Full.ov_zero, Full.ov_abs](lean/Full/Ovz.lean)). The axis and the second moment then follow ([Full.ga_lim](lean/Full/Axl.lean), [Full.rep_pos](lean/Full/Rep.lean), [Full.rep_zero](lean/Full/Rep0.lean)).
+
+Proposition 9 is not stated in Lean yet.
+
+The following modules check single steps of the written proof in §§8 to 12. `Full.theorem1` does not use them.
+
+| Paper | Lean result | Interface and step of the written proof |
 |---|---|---|
 | §2, (2) | [Information.falling, ordered, exceptional](lean/MarginRatio.lean) | For any real function Ψ, at aspect parameter r = u², compare any two attained maximizers of Ψ(q) + r(q + log(1−q))/2 on [0,1). Their order gives disjoint open intervals at ties and hence countability. Attainment uses continuity and boundedness of Ψ from §8. |
 | (3), (33) | [Information.stationary, lower_flow](lean/MarginRatio.lean) | At 0 < p < 1, the derivative equation a/(2p) + r(1−1/(1−p))/2 = 0 implies a = rp²/(1−p). The lower interpolation bound holds for S ≥ 0 and q < 1 by log x ≤ x−1. The channel derivative and the interpolation paths are written. |
 | §8.1 | [Entropy.support, predictive, negative, tail](lean/MarginEntropy.lean) | For integrable nonnegative likelihood X with integrable X log⁺ X, the predictive bound is Jensen for the posterior at one null input. On the restriction to A = {V > 2K}, use U = X log⁺ X, V = r log⁺ r, r = posterior mean of X. The integral comparison on A follows by conditioning. The lemma bounds the V tail by twice the integrated excess of U over K. For 0 < x ≤ exp(−K), K ≥ 1, the opposite tail costs at most K exp(−K). The common null law, Doob increments and uniform limits are justified in the paper. |
 | §9, (6) | [Axis.orient, axis_abs, off, orth, shrink, split_error, prediction](lean/MarginAxis.lean) | Fix the observations and external randomness. Take μ to be the posterior, a = √p and U = V or the pointwise sign-adjustment of V. If the mean squared axial error is ≤ ε and the second moment on e-perpendicular vectors r is ≤ δ‖r‖², the selected unit vector has mean squared error ≤ 2ε + 2δ. Integrability follows from unit norms. The second bound uses δ = ‖A−peeᵀ‖F. The side observation and its removal prove the inputs in writing. The conclusion applies to each data-only procedure. |
 | §§11–12, (43), (48)–(49) | [Transfer.curvature, cancellation](lean/MarginTransfer.lean) | For t = f_b and 1+βt > 0, the reciprocal identity handles the Jacobian of the score transformation. With β = (1−p)/p, m = E[BF], L = E log(1+β f_b) and a as above, the cost terms cancel exactly. The signed spectral limit, clipped determinant concentration, volume and likelihood comparison are written. |
-
-The prediction-law comparison, Proposition 9 including the common orientation under two deletions and the replacement coupling (5) are **written** in general. This includes the p = 0 case and the approximation with a data-dependent mask in §12.2. The table above neither constructs a Gaussian coupling nor assumes a table of fitted parameters.
-
-The following limits are proved in Lean for densities that are bounded, bounded below by a positive constant and twice differentiable with bounded Lipschitz derivatives (`Full.Smo`), when the maximizer p is unique and the side observation has a small strength s > 0. They hold as n → ∞ with d/n → u², then s → 0. The side observation has not been removed, and general densities have not been reached.
-
-* [Full.ov_lim](lean/Full/Emp3.lean): two draws from the posterior have overlap p, in mean square.
-* [Full.Smo.ma_lim](lean/Full/Emp3.lean): averages over the rows of a test function of the mark and the fitted value ⟨X_i, m⟩ converge in mean to their value in the scalar problem, for Lipschitz functions of at most quadratic growth. The proof adds one row at a time and shows that two rows are nearly independent ([Emp2](lean/Full/Emp2.lean)).
-* [Full.Tam.op_mom](lean/Full/Op.lean): every moment of ‖X‖/√n is bounded.
-* [Full.Smo.tan_lim](lean/Full/Tan5.lean): the equation (p/n) Σ K(M_i, ⟨X_i, m⟩) X_i = κ m + o(1) for the posterior mean m, where K is the score as a function of the fitted value. It comes from the invariance of the prior under rotations ([Tan](lean/Full/Tan.lean)).
-* [Full.tc_g1](lean/Full/Base.lean), [Full.TC.pi](lean/Full/Trans.lean): for every density f with respect to the standard normal law there is a coupling with squared cost at most 3 times the relative entropy plus any δ > 0, measurable in parameters, and the same for product laws. This is the tool for the coupling (5).
-* [Full.Smo.order](lean/Full/Sec2.lean): the first and second order conditions at the maximizer p > 0, E S² = u²p/(1−p) and E (S')² ≤ u²/(1−p)², where S is the score at √p B.
-* [Full.val](lean/Full/Val5.lean): the determinant bound. For a Gaussian matrix with rows x_i, marks s_i in a bounded range with 1 + s_i ≥ a > 0 and A = (u² + E s) I − (1/n) Σ s_i/(1 + s_i) x_i x_iᵀ, the mean of ½ log det(A² + c²) is at most (u² log u² + E s − E log(1 + s) + 2c + ε) n. It holds for every list of marks whose averages of finitely many fixed functions are close to those of a law with E s² ≤ u². The determinant is defined through a Gaussian integral ([Lip](lean/Full/Lip.lean)).
-* [Full.yl_law, yl_mom, yl_ent](lean/Full/Aux1.lean), [Full.TC.ind](lean/Full/Ind.lean): law, moments and entropy of a Gaussian vector around the posterior mean with covariance proportional to (A² + c²)⁻¹, and the transport inequality in the form that keeps a parameter fixed. Both prepare the coupling (5).
-* [Full.Smo.sm_cpl](lean/Full/Fin7.lean): the coupling (5) for p > 0, under the assumptions of this section. For every ε > 0 there is a joint law of the data and of the reference matrix z e₀ᵀ + P_f^⊥ W P_{e₀}^⊥, with independent pairs (M_i⁰, z_i) and Gaussian W, for which with probability at least 1 − ε the squared Frobenius distance is at most ε n, the direction of the posterior mean is within √ε of e₀, and at most ε n marks differ. The proof compares the data, together with a short Gaussian vector around the posterior mean, with an explicit image of the reference law. Their relative entropy is o(n) ([Full.Smo.g2_z](lean/Full/Ref4.lean)), and one use of the Gaussian transport inequality gives the coupling ([Full.Smo.cpl_lim](lean/Full/Fin1.lean)). This replaces the nets and volume counts of §§9 to 12.
 
 ## Theorems 2 and 3
 

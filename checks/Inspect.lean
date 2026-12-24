@@ -39,16 +39,17 @@ import Full.Smooth
 import Full.Entropy
 import Full.Law
 import Full.Model
+import Full.Scalar
+import Full.Mono
+import Full.T2
+import Full.Trans
+import Full.Dis
 import Full.Limit
 import Full.Cross
 import Full.LogLik
 import Full.LogLim
 import Full.Over
 import Full.Over2
-import Full.Scalar
-import Full.Mono
-import Full.T2
-import Full.Trans
 import Full.Base
 import Full.Cav
 import Full.Score
@@ -100,7 +101,6 @@ import Full.Cmp4
 import Full.Cmp5
 import Full.Cmp6
 import Full.Cmp7
-import Full.Dis
 import Full.Scl
 import Full.Tg1
 import Full.Tg2
@@ -116,7 +116,48 @@ import Full.Fin4
 import Full.Fin5
 import Full.Fin6
 import Full.Fin7
+import Full.Jl
+import Full.Coarse
+import Full.Stab
+import Full.Flag
+import Full.Mst
+import Full.Axs
+import Full.Axs2
+import Full.Apx1
+import Full.Apx2
+import Full.Apx3
+import Full.Apx4
+import Full.Apx5
+import Full.Apx6
+import Full.Glue
+import Full.Nu1
+import Full.Nu2
+import Full.Nu3
+import Full.Nu4
+import Full.Refg
+import Full.Gen1
+import Full.Gen2
+import Full.Gen3
+import Full.Grw
+import Full.Tvr
+import Full.Tst
+import Full.Trg
+import Full.Cap
+import Full.Sym
+import Full.Ovz
+import Full.Rem
+import Full.Top
+import Full.Flip
+import Full.Axf
+import Full.Axl
+import Full.Rep
+import Full.Zer
+import Full.Rep0
+import Full.Main1
+import Full.Cm
 import Full.Prop8
+import Full.Thm1
+import Full.Theorem1
 import Lean.Util.CollectAxioms
 open Lean
 set_option maxHeartbeats 100000000 in
@@ -165,16 +206,17 @@ run_cmd do
     `Full.Entropy,
     `Full.Law,
     `Full.Model,
+    `Full.Scalar,
+    `Full.Mono,
+    `Full.T2,
+    `Full.Trans,
+    `Full.Dis,
     `Full.Limit,
     `Full.Cross,
     `Full.LogLik,
     `Full.LogLim,
     `Full.Over,
     `Full.Over2,
-    `Full.Scalar,
-    `Full.Mono,
-    `Full.T2,
-    `Full.Trans,
     `Full.Base,
     `Full.Cav,
     `Full.Score,
@@ -226,7 +268,6 @@ run_cmd do
     `Full.Cmp5,
     `Full.Cmp6,
     `Full.Cmp7,
-    `Full.Dis,
     `Full.Scl,
     `Full.Tg1,
     `Full.Tg2,
@@ -242,7 +283,48 @@ run_cmd do
     `Full.Fin5,
     `Full.Fin6,
     `Full.Fin7,
-    `Full.Prop8]
+    `Full.Jl,
+    `Full.Coarse,
+    `Full.Stab,
+    `Full.Flag,
+    `Full.Mst,
+    `Full.Axs,
+    `Full.Axs2,
+    `Full.Apx1,
+    `Full.Apx2,
+    `Full.Apx3,
+    `Full.Apx4,
+    `Full.Apx5,
+    `Full.Apx6,
+    `Full.Glue,
+    `Full.Nu1,
+    `Full.Nu2,
+    `Full.Nu3,
+    `Full.Nu4,
+    `Full.Refg,
+    `Full.Gen1,
+    `Full.Gen2,
+    `Full.Gen3,
+    `Full.Grw,
+    `Full.Tvr,
+    `Full.Tst,
+    `Full.Trg,
+    `Full.Cap,
+    `Full.Sym,
+    `Full.Ovz,
+    `Full.Rem,
+    `Full.Top,
+    `Full.Flip,
+    `Full.Axf,
+    `Full.Axl,
+    `Full.Rep,
+    `Full.Zer,
+    `Full.Rep0,
+    `Full.Main1,
+    `Full.Cm,
+    `Full.Prop8,
+    `Full.Thm1,
+    `Full.Theorem1]
   let allowed : Std.HashSet Name := Std.HashSet.ofList [`propext, `Classical.choice, `Quot.sound]
   let mut files := 0
   let mut count := 0
@@ -276,6 +358,6 @@ run_cmd do
         found := found.insert n
         let kind := if ci.isTheorem then "proof" else "other"
         IO.println s!"CHECK {modName} {kind} {n} | {String.intercalate " " (deps.toList.map toString)}"
-  unless files == wanted.size && files == 119 do
-    throwError "Visited {files} project modules, expected 119"
+  unless files == wanted.size && files == 160 do
+    throwError "Visited {files} project modules, expected 160"
   IO.println s!"PASS {files} modules, {count} entries, {found.size} distinct names, {proofs} theorem entries"
