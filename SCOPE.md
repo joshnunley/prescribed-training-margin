@@ -18,7 +18,15 @@ The Lean proof reaches the limit by a different route than §8. Rows are added o
 | §9, (6) | [Axis.orient, axis_abs, off, orth, shrink, split_error, prediction](lean/MarginAxis.lean) | Fix the observations and external randomness. Take μ to be the posterior, a = √p and U = V or the pointwise sign-adjustment of V. If the mean squared axial error is ≤ ε and the second moment on e-perpendicular vectors r is ≤ δ‖r‖², the selected unit vector has mean squared error ≤ 2ε + 2δ. Integrability follows from unit norms. The second bound uses δ = ‖A−peeᵀ‖F. The side observation and its removal prove the inputs in writing. The conclusion applies to each data-only procedure. |
 | §§11–12, (43), (48)–(49) | [Transfer.curvature, cancellation](lean/MarginTransfer.lean) | For t = f_b and 1+βt > 0, the reciprocal identity handles the Jacobian of the score transformation. With β = (1−p)/p, m = E[BF], L = E log(1+β f_b) and a as above, the cost terms cancel exactly. The signed spectral limit, clipped determinant concentration, volume and likelihood comparison are written. |
 
-The prediction-law comparison, Proposition 9 including the common orientation under two deletions, the sphere integration by parts and the replacement coupling (5) are **written**. This includes the p = 0 case and the approximation with a data-dependent mask in §12.2. The formal results above neither construct a Gaussian coupling nor assume a table of fitted parameters.
+The prediction-law comparison, Proposition 9 including the common orientation under two deletions and the replacement coupling (5) are **written** in general. This includes the p = 0 case and the approximation with a data-dependent mask in §12.2. The table above neither constructs a Gaussian coupling nor assumes a table of fitted parameters.
+
+The following limits are proved in Lean for densities that are bounded, bounded below by a positive constant and twice differentiable with bounded Lipschitz derivatives (`Full.Smo`), when the maximizer p is unique and the side observation has a small strength s > 0. They hold as n → ∞ with d/n → u², then s → 0. The side observation has not been removed, and general densities have not been reached.
+
+* [Full.ov_lim](lean/Full/Emp3.lean): two draws from the posterior have overlap p, in mean square.
+* [Full.Smo.ma_lim](lean/Full/Emp3.lean): averages over the rows of a test function of the mark and the fitted value ⟨X_i, m⟩ converge in mean to their value in the scalar problem, for Lipschitz functions of at most quadratic growth. The proof adds one row at a time and shows that two rows are nearly independent ([Emp2](lean/Full/Emp2.lean)).
+* [Full.Tam.op_mom](lean/Full/Op.lean): every moment of ‖X‖/√n is bounded.
+* [Full.Smo.tan_lim](lean/Full/Tan5.lean): the equation (p/n) Σ K(M_i, ⟨X_i, m⟩) X_i = κ m + o(1) for the posterior mean m, where K is the score as a function of the fitted value. It comes from the invariance of the prior under rotations ([Tan](lean/Full/Tan.lean)).
+* [Full.tc_g1](lean/Full/Base.lean), [Full.TC.pi](lean/Full/Trans.lean): for every density f with respect to the standard normal law there is a coupling with squared cost at most 3 times the relative entropy plus any δ > 0, measurable in parameters, and the same for product laws. This is the tool for the coupling (5), which is not yet constructed.
 
 ## Theorems 2 and 3
 

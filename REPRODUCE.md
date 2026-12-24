@@ -12,7 +12,7 @@ Expected terminal summary includes
 
 ```text
 All 8 negative tests passed.
-PASS 47 modules, 957 entries, 957 distinct names, 773 theorem entries
+PASS 69 modules, 1494 entries, 1494 distinct names, 1233 theorem entries
 67 theorem types and axiom reports, 26 definition or structure displays.
 ```
 

@@ -2,7 +2,7 @@
 
 Proof checks and reproducible examples for Joshua Nunley's paper. Under a spherical prior, how small can the fresh error of a linear classifier be if it must fit every training point at a prescribed margin? The paper answers this question in a proportional limit. The construction uses an estimated direction and all the training constraints on the same sample.
 
-**Scope.** The paper gives analytical proofs. Lean proves Proposition 8, the limits of the relative entropy and of the log likelihood of the observations, as stated in the paper ([Full.proposition8](lean/Full/Prop8.lean)). For the other numbered results it checks selected reductions and deterministic bounds, and their probability limits remain written arguments. The illustrations supply no numerical hypotheses for the proofs. See the [theorem guide](SCOPE.md) for the exact boundary and the [statement display](logs/statements.log) for the quantified assumptions.
+**Scope.** The paper gives analytical proofs. Lean proves Proposition 8, the limits of the relative entropy and of the log likelihood of the observations, as stated in the paper ([Full.proposition8](lean/Full/Prop8.lean)). It also proves the first limits needed for Theorem 1 when the densities are smooth: the law of large numbers for the marks and fitted values, and the equation of the posterior mean. For the other numbered results it checks selected reductions and deterministic bounds, and their probability limits remain written arguments. The illustrations supply no numerical hypotheses for the proofs. See the [theorem guide](SCOPE.md) for the exact boundary and the [statement display](logs/statements.log) for the quantified assumptions.
 
 ## Run
 
@@ -12,7 +12,7 @@ With Python 3.10 or newer, Git and [elan](https://github.com/leanprover/elan) on
 python3 verify.py
 ```
 
-This checks the [file inventory](SHA256SUMS), reproduces the table and diagnostic counts from saved observations, obtains the pinned dependencies, runs eight negative tests and rebuilds all 47 project modules with fresh outputs. Expect 67 named theorem types and axiom reports and 26 definitions or structures. The [full inspection](logs/inspection.log) includes generated entries and checks 957 declarations. The first run needs network access and space for Lean and Mathlib unless their caches are supplied. See [reproduction details](REPRODUCE.md).
+This checks the [file inventory](SHA256SUMS), reproduces the table and diagnostic counts from saved observations, obtains the pinned dependencies, runs eight negative tests and rebuilds all 69 project modules with fresh outputs. Expect 67 named theorem types and axiom reports and 26 definitions or structures. The [full inspection](logs/inspection.log) includes generated entries and checks 1494 declarations. The first run needs network access and space for Lean and Mathlib unless their caches are supplied. See [reproduction details](REPRODUCE.md).
 
 To regenerate the six CSV files and [Figure 1](examples/margin.pdf) in a **new** directory, install [the numerical dependencies](requirements.txt) in a Python 3.12 environment and run the full command below. This includes the Lean verification.
 
@@ -30,4 +30,4 @@ For a lightweight inspection of the saved evidence, `python3 verify.py --audit` 
 * For the post hoc variant in §7.1 use `train(X, kappa, small_buffer=True, direct=True, cubic=True)` from [fast.py](illustrations/fast.py). It tests the requested strict margin directly, using the residual. [stopping.py](illustrations/stopping.py) compares both tests and trial caps. At the two near-endpoint targets fewer than half the samples passed even with this change.
 * [paired.py](illustrations/paired.py) runs the actual product procedure on the same samples. [diagnose.py](illustrations/diagnose.py) covers all four named families, with separate tests for flipped and noiseless thresholds.
 
-OpenAI Codex (GPT-6) assisted extensively with mathematical development, implementation, Lean proofs, exposition and testing. Claude (Anthropic) formalized Proposition 8 in Lean (31 of 47 modules), building on the written proof in the paper. The [guide](SCOPE.md) identifies which conclusions require the paper's written arguments.
+OpenAI Codex (GPT-6) assisted extensively with mathematical development, implementation, Lean proofs, exposition and testing. Claude (Anthropic) formalized Proposition 8 and the first steps of Theorem 1 in Lean (53 of 69 modules), building on the written proofs in the paper. The [guide](SCOPE.md) identifies which conclusions require the paper's written arguments.

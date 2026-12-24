@@ -27,9 +27,9 @@ import Full.Pair
 import Full.Fresh
 import Full.Mix
 import Full.Approx
-import Full.Conc
 import Full.Convex
 import Full.Path
+import Full.Conc
 import Full.Fluct
 import Full.Same
 import Full.Step
@@ -39,12 +39,34 @@ import Full.Smooth
 import Full.Entropy
 import Full.Law
 import Full.Model
-import Full.Cross
 import Full.Limit
+import Full.Cross
 import Full.LogLik
 import Full.LogLim
+import Full.Over
+import Full.Over2
 import Full.Scalar
+import Full.Mono
+import Full.T2
+import Full.Trans
+import Full.Base
+import Full.Cav
+import Full.Score
+import Full.Row1
+import Full.Row2
+import Full.Row3
+import Full.Data
+import Full.Array
+import Full.Emp
+import Full.Emp2
+import Full.Emp3
+import Full.Op
 import Full.Prop8
+import Full.Tan
+import Full.Tan2
+import Full.Tan3
+import Full.Tan4
+import Full.Tan5
 import Lean.Util.CollectAxioms
 open Lean
 set_option maxHeartbeats 100000000 in
@@ -81,9 +103,9 @@ run_cmd do
     `Full.Fresh,
     `Full.Mix,
     `Full.Approx,
-    `Full.Conc,
     `Full.Convex,
     `Full.Path,
+    `Full.Conc,
     `Full.Fluct,
     `Full.Same,
     `Full.Step,
@@ -93,12 +115,34 @@ run_cmd do
     `Full.Entropy,
     `Full.Law,
     `Full.Model,
-    `Full.Cross,
     `Full.Limit,
+    `Full.Cross,
     `Full.LogLik,
     `Full.LogLim,
+    `Full.Over,
+    `Full.Over2,
     `Full.Scalar,
-    `Full.Prop8]
+    `Full.Mono,
+    `Full.T2,
+    `Full.Trans,
+    `Full.Base,
+    `Full.Cav,
+    `Full.Score,
+    `Full.Row1,
+    `Full.Row2,
+    `Full.Row3,
+    `Full.Data,
+    `Full.Array,
+    `Full.Emp,
+    `Full.Emp2,
+    `Full.Emp3,
+    `Full.Op,
+    `Full.Prop8,
+    `Full.Tan,
+    `Full.Tan2,
+    `Full.Tan3,
+    `Full.Tan4,
+    `Full.Tan5]
   let allowed : Std.HashSet Name := Std.HashSet.ofList [`propext, `Classical.choice, `Quot.sound]
   let mut files := 0
   let mut count := 0
@@ -132,6 +176,6 @@ run_cmd do
         found := found.insert n
         let kind := if ci.isTheorem then "proof" else "other"
         IO.println s!"CHECK {modName} {kind} {n} | {String.intercalate " " (deps.toList.map toString)}"
-  unless files == wanted.size && files == 47 do
-    throwError "Visited {files} project modules, expected 47"
+  unless files == wanted.size && files == 69 do
+    throwError "Visited {files} project modules, expected 69"
   IO.println s!"PASS {files} modules, {count} entries, {found.size} distinct names, {proofs} theorem entries"
