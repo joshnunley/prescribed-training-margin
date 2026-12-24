@@ -108,6 +108,10 @@ theorem Tam.row_four (T : Tam h c C Λ) (ch : Chan π h) {σ : Measure E} (hσ :
 
 end
 
+theorem tri3 {a b l d x1 x2 r s : ℝ} (h1 : |a - b| ≤ x1) (h2 : |b - l| ≤ r) (h3 : |d| ≤ x2) (h : x1 + x2 + r ≤ s) : |a - (d + l)| ≤ s := by
+  have := abs_le.mp h1; have := abs_le.mp h2; have := abs_le.mp h3
+  rw [abs_le]; constructor <;> linarith
+
 /-- Values of the scalar conditional mean. -/
 theorem Smo.rg_abs (T : Smo h h1 h2 c C Λ) (h0 : 0 ≤ p) (hp : p ≤ 1) : ∃ B, 0 ≤ B ∧ ∀ m u, |rg h h1 p m u| ≤ |u| + B := by
   obtain ⟨Kr, Kr0, hKr⟩ := T.sc_bl
@@ -182,18 +186,19 @@ theorem Smo.row_quad (T : Smo h h1 h2 c C Λ) (ch : Chan π h) (h0 : 0 ≤ p) (h
     refine (q.err R1 m _).trans ?_
     rw [mul_assoc _ B']
     exact mul_le_mul_of_nonneg_left (rg4 m u) (by positivity)
-  have bC (m : S) (u : ℝ) : |ψ m (clip R (rg h h1 p m u))| ≤ (K + 2 * L * (1 + R ^ 2)) * (1 + u ^ 4) :=
-    ((q.bl R0.le m).bd _).trans (le_mul_of_one_le_right (q.bl R0.le m).nn (by linarith [(by positivity : 0 ≤ u ^ 4)]))
+  have bC (m : S) (u : ℝ) : |ψ m (clip R (rg h h1 p m u))| ≤ (K + 2 * L * (1 + R ^ 2)) * (1 + u ^ 4) := by
+    have u4 : 0 ≤ u ^ 4 := by positivity
+    exact ((q.bl R0.le m).bd _).trans (le_mul_of_one_le_right (q.bl R0.le m).nn (by linarith))
+  have mr' : Measurable fun q : S × ℝ => (q.1, rg h h1 p q.1 q.2) := measurable_fst.prodMk mr
   obtain ⟨j1, j2⟩ := lm_int (π := π) T.toTam T.m0 mD bD hp
-  obtain ⟨j3, -⟩ := lm_int (π := π) T.toTam T.m0 (mψR.comp (measurable_fst.prodMk mr)) bC hp
+  obtain ⟨j3, -⟩ := lm_int (π := π) T.toTam T.m0 (ψ := fun m u => ψ m (clip R (rg h h1 p m u))) (mψR.comp mr') bC hp
   have e1 : lm π h p (fun m u => ψ m (rg h h1 p m u)) = lm π h p (fun m u => ψ m (rg h h1 p m u) - ψ m (clip R (rg h h1 p m u))) + lm π h p fun m u => ψ m (clip R (rg h h1 p m u)) := by
     unfold lm
     rw [← integral_add j1 j3]
     exact integral_congr_ae (Eventually.of_forall fun q => by simp only; ring)
-  rw [abs_of_nonneg (by positivity)] at j2
+  rw [abs_of_nonneg (by positivity : 0 ≤ 6 * L / R ^ 2 * B')] at j2
   have e2 : 6 * L / R ^ 2 * (C * m4) + C * (6 * L / R ^ 2 * B') * (1 + m4) = W / R ^ 2 := by rw [hW]; ring
   rw [e1]
-  have := abs_le.mp s1'; have := abs_le.mp s2; have := abs_le.mp j2
-  rw [abs_le]; constructor <;> linarith
+  exact tri3 s1' s2 j2 (by linarith)
 
 end Full
