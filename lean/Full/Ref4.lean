@@ -147,7 +147,7 @@ variable (T : Smo h h1 h2 c C Λ) (ch : Chan π h) (hl : 0 < l) (hu : Uni (Psi �
 include T hl hu hp
 
 /-- **Entropy bound.** -/
-theorem g2_z {ε : ℝ} (hε : 0 < ε) : ∃ b θ : ℝ, 0 < b ∧ 0 < θ ∧ θ < 1 ∧ ∀ᶠ z in Ft l,
+theorem g2_z {ε : ℝ} (hε : 0 < ε) : ∃ b θ : ℝ, 0 < b ∧ 1 / 2 ≤ θ ∧ θ < 1 ∧ ∀ᶠ z in Ft l,
     Mb (Pz h1 h2 p ch (l + ∫ x, x ∂(tau π h h1 h2 p)) b z)
       (g2 h1 h2 p ch (sphU (Ed z.2.2.1)) z.2.2.2 (sst (Ed z.2.2.1) z.2.1) (l + ∫ x, x ∂(tau π h h1 h2 p)) b (rz z) √(p / z.2.2.1) (sg l p z) θ (l * p / (1 - p))) (ε * z.2.2.2) := by
   have := ch.prob
@@ -187,7 +187,7 @@ theorem g2_z {ε : ℝ} (hε : 0 < ε) : ∃ b θ : ℝ, 0 < b ∧ 0 < θ ∧ θ
     simp_rw [T.ks_rg p1]
     exact (T.order ch hl hu hp).1
   rw [ea] at hQ
-  refine ⟨b, θ, hb, θ0, θ1, ?_⟩
+  refine ⟨b, θ, hb, by rw [hθ, one_div]; exact inv_anti₀ (by positivity) (by linarith), θ1, ?_⟩
   have mV : ∀ᶠ z in Ft l, Measurable fun q : Dt S (Ed z.2.2.1) z.2.2.2 × Ed z.2.2.1 => √p • dr q.2 := Eventually.of_forall fun z => by
     have m0 : Measurable fun q : Dt S (Ed z.2.2.1) z.2.2.2 × Ed z.2.2.1 => dr q.2 := dr_meas.comp measurable_snd
     exact m0.const_smul √p
