@@ -221,9 +221,109 @@ Checking Full.Zer
 Checking Full.Rep0
 Checking Full.Main1
 Checking Full.Cm
-Checking Full.Prop8
-'Full.proposition8' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Full.Gor1
+Checking Full.Gor2
+Checking Full.Gor3
+Checking Full.Gor4
+Checking Full.Lln
+Checking Full.Cst
+Checking Full.Geo1
+Checking Full.Geo2
+Checking Full.Geo3
+Checking Full.Geo4
+Checking Full.Ra1
+Checking Full.Ra2
 Checking Full.Thm1
+Checking Full.Ra3
+Checking Full.Ra4
+Checking Full.Rb1
+Checking Full.Rb2
+Checking Full.Rb3
+Checking Full.Fs1
 Checking Full.Theorem1
 'Full.post_cond' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Full.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Full.Tr1
+Checking Full.Tr2
+Checking Full.Tr3
+Checking Full.Mo1
+Checking Full.Mo2
+Checking Full.Mo3
+Checking Full.Rk1
+Checking Full.Dg1
+Checking Full.Th2a
+Checking Full.Th2b
+Checking Full.Lab1
+Checking Full.Lab2
+Checking Full.Lab3
+Checking Full.Lab4
+Checking Full.Lab5
+Checking Full.End1
+Checking Full.End2
+Checking Full.End3
+Checking Full.Sft
+Checking Full.Qd1
+Checking Full.Qd2
+Checking Full.Qd3
+Checking Full.Qd4
+Checking Full.Rk2
+Checking Full.Eg1
+Checking Full.Orc1
+Checking Full.Orc2
+Checking Full.Orc3
+Checking Full.Orc4
+Checking Full.Orc5
+Checking Full.Orc6
+Checking Full.Orc7
+Checking Full.Orc8
+Checking Full.Orc9
+Checking Full.Eg2
+Checking Full.Eg3
+Checking Full.Eg4
+Checking Full.Lab6
+Checking Full.Theorem2
+'Full.test_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Full.theorem2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Full.unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Full.margin_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Full.scalar_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Full.Theorem3
+'Full.theorem3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Full.near_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Full.cost_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Full.cone_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Full.Corollary4
+'Full.oracle_alignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Full.corollary4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Full.learning_penalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Full.Exs1
+'Full.Link.cls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Full.logistic_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Full.probit_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Full.flipped_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Full.noiseless' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Full.Exs2
+'Full.Link.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Full.unique_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Full.Exs3
+'Full.locf_cls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Full.locf_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Full.Nm1
+Checking Full.Nm2
+Checking Full.Nm3
+Checking Full.Nm4
+Checking Full.Nm5
+Checking Full.Nm6
+Checking Full.NormalIntegral
+'Full.gaussian_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Full.normal_functions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Full.normal_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Full.Str1
+Checking Full.Str2
+Checking Full.Str3
+Checking Full.Str4
+Checking Full.Str5
+Checking Full.Corollary5
+'Full.corollary5' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Full.Prop8
+'Full.proposition8' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -155,9 +155,84 @@ import Full.Zer
 import Full.Rep0
 import Full.Main1
 import Full.Cm
-import Full.Prop8
+import Full.Gor1
+import Full.Gor2
+import Full.Gor3
+import Full.Gor4
+import Full.Lln
+import Full.Cst
+import Full.Geo1
+import Full.Geo2
+import Full.Geo3
+import Full.Geo4
+import Full.Ra1
+import Full.Ra2
 import Full.Thm1
+import Full.Ra3
+import Full.Ra4
+import Full.Rb1
+import Full.Rb2
+import Full.Rb3
+import Full.Fs1
 import Full.Theorem1
+import Full.Tr1
+import Full.Tr2
+import Full.Tr3
+import Full.Mo1
+import Full.Mo2
+import Full.Mo3
+import Full.Rk1
+import Full.Dg1
+import Full.Th2a
+import Full.Th2b
+import Full.Lab1
+import Full.Lab2
+import Full.Lab3
+import Full.Lab4
+import Full.Lab5
+import Full.End1
+import Full.End2
+import Full.End3
+import Full.Sft
+import Full.Qd1
+import Full.Qd2
+import Full.Qd3
+import Full.Qd4
+import Full.Rk2
+import Full.Eg1
+import Full.Orc1
+import Full.Orc2
+import Full.Orc3
+import Full.Orc4
+import Full.Orc5
+import Full.Orc6
+import Full.Orc7
+import Full.Orc8
+import Full.Orc9
+import Full.Eg2
+import Full.Eg3
+import Full.Eg4
+import Full.Lab6
+import Full.Theorem2
+import Full.Theorem3
+import Full.Corollary4
+import Full.Exs1
+import Full.Exs2
+import Full.Exs3
+import Full.Nm1
+import Full.Nm2
+import Full.Nm3
+import Full.Nm4
+import Full.Nm5
+import Full.Nm6
+import Full.NormalIntegral
+import Full.Str1
+import Full.Str2
+import Full.Str3
+import Full.Str4
+import Full.Str5
+import Full.Corollary5
+import Full.Prop8
 import Lean.Util.CollectAxioms
 open Lean
 set_option maxHeartbeats 100000000 in
@@ -322,9 +397,84 @@ run_cmd do
     `Full.Rep0,
     `Full.Main1,
     `Full.Cm,
-    `Full.Prop8,
+    `Full.Gor1,
+    `Full.Gor2,
+    `Full.Gor3,
+    `Full.Gor4,
+    `Full.Lln,
+    `Full.Cst,
+    `Full.Geo1,
+    `Full.Geo2,
+    `Full.Geo3,
+    `Full.Geo4,
+    `Full.Ra1,
+    `Full.Ra2,
     `Full.Thm1,
-    `Full.Theorem1]
+    `Full.Ra3,
+    `Full.Ra4,
+    `Full.Rb1,
+    `Full.Rb2,
+    `Full.Rb3,
+    `Full.Fs1,
+    `Full.Theorem1,
+    `Full.Tr1,
+    `Full.Tr2,
+    `Full.Tr3,
+    `Full.Mo1,
+    `Full.Mo2,
+    `Full.Mo3,
+    `Full.Rk1,
+    `Full.Dg1,
+    `Full.Th2a,
+    `Full.Th2b,
+    `Full.Lab1,
+    `Full.Lab2,
+    `Full.Lab3,
+    `Full.Lab4,
+    `Full.Lab5,
+    `Full.End1,
+    `Full.End2,
+    `Full.End3,
+    `Full.Sft,
+    `Full.Qd1,
+    `Full.Qd2,
+    `Full.Qd3,
+    `Full.Qd4,
+    `Full.Rk2,
+    `Full.Eg1,
+    `Full.Orc1,
+    `Full.Orc2,
+    `Full.Orc3,
+    `Full.Orc4,
+    `Full.Orc5,
+    `Full.Orc6,
+    `Full.Orc7,
+    `Full.Orc8,
+    `Full.Orc9,
+    `Full.Eg2,
+    `Full.Eg3,
+    `Full.Eg4,
+    `Full.Lab6,
+    `Full.Theorem2,
+    `Full.Theorem3,
+    `Full.Corollary4,
+    `Full.Exs1,
+    `Full.Exs2,
+    `Full.Exs3,
+    `Full.Nm1,
+    `Full.Nm2,
+    `Full.Nm3,
+    `Full.Nm4,
+    `Full.Nm5,
+    `Full.Nm6,
+    `Full.NormalIntegral,
+    `Full.Str1,
+    `Full.Str2,
+    `Full.Str3,
+    `Full.Str4,
+    `Full.Str5,
+    `Full.Corollary5,
+    `Full.Prop8]
   let allowed : Std.HashSet Name := Std.HashSet.ofList [`propext, `Classical.choice, `Quot.sound]
   let mut files := 0
   let mut count := 0
@@ -358,6 +508,6 @@ run_cmd do
         found := found.insert n
         let kind := if ci.isTheorem then "proof" else "other"
         IO.println s!"CHECK {modName} {kind} {n} | {String.intercalate " " (deps.toList.map toString)}"
-  unless files == wanted.size && files == 160 do
-    throwError "Visited {files} project modules, expected 160"
+  unless files == wanted.size && files == 235 do
+    throwError "Visited {files} project modules, expected 235"
   IO.println s!"PASS {files} modules, {count} entries, {found.size} distinct names, {proofs} theorem entries"

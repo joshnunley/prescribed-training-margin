@@ -1,6 +1,6 @@
 # From the paper to Lean
 
-Use the sections and equations of *Optimal Generalization at a Prescribed Training Margin* (standalone main.tex SHA-256 `37fe235de100fd66e60e2383f9d14ca6c003cc3277345169196ed6b19fd1cd75`). Names below have prefix `TrainingMargin.`, except those starting with `Full.`. The [Lean requests](checks/Statements.lean) and [exact output](logs/statements.log) cover every public definition, structure and named theorem of the `Margin` modules, and the definitions and the main theorem of the modules in [lean/Full](lean/Full). See [direct axiom reports](logs/lean.log) and [full module inspection](logs/inspection.log). No mathematical implication depends on numerical output.
+Use the sections and equations of *Optimal Generalization at a Prescribed Training Margin* (standalone main.tex SHA-256 `37fe235de100fd66e60e2383f9d14ca6c003cc3277345169196ed6b19fd1cd75`). Names below have prefix `TrainingMargin.`, except those starting with `Full.`. The [Lean requests](checks/Statements.lean) and [exact output](logs/statements.log) cover every public definition, structure and named theorem of the `Margin` modules, and the definitions and the main theorems of the modules in [lean/Full](lean/Full). See [direct axiom reports](logs/lean.log) and [full module inspection](logs/inspection.log). No mathematical implication depends on numerical output.
 
 ## Proposition 8
 
@@ -44,14 +44,58 @@ The following modules check single steps of the written proof in §§8 to 12. `F
 | §9, (6) | [Axis.orient, axis_abs, off, orth, shrink, split_error, prediction](lean/MarginAxis.lean) | Fix the observations and external randomness. Take μ to be the posterior, a = √p and U = V or the pointwise sign-adjustment of V. If the mean squared axial error is ≤ ε and the second moment on e-perpendicular vectors r is ≤ δ‖r‖², the selected unit vector has mean squared error ≤ 2ε + 2δ. Integrability follows from unit norms. The second bound uses δ = ‖A−peeᵀ‖F. The side observation and its removal prove the inputs in writing. The conclusion applies to each data-only procedure. |
 | §§11–12, (43), (48)–(49) | [Transfer.curvature, cancellation](lean/MarginTransfer.lean) | For t = f_b and 1+βt > 0, the reciprocal identity handles the Jacobian of the score transformation. With β = (1−p)/p, m = E[BF], L = E log(1+β f_b) and a as above, the cost terms cancel exactly. The signed spectral limit, clipped determinant concentration, volume and likelihood comparison are written. |
 
-## Theorems 2 and 3
+## Theorem 2
+
+[Full.theorem2](lean/Full/Theorem2.lean) is the full statement, with no assumption beyond those of the paper. The observations are the labelled pairs themselves.
+
+| Object in the paper | Lean definition |
+|---|---|
+| assumptions on h | `Full.Cls`: a nonconstant nondecreasing density with finite entropy, E G² ≥ 1 and ess inf G ≤ 0 |
+| unique maximizer p | `Full.Pmax` |
+| pair (U, Y) and sample | `Full.obv`, `Full.smd` for a fixed direction v, with v uniform on the sphere (`Full.sphU`) for the average |
+| meeting the margin κ | `Full.Mgn`, a unit vector w with Y_i⟨U_i, w⟩ ≥ κ for all i |
+| probability of error on a fresh pair | `Full.terr` |
+| 𝓡(c) of (7) | `Full.risk`. [Full.test_error](lean/Full/Theorem2.lean) proves that `terr` equals 𝓡(⟨w, v⟩), the formula with Φ, continuity up to the endpoints and strict decrease in c. |
+| D_κ(t) of (9), κ_*, t_κ | `Full.Dk`, `Full.kmax`, `Full.tst` |
+| sharp error 𝓡(√p l(t_κ)) | `Full.bopt` |
+| equivariant procedures | `Full.Eqr`, equivariance in law for randomized rules |
+| largest normalized margin | `Full.mrg` |
+
+The theorem gives p > 0, finiteness of κ_*, the lower bound for every measurable rule with independent randomness under the uniform prior and at each fixed direction for equivariant rules, equivariant rules that attain the sharp error at each fixed direction with strict margins, infeasibility above κ_*, no weak separator when inf_t D_0(t) > u², and convergence of the largest margin to κ_* when κ_* > 0. Three further results in the same file cover the claims around the theorem. [Full.unrestricted](lean/Full/Theorem2.lean) shows that 𝓡(√p) is the optimum without a margin constraint. [Full.margin_cost](lean/Full/Theorem2.lean) gives the strict cost of margins and the free zero margin when P(G < 0) = 0. [Full.scalar_geometry](lean/Full/Theorem2.lean) shows that t_κ is finite for κ > 0, attained and strictly decreasing.
+
+The examples of §3 satisfy the assumptions. [Full.Link.cls and Full.Link.law](lean/Full/Exs2.lean) treat every nonconstant nondecreasing link with ℓ(−g) = 1 − ℓ(g) off zero and identify the model with standard Gaussian features and P(Y = 1 given U) = ℓ(⟨U, v⟩). [Exs1](lean/Full/Exs1.lean) checks the logistic, probit and flipped threshold links, and [Exs3](lean/Full/Exs3.lean) the two Gaussian classes. [Full.unique_ratio](lean/Full/Exs2.lean) shows that p is unique for all but countably many u². Uniqueness at every ratio for the named families uses (24) and is still a written argument.
+
+The Lean proof follows the paper with some changes. Gordon's inequality is proved by interpolation for finite families ([Gor1 to Gor4](lean/Full/Gor4.lean)). The bounds for the reference matrix are [Full.Sc.excl](lean/Full/Ra4.lean) and [Full.Sc.slack](lean/Full/Rb3.lean), and [Full.Mx.no_dir and Full.Mx.some_dir](lean/Full/Tr3.lean) transfer them to the sample by the coupling of Theorem 1. The attaining rule is the direction of the center of mass of the vectors w in the open unit ball with ⟨X_i, w⟩ > κ for all i and ⟨w, e⟩ > c. It is measurable and equivariant without a choice of a solution ([Full.kbar_ok](lean/Full/Fs1.lean)). It needs no algorithm, and the fast rule of Theorem 7 is a separate statement.
+
+## Theorem 3
+
+[Full.theorem3](lean/Full/Theorem3.lean) is the full statement for κ_* > 0. `Full.nuf` is the law of (ζ, F), `Full.Rtt` is R(t) and `Full.cwr` is the normalized projection of the fitted direction e onto the cone of vectors with margin κ. The theorem gives
+
+* the unique t★ with D_{κ_*}(t★) = u² and the strict sign of the root condition there,
+* the limit R(t★) of the test error for every classifier whose margin is within o_p(1) of the largest one, also when it depends on the true direction,
+* positive derivatives ∂_κD and ∂_ttD, R′(t★) < 0 and the square root expansion of the sharp error just below κ_*,
+* that the normalized projection has margin κ and attains the sharp error at every fixed direction, and that every rule that attains it is o_p(1) away from the projection.
+
+[Full.near_maximal](lean/Full/Theorem3.lean) is a uniform version of the second item, [Full.cost_smooth](lean/Full/Theorem3.lean) contains the derivatives of D, and [Full.cone_projection](lean/Full/Theorem3.lean) the properties of the projection for every sample.
+
+## Corollary 4
+
+[Full.corollary4](lean/Full/Corollary4.lean) gives the strict gap below √p and c_or(κ) when P(G < κ) > 0, equality with the oracle at κ_* > 0, and the alignment of all classifiers with margin near the largest one. [Full.oracle_alignment](lean/Full/Corollary4.lean) is (19): the maximum c_or(κ) (`Full.cor`) exists and is the limit of the largest alignment of a classifier that may use the true direction. [Full.learning_penalty](lean/Full/Corollary4.lean) is (20), the cost of learning the direction as a maximum over one multiplier.
+
+## Section 4.2 and Corollary 5
+
+[Full.normal_integral](lean/Full/NormalIntegral.lean) is the optimal curve for two Gaussian classes with (21): the unique maximum of κ_x (`Full.kx`), the largest margin, the parametrization of 0 ≤ κ < κ_* by the increasing branch, and the error at each point and at maximum margin. [Full.gaussian_classes](lean/Full/NormalIntegral.lean) identifies the model, its overlap p, the law of (ζ, F) and the fitted direction, which is the normalized sum of the signed rows. [Full.normal_functions](lean/Full/NormalIntegral.lean) has the formulas and derivatives of K, V and κ_x.
+
+[Full.corollary5](lean/Full/Corollary5.lean) is the full statement for μ → ∞ with u fixed. `Full.kgs`, `Full.Rfree` and `Full.Rmar` are κ_*, the error without a margin requirement and the sharp error at margin κ. It gives the size of κ_*, the logarithm of the error ratio at maximum margin, the ratio on the scale b√(log m₀) for b ≥ √2 with the change at b = 2, the limit on the finer scale with a shift s, and the case κ = 0. The limits in μ are taken after the proportional limit, as in the paper.
+
+## Steps of the written proofs of Theorems 2 and 3
+
+These modules check single steps of the written proofs. The complete proofs of both theorems above use some of these lemmas (`MarginDual`, `MarginSlack`, `MarginCone` and `MarginDiameter`).
 
 * **Scalar problem (9)–(10), (18).** [Cost.Allowed, necessary, boundary, clipped, root, root_gap](lean/MarginCost.lean) take H = bκ(t)−N′ and square-integrable F,H on an arbitrary measure. With F nonnegative, feasibility implies ∫ FH ≤ 0. If F > 0 almost everywhere, equality forces D = H almost everywhere. Given λ satisfying ∫ F max(H,λF) = 0, the clipped function is feasible. The cost gap dominates its squared L² distance to any feasible D. [Cost.dualValue, lower, attained](lean/MarginDual.lean) prove the lower bound for every multiplier and the maximum formula at such a root. Integrability, independence, root existence and uniqueness, strict monotonicity, coercivity and separation (13) use the scalar experiment in writing.
 * **Robust feasibility (14)–(16).** [Correction.near_parallel, two_cases, transfer](lean/MarginSlack.lean) use unit nonnegative dual y and the nonnegative unit direction f/‖f‖. Nonnegative inner product controls distance to f by √2 times the projected norm. For the normalized auxiliary minimum take a = u−√D > 0, k a positive lower bound at f, L a Lipschitz bound, ε the far-case error and r a small radius. If 2Lr ≤ k/2 and ε ≤ ar/2, the bound is min(ar/2,k/2). [Correction.Slack](lean/MarginCorrection.lean) is support over the whole unit ball, homogeneous in nonnegative y. Operator and right-side perturbations subtract at most their norm sum from slack. Gordon comparison, the law of large numbers, concentration, uniform exclusions and the ball-to-unit construction are written.
 * **The cone.** [cone, feasible, unit, Projection and their lemmas](lean/MarginCone.lean) use signed rows with no factor of √n. For κ ≥ 0 the cone is closed and convex in a real Hilbert space. The projection exists in a complete space. Any positive feasible objective makes it nonzero. Normalization is feasible and maximizes the objective. Its gap dominates half the projection norm times the squared distance. [Projection.unique, Projection.approach](lean/MarginDiameter.lean) give uniqueness and a deterministic sequential limit at a positive lower bound. The convergence-in-probability application in changing dimension uses the pointwise gap directly.
 * **Maximum margin.** [sum_nonzero, maximum_diameter](lean/MarginDiameter.lean) show that any two feasible unit vectors at κ > 0 on a nonempty set satisfy C²‖w−v‖² ≤ 4(C²−κ²) when C bounds all achievable margins. This holds even for choices depending on the truth. [Endpoint.displacement, risk](lean/MarginEndpoint.lean) take ε > 0, h = tκ−t★ > 0, A = ∂κD, B = ∂ttD > 0. With (Bh²/2−Aε)/(ε+h²) → 0 and the error gain divided by h tending to |R′|, the gain divided by √ε tends to |R′|√(2A/B). The paper proves differentiability, positivity, exclusion of the weighted-mean boundary and the expansion. Dimension tends to infinity first.
-
-Corollary 4 on the oracle gap and Corollary 5 on high signal are written analytical consequences, including the derivative identity in (21), the one-normal parametrization and the moving Gaussian tails. Numerical examples do not certify either corollary.
 
 ## Theorems 6 and 7
 

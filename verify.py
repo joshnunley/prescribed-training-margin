@@ -18,7 +18,7 @@ CHECKS = ROOT / "checks"
 TOOLCHAIN = "leanprover/lean4:v4.33.1"
 MATHLIB = "0df444a360eaa60ab8c11dca51a86af692955474"
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
-MODULES, ENTRIES, NAMES, PROOFS, THEOREMS, DISPLAYS = 160, 3368, 3368, 2844, 69, 47
+MODULES, ENTRIES, NAMES, PROOFS, THEOREMS, DISPLAYS = 235, 4812, 4812, 4113, 94, 101
 SUMMARY = f"PASS {MODULES} modules, {ENTRIES} entries, {NAMES} distinct names, {PROOFS} theorem entries"
 
 
