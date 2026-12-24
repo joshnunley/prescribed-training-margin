@@ -55,7 +55,7 @@ theorem cpl_ex [Nontrivial E] [IsProbabilityMeasure π] {D g : Dt S E n × E →
   · have m1 : Measurable fun q : (Sb S E n × (Fin n → E)) × (Fin n → E) => ∑ i, ‖q.1.2 i - q.2 i‖ ^ 2 := by fun_prop
     refine Mb.of_lint m1 (fun q => Finset.sum_nonneg fun i _ => sq_nonneg _) (by positivity) ?_
     have h3 : Ent ((al π E n).prod (be E n)) (fun q => D (Sp q)) ≤ ENNReal.ofReal V :=
-      ent_log mf (fun q => D0 _) rfl f1 (g := fun q => g (Sp q)) (fun q hq => hg _ hq) (h.map mS hd)
+      ent_log mf (fun q => D0 _) rfl f1 (g := fun q => g (Sp q)) (Eventually.of_forall fun q hq => hg _ hq) (h.map mS hd)
     simp_rw [← sqM_real]
     refine e3.trans ((add_le_add (mul_le_mul_right h3 3) le_rfl).trans (le_of_eq ?_))
     rw [ENNReal.ofReal_add (by positivity) zero_le_one, ENNReal.ofReal_mul (by norm_num)]

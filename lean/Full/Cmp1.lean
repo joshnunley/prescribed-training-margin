@@ -8,7 +8,7 @@ namespace Full
 
 /-- Relative entropy from an upper bound for the logarithm of the density. -/
 theorem ent_log {X : Type} [MeasurableSpace X] {μ ν : Measure X} [IsProbabilityMeasure μ] {f g : X → ℝ} (mf : Measurable f) (f0 : ∀ x, 0 ≤ f x)
-    (hν : ν = μ.withDensity fun x => ENNReal.ofReal (f x)) (f1 : ∫⁻ x, ENNReal.ofReal (f x) ∂μ = 1) (hg : ∀ x, 0 < f x → Real.log (f x) ≤ g x) {B : ℝ} (h : Mb ν g B) : Ent μ f ≤ ENNReal.ofReal B := by
+    (hν : ν = μ.withDensity fun x => ENNReal.ofReal (f x)) (f1 : ∫⁻ x, ENNReal.ofReal (f x) ∂μ = 1) (hg : ∀ᵐ x ∂μ, 0 < f x → Real.log (f x) ≤ g x) {B : ℝ} (h : Mb ν g B) : Ent μ f ≤ ENNReal.ofReal B := by
   subst hν
   have i0 : Integrable f μ := ⟨mf.aestronglyMeasurable, by rw [hasFiniteIntegral_iff_ofReal (Eventually.of_forall f0), f1]; exact ENNReal.one_lt_top⟩
   have e0 : ∫ x, f x ∂μ = 1 := by rw [integral_eq_lintegral_of_nonneg_ae (Eventually.of_forall f0) mf.aestronglyMeasurable, f1, ENNReal.toReal_one]
@@ -21,13 +21,13 @@ theorem ent_log {X : Type} [MeasurableSpace X] {μ ν : Measure X} [IsProbabilit
     rw [integral_withDensity_eq_integral_toReal_smul mf.ennreal_ofReal (Eventually.of_forall fun _ => ENNReal.ofReal_lt_top)] at this
     simpa only [ENNReal.toReal_ofReal (f0 _), smul_eq_mul] using this
   have i3 : Integrable (fun x => f x * g x + 1) μ := i1.add (integrable_const 1)
-  have pt (x : X) : klFun (f x) ≤ f x * g x + 1 - f x := by
+  have pt : ∀ᵐ x ∂μ, klFun (f x) ≤ f x * g x + 1 - f x := hg.mono fun x hgx => by
     rw [klFun]
     rcases (f0 x).eq_or_lt with hx | hx
     · rw [← hx]; simp
-    · have := mul_le_mul_of_nonneg_left (hg x hx) hx.le; linarith
-  calc Ent μ f ≤ ∫⁻ x, ENNReal.ofReal (f x * g x + 1 - f x) ∂μ := lintegral_mono fun x => ENNReal.ofReal_le_ofReal (pt x)
-    _ = ENNReal.ofReal (∫ x, (f x * g x + 1 - f x) ∂μ) := (ofReal_integral_eq_lintegral_ofReal (i3.sub i0) (Eventually.of_forall fun x => (klFun_nonneg (f0 x)).trans (pt x))).symm
+    · have := mul_le_mul_of_nonneg_left (hgx hx) hx.le; linarith
+  calc Ent μ f ≤ ∫⁻ x, ENNReal.ofReal (f x * g x + 1 - f x) ∂μ := lintegral_mono_ae (pt.mono fun x hx => ENNReal.ofReal_le_ofReal hx)
+    _ = ENNReal.ofReal (∫ x, (f x * g x + 1 - f x) ∂μ) := (ofReal_integral_eq_lintegral_ofReal (i3.sub i0) (pt.mono fun x hx => (klFun_nonneg (f0 x)).trans hx)).symm
     _ ≤ _ := by
       refine ENNReal.ofReal_le_ofReal (le_trans (le_of_eq ?_) e1)
       rw [integral_sub i3 i0, integral_add i1 (integrable_const _), e0]; simp
