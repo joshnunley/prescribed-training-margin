@@ -56,7 +56,7 @@ theorem log_mean (hρ : Sph ρ) (c : ℝ) : ∫ ω, e.ev ρ ω * (Real.log (e.ev
   simp
 
 /-- The information of a further experiment is nearly constant if the log likelihoods are. -/
-theorem inf_fluct (hρ : Sph ρ) (h1 : ∀ σ, Sph σ → ∀ ω, 0 < e.ev σ ω) (h2 : ∀ σ, Sph σ → ∀ ω, 0 < e'.ev σ ω) (c c' : ℝ) :
+theorem inf_fluct (hρ : Sph ρ) (c c' : ℝ) :
     e.av (fun σ => |e'.inf σ - (c' - c)|) ρ ≤ (e.mul e').fl ρ c' + e.fl ρ c := by
   have := hρ.prob
   rw [fl, e.int_mul e' ((e.mul e').fl_int hρ c'), fl, av]
@@ -67,11 +67,15 @@ theorem inf_fluct (hρ : Sph ρ) (h1 : ∀ σ, Sph σ → ∀ ω, 0 < e.ev σ ω
   filter_upwards [e.ev_mul e' hρ] with ω h
   simp_rw [h]
   set z := e.ev ρ ω with hz
-  have z0 : 0 < z := h1 ρ hρ ω
   have hσ := e.po_sph hρ ω
   set σ := e.po ρ ω with hs
-  have el (ω' : e'.Ω) : Real.log (z * e'.ev σ ω') - c' = Real.log (e'.ev σ ω') - (c' - Real.log z) := by
-    rw [Real.log_mul z0.ne' (h2 σ hσ ω').ne']; ring
+  rcases (e.ev_nn ρ ω).eq_or_lt with hz0 | z0
+  · rw [← hz] at hz0; rw [← hz0]; simp
+  rw [← hz] at z0
+  have el (ω' : e'.Ω) : z * e'.ev σ ω' * |Real.log (z * e'.ev σ ω') - c'| = z * e'.ev σ ω' * |Real.log (e'.ev σ ω') - (c' - Real.log z)| := by
+    rcases (e'.ev_nn σ ω').eq_or_lt with h2 | h2
+    · rw [← h2]; simp
+    · rw [Real.log_mul z0.ne' h2.ne']; congr 2; ring
   simp_rw [el]
   have e1 : e'.inf σ - (c' - c) = ∫ ω', e'.ev σ ω' * (Real.log (e'.ev σ ω') - (c' - Real.log z)) ∂e'.P - (Real.log z - c) := by
     rw [e'.log_mean hσ]; ring
@@ -169,22 +173,19 @@ def fb (c C : ℝ) (n : ℕ) (t : ℝ) : ℝ := √(16 * t + n * (Real.log C - R
 theorem ex_con (T : Tam h c C Λ) (n : ℕ) (t : ℝ≥0) : (ex ch E n t).Con (16 * t + n * (Real.log C - Real.log c) ^ 2) :=
   (sd_con t).tow T.pos (fun (ω : S × E) v => T.lo ω.1 ⟪ω.2, v⟫) (fun (ω : S × E) v => (le_abs_self _).trans ((T.bl ω.1).bd ⟪ω.2, v⟫)) n
 
-/-- **Concentration of the overlap** between the direction and its posterior mean. -/
-theorem overlap (T : Tam h c C Λ) (hρ : Sph ρ) (hr : Ex.Rot ρ) (n : ℕ) (t : ℝ≥0) {s : ℝ≥0} (hs : 0 < s) :
-    (ex ch E n t).av (fun σ => |g0 σ - qt ch ρ n t|) ρ ≤
-      2 * ((qt ch ρ n (t + s) - qt ch ρ n t) + 2 / s * (fb c C n (t + s) + fb c C n t)) := by
+/-- Fluctuations of the overlap from those of the log likelihood. -/
+theorem overlap_of (hρ : Sph ρ) (n : ℕ) (t : ℝ≥0) {s : ℝ≥0} (hs : 0 < s) {M M' B1 B2 : ℝ}
+    (hM : (ex ch E n t).fl ρ M ≤ B1) (hM' : (ex ch E n (t + s)).fl ρ M' ≤ B2) :
+    (ex ch E n t).av (fun σ => |g0 σ - qt ch ρ n t|) ρ ≤ 2 * ((qt ch ρ n (t + s) - qt ch ρ n t) + 2 / s * (B2 + B1)) := by
   have s0 : (0:ℝ) < s := hs
-  have eq (t : ℝ≥0) : (ex ch E n t).Eqv := (rw_eqv ch).tow (sd_eqv t) n
-  obtain ⟨M, hM⟩ := (ex_con ch T n t).fl (eq t) hρ hr
-  obtain ⟨M', hM'⟩ := (ex_con ch T n (t + s)).fl (eq (t + s)) hρ hr
   rw [← (ex_add ch n t hs).fl hρ] at hM'
   set e := ex ch E n t with he
   set m := 2 / (s:ℝ) * (M' - M) with hm
-  set B := (qt ch ρ n (t + s) - qt ch ρ n t) + 2 / s * (fb c C n (t + s) + fb c C n t) with hB
+  set B := (qt ch ρ n (t + s) - qt ch ρ n t) + 2 / s * (B2 + B1) with hB
   have o0 : Obs (E := E) g0 := obs_g0
   have o1 := (sd E s).obs_av (G := g0) obs_g0
   have o2 := ((sd E s).obs_inf.sub (Obs.const (M' - M))).abs
-  have h1 := e.inf_fluct (sd E s) hρ (ex_con ch T n t).pos (sd_con s).pos M M'
+  have h1 := e.inf_fluct (sd E s) hρ M M'
   have key : e.av (fun σ => |g0 σ - m|) ρ ≤ B := by
     have h2 : e.av (fun σ => |g0 σ - m|) ρ ≤ e.av (fun σ => ((sd E s).av g0 σ - g0 σ) + 2 / s * |(sd E s).inf σ - (M' - M)|) ρ := by
       refine e.av_mono hρ (o0.sub (Obs.const _)).abs ((o1.sub o0).add (o2.smul _)) fun σ hσ => ?_
@@ -203,8 +204,7 @@ theorem overlap (T : Tam h c C Λ) (hρ : Sph ρ) (hr : Ex.Rot ρ) (n : ℕ) (t 
       exact (abs_sub_le _ _ _).trans (add_le_add a3 le_rfl)
     refine h2.trans ?_
     rw [e.av_add hρ (o1.sub o0) (o2.smul _), e.av_sub hρ o1 o0, e.av_smul, qt_add ch hρ n t hs]
-    refine add_le_add le_rfl (mul_le_mul_of_nonneg_left (h1.trans (add_le_add ?_ hM)) (by positivity))
-    simpa [fb] using hM'
+    exact add_le_add le_rfl (mul_le_mul_of_nonneg_left (h1.trans (add_le_add hM' hM)) (by positivity))
   have h3 : |qt ch ρ n t - m| ≤ B := by
     have : qt ch ρ n t - m = e.av (fun σ => g0 σ - m) ρ := by
       rw [e.av_sub hρ o0 (Obs.const m), e.av_const hρ]; rfl
@@ -214,6 +214,36 @@ theorem overlap (T : Tam h c C Λ) (hρ : Sph ρ) (hr : Ex.Rot ρ) (n : ℕ) (t 
       rw [abs_sub_comm (qt ch ρ n t)]; exact abs_sub_le _ _ _
   rw [e.av_add hρ (o0.sub (Obs.const _)).abs (Obs.const _), e.av_const hρ] at h4
   linarith
+
+/-- **Concentration of the overlap** between the direction and its posterior mean. -/
+theorem overlap (T : Tam h c C Λ) (hρ : Sph ρ) (hr : Ex.Rot ρ) (n : ℕ) (t : ℝ≥0) {s : ℝ≥0} (hs : 0 < s) :
+    (ex ch E n t).av (fun σ => |g0 σ - qt ch ρ n t|) ρ ≤
+      2 * ((qt ch ρ n (t + s) - qt ch ρ n t) + 2 / s * (fb c C n (t + s) + fb c C n t)) := by
+  have eq (t : ℝ≥0) : (ex ch E n t).Eqv := (rw_eqv ch).tow (sd_eqv t) n
+  obtain ⟨M, hM⟩ := (ex_con ch T n t).fl (eq t) hρ hr
+  obtain ⟨M', hM'⟩ := (ex_con ch T n (t + s)).fl (eq (t + s)) hρ hr
+  exact overlap_of ch hρ n t hs hM (by simpa [fb] using hM')
+
+/-- The spread of the overlap of two draws. -/
+theorem dv_step (hρ : Sph ρ) (n : ℕ) (t : ℝ≥0) {δ : ℝ} (δ0 : 0 < δ) :
+    (ex ch E n t).av (fun σ => dv σ (qt ch ρ n t)) ρ ≤ δ + 4 * (1 / δ + 1 / δ ^ 3) * (qt ch ρ n (t + 1) - qt ch ρ n t) +
+      (ex ch E n t).av (fun σ => |g0 σ - qt ch ρ n t|) ρ := by
+  set D := 1 / δ + 1 / δ ^ 3 with hD
+  have D0 : 0 ≤ D := by positivity
+  set e := ex ch E n t with he
+  set q := qt ch ρ n t with hq
+  have o0 : Obs (E := E) g0 := obs_g0
+  have o1 := (sd E 1).obs_av (G := g0) obs_g0
+  have od := obs_dv (E := E) q
+  have h3 : e.av (fun σ => dv σ q) ρ ≤ e.av (fun σ => (δ + 4 * D * ((sd E 1).av g0 σ - g0 σ)) + |g0 σ - q|) ρ := by
+    refine e.av_mono hρ od (((Obs.const δ).add ((o1.sub o0).smul _)).add (o0.sub (Obs.const q)).abs) fun σ hσ => ?_
+    rw [sd_g0 1 hσ]
+    refine (hσ.ball.dv_tri q (g0 σ)).trans (add_le_add ((hσ.ball.dv_le δ0).trans (add_le_add le_rfl ?_)) le_rfl)
+    have := mul_le_mul_of_nonneg_left hσ.ball.sp_le D0
+    simp only [NNReal.coe_one, g0]; linarith
+  refine h3.trans (le_of_eq ?_)
+  rw [e.av_add hρ ((Obs.const δ).add ((o1.sub o0).smul _)) (o0.sub (Obs.const q)).abs, e.av_add hρ (Obs.const δ) ((o1.sub o0).smul _),
+    e.av_const hρ, e.av_smul, e.av_sub hρ o1 o0, qt_add ch hρ n t one_pos]; rfl
 
 /-- **One more row.** The relative entropy grows by `Ψ` at the current overlap, up to terms that vanish on average over `t`. -/
 theorem row_step (T : Tam h c C Λ) {ε : ℝ} (hε : 0 < ε) : ∃ A : ℝ, 0 ≤ A ∧
@@ -231,8 +261,6 @@ theorem row_step (T : Tam h c C Λ) {ε : ℝ} (hε : 0 < ε) : ∃ A : ℝ, 0 �
   refine ⟨A * (4 * D + 4), by positivity, fun E _ _ _ _ _ ρ hρ hr n t s hs => ?_⟩
   set e := ex ch E n t with he
   set q := qt ch ρ n t with hq
-  have o0 : Obs (E := E) g0 := obs_g0
-  have o1 := (sd E 1).obs_av (G := g0) obs_g0
   have od := obs_dv (E := E) q
   have oi := (rw1 E ch).obs_inf
   rw [At_succ ch hρ, add_sub_cancel_left]
@@ -243,16 +271,7 @@ theorem row_step (T : Tam h c C Λ) {ε : ℝ} (hε : 0 < ε) : ∃ A : ℝ, 0 �
     refine (e.av_abs _ ρ).trans ((e.av_mono hρ (oi.sub (Obs.const _)).abs ((Obs.const (ε / 2)).add (od.smul A)) fun σ hσ =>
       hf E σ hσ q (qt_nn ch hρ n t) (qt_le ch hρ n t)).trans (le_of_eq ?_))
     rw [e.av_add hρ (Obs.const _) (od.smul A), e.av_const hρ, e.av_smul]
-  have h2 : e.av (fun σ => dv σ q) ρ ≤ δ + 4 * D * (qt ch ρ n (t + 1) - q) + e.av (fun σ => |g0 σ - q|) ρ := by
-    have h3 : e.av (fun σ => dv σ q) ρ ≤ e.av (fun σ => (δ + 4 * D * ((sd E 1).av g0 σ - g0 σ)) + |g0 σ - q|) ρ := by
-      refine e.av_mono hρ od (((Obs.const δ).add ((o1.sub o0).smul _)).add (o0.sub (Obs.const q)).abs) fun σ hσ => ?_
-      rw [sd_g0 1 hσ]
-      refine (hσ.ball.dv_tri q (g0 σ)).trans (add_le_add ((hσ.ball.dv_le δ0).trans (add_le_add le_rfl ?_)) le_rfl)
-      have := mul_le_mul_of_nonneg_left hσ.ball.sp_le D0
-      simp only [NNReal.coe_one, g0]; linarith
-    refine h3.trans (le_of_eq ?_)
-    rw [e.av_add hρ ((Obs.const δ).add ((o1.sub o0).smul _)) (o0.sub (Obs.const q)).abs, e.av_add hρ (Obs.const δ) ((o1.sub o0).smul _),
-      e.av_const hρ, e.av_smul, e.av_sub hρ o1 o0, qt_add ch hρ n t one_pos]; rfl
+  have h2 := dv_step ch hρ n t δ0
   have h4 := overlap ch T hρ hr n t hs
   have q1 : 0 ≤ qt ch ρ n (t + 1) - q := sub_nonneg.mpr (qt_mono ch hρ n t 1)
   have q2 : 0 ≤ qt ch ρ n (t + s) - q := sub_nonneg.mpr (qt_mono ch hρ n t s)

@@ -58,9 +58,9 @@ theorem jp_sup {l s p : ℝ} (hp : p ∈ Ico (0:ℝ) 1) (h : IsMaxOn (Jp F l s) 
   exact mul_le_mul_of_nonneg_left (h hq) hn.le
 
 /-- Continuity of the value in the ratio. -/
-theorem jp_lim {l s p : ℝ} (hl : 0 < l) (hs : 0 ≤ s) (hp : p ∈ Ico (0:ℝ) 1) (h : IsMaxOn (Jp F l s) (Ico 0 1) p) {n d : ℕ → ℝ}
-    (hn : ∀ᶠ k in atTop, 0 < n k) (hd : Tendsto (fun k => d k / n k) atTop (𝓝 l)) :
-    Tendsto (fun k => Us (d k) F (n k) (s * d k) / n k) atTop (𝓝 (Jp F l s p)) := by
+theorem jp_lim {l s p : ℝ} (hl : 0 < l) (hs : 0 ≤ s) (hp : p ∈ Ico (0:ℝ) 1) (h : IsMaxOn (Jp F l s) (Ico 0 1) p) {ι : Type*} {f : Filter ι} {n d : ι → ℝ}
+    (hn : ∀ᶠ k in f, 0 < n k) (hd : Tendsto (fun k => d k / n k) f (𝓝 l)) :
+    Tendsto (fun k => Us (d k) F (n k) (s * d k) / n k) f (𝓝 (Jp F l s p)) := by
   choose! q hq hqm using fun (a : ℝ) (ha : 0 < a) => jp_max hc hm ha hs
   set V : ℝ → ℝ := fun a => Jp F a s (q a) with hV
   have conv : ConvexOn ℝ (Ioi 0) V := by
